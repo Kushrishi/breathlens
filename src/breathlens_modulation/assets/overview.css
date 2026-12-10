@@ -1,0 +1,185 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+:root {
+  --map-bg: #f8fbfa;
+  --map-ink: #183a3e;
+  --map-muted: #476264;
+  --map-line: #bacdc8;
+  --map-a: #006558;
+  --map-b: #92471d;
+  --map-ref: #465678;
+  --map-focus: #0066a5;
+}
+:root[data-theme="dark"] {
+  --map-bg: #162b30;
+  --map-ink: #eff9f5;
+  --map-muted: #bccecb;
+  --map-line: #40595b;
+  --map-a: #7de3c2;
+  --map-b: #fac287;
+  --map-ref: #c0cbed;
+  --map-focus: #8eceff;
+}
+.recording-map {
+  box-sizing: border-box;
+  background: var(--map-bg);
+  color: var(--map-ink);
+  border: 1px solid var(--map-line);
+  border-radius: 12px;
+  padding: 10px 16px 5px;
+  min-width: 0;
+}
+.map-heading,
+.map-key,
+.map-clock,
+.map-clock label {
+  display: flex;
+  align-items: center;
+}
+.map-heading {
+  justify-content: space-between;
+  gap: 10px;
+}
+.map-heading h2 {
+  font:
+    650 15px/1.25 system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.map-heading button {
+  min-height: 30px;
+  border: 1px solid var(--map-line);
+  border-radius: 6px;
+  background: var(--map-bg);
+  color: var(--map-ink);
+  padding: 3px 9px;
+  font:
+    600 12px system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.map-key {
+  gap: 14px;
+  flex-wrap: wrap;
+  color: var(--map-muted);
+  font:
+    11px/1.5 system-ui,
+    sans-serif;
+}
+.map-key span::before {
+  content: "";
+  display: inline-block;
+  width: 15px;
+  margin: 0 5px 3px 0;
+  border-top: 2px solid var(--map-a);
+}
+.map-key .key-b::before {
+  border-color: var(--map-b);
+  border-top-style: dashed;
+}
+.map-key .key-r::before {
+  border-color: var(--map-ref);
+  border-top-style: dotted;
+}
+.map-series {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.7;
+  vector-effect: non-scaling-stroke;
+}
+.series-a {
+  stroke: var(--map-a);
+}
+.series-b {
+  stroke: var(--map-b);
+  stroke-dasharray: 6 3;
+}
+.series-ref {
+  stroke: var(--map-ref);
+  stroke-dasharray: 1 4;
+  stroke-width: 3.3;
+}
+.map-plot {
+  display: block;
+  width: 100%;
+  height: 58px;
+  cursor: crosshair;
+}
+.map-tick {
+  font: 10px monospace;
+  fill: var(--map-muted);
+}
+.map-grid {
+  stroke: var(--map-line);
+  stroke-dasharray: 2 4;
+}
+.map-selected {
+  stroke: var(--map-ink);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 2;
+}
+.map-missing {
+  stroke: var(--map-b);
+  stroke-width: 2.5;
+}
+.map-clock {
+  gap: 11px;
+  justify-content: space-between;
+  font:
+    11px ui-monospace,
+    monospace;
+  color: var(--map-muted);
+}
+.map-clock label {
+  flex: 1;
+  gap: 8px;
+  margin: 0;
+  font:
+    11px system-ui,
+    sans-serif;
+  color: var(--map-muted);
+  white-space: nowrap;
+}
+.map-clock input[type="range"] {
+  flex: 1;
+  width: 30px;
+  accent-color: var(--map-a);
+  min-height: 24px;
+  margin: 0;
+  padding: 0;
+}
+.recording-map :focus-visible {
+  outline: 3px solid var(--map-focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .next-issue {
+    transition: transform 0.08s ease-out;
+  }
+  .next-issue:active {
+    transform: translateY(1px);
+  }
+}
+.map-unit {
+  margin-left: auto;
+  color: var(--map-muted);
+  font:
+    10px ui-monospace,
+    monospace;
+}
+.map-point-b {
+  stroke: var(--map-b);
+  stroke-width: 1.6;
+  fill: var(--map-bg);
+}
+.map-point-a {
+  fill: var(--map-a);
+}
+.map-distance {
+  stroke: var(--map-b);
+  stroke-width: 1.2;
+}
+
+.map-gaps { color: var(--map-muted); font: inherit; }
+.map-heading button:disabled { color: var(--map-muted); cursor: default; border-style: dashed; }

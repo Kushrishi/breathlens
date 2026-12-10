@@ -1,0 +1,309 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+"use strict";
+const byId = (id) => document.getElementById(id);
+const finite = Number.isFinite;
+const names = ["Three-channel median", "Agreement mean"];
+const channels = ["Pulse floor", "Pulse amplitude", "Pulse interval"];
+const tones = ["#89e5c4", "#f1bd88", "#bccaf9"];
+const number = BreathLensOverview.rate;
+const timeLabel = BreathLensOverview.clock;
+const overview = BreathLensOverview.create(byId("map"), selectInterval);
+let record,
+  recordDigest,
+  selected = 0,
+  traces = [],
+  notes = new Map(),
+  sourceDigest,
+  importVersion = 0;
+async function digest(text) {
+  const buffer = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(text),
+  );
+  return Array.from(new Uint8Array(buffer), (v) =>
+    v.toString(16).padStart(2, "0"),
+  ).join("");
+}
+function validate(data) {
+  if (
+    data?.schema !== "breathlens.modulation.v1" ||
+    data.fs !== 4 ||
+    typeof data.name !== "string" ||
+    typeof data.source?.type !== "string" ||
+    !Array.isArray(data.intervals) ||
+    !data.intervals.length
+  )
+    throw Error("Expected a nonempty BreathLens 4 Hz modulation recording.");
+  let previous = null;
+  for (const row of data.intervals) {
+    if (
+      !finite(row.start) ||
+      row.start < 0 ||
+      !finite(row.end) ||
+      Math.abs(row.end - row.start - 60) > 1e-8 ||
+      (previous !== null && row.start < previous - 1e-8)
+    )
+      throw Error("The minute clock is inconsistent.");
+    if (
+      !(row.ref === null || (finite(row.ref) && row.ref >= 0)) ||
+      !Array.isArray(row.rates) ||
+      row.rates.length !== 5 ||
+      !row.rates.every((v) => v === null || (finite(v) && v >= 0))
+    )
+      throw Error("A rate or reference is invalid.");
+    if (
+      !Array.isArray(row.traces) ||
+      row.traces.length !== 3 ||
+      row.traces.some(
+        (t) =>
+          !Array.isArray(t) ||
+          t.length !== 240 ||
+          t.some((v) => v !== null && !finite(v)),
+      )
+    )
+      throw Error("Expected three 240-sample traces for each minute.");
+    previous = row.end;
+  }
+}
+function asRow(c) {
+  return { start: c.start, end: c.end, a: c.rates[3], b: c.rates[4], ref: c.ref };
+}
+async function openEnvelope(wrapper, version) {
+  if (
+    !wrapper ||
+    typeof wrapper.body !== "string" ||
+    typeof wrapper.sha256 !== "string" ||
+    (await digest(wrapper.body)) !== wrapper.sha256
+  )
+    throw Error("The file content checksum failed.");
+  const item = JSON.parse(wrapper.body);
+  const excerpt = item.schema === "breathlens.modulation.investigation.v1";
+  const data = excerpt ? item.recording : item;
+  validate(data);
+  if (
+    excerpt &&
+    (data.intervals.length !== 1 ||
+      !Number.isInteger(item.cursor) ||
+      item.cursor < 0 ||
+      item.cursor > 239 ||
+      typeof item.note !== "string" ||
+      item.note.length > 1200 ||
+      !/^[0-9a-f]{64}$/.test(item.originDigest))
+  )
+    throw Error("Invalid investigation context.");
+  if (version !== importVersion) return;
+  record = data;
+  recordDigest = wrapper.sha256;
+  sourceDigest = excerpt ? item.originDigest : recordDigest;
+  notes = new Map(excerpt ? [[0, item.note]] : []);
+  byId("origin").textContent = data.source.type;
+  byId("name").textContent = data.name;
+  byId("metadata").textContent =
+    data.intervals.length +
+    " complete interval" +
+    (data.intervals.length === 1 ? "" : "s") +
+    " · 4 Hz · three modulation channels";
+  overview.setData(data.intervals.map(asRow), names);
+  selectInterval(0, excerpt ? item.cursor : 120);
+  byId("error").hidden = true;
+}
+function svgNode(tag, attrs, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function drawTrace(ch) {
+  const width = Math.max(ch.svg.clientWidth, 160),
+    left = 43,
+    right = width - 8;
+  const valid = ch.values.filter(finite);
+  let low = valid.length ? Math.min(...valid) : 0,
+    high = valid.length ? Math.max(...valid) : 1;
+  if (low === high) {
+    low -= 0.5;
+    high += 0.5;
+  }
+  const x = (i) => left + ((right - left) * i) / 239,
+    y = (v) => 52 - (43 * (v - low)) / (high - low);
+  ch.position = x;
+  ch.svg.setAttribute("viewBox", "0 0 " + width + " 76");
+  ch.svg.replaceChildren();
+  for (const level of [low, high])
+    ch.svg.append(
+      svgNode("line", { x1: left, x2: right, y1: y(level), y2: y(level) }),
+      svgNode(
+        "text",
+        { x: left - 4, y: y(level) + 3, "text-anchor": "end" },
+        number(level),
+      ),
+    );
+  for (const i of [0, 120, 239])
+    ch.svg.append(
+      svgNode(
+        "text",
+        {
+          x: x(i),
+          y: 72,
+          "text-anchor": i === 0 ? "start" : i === 239 ? "end" : "middle",
+        },
+        timeLabel(record.intervals[selected].start + i / 4),
+      ),
+    );
+  let pen = false;
+  const parts = [];
+  for (const [i, v] of ch.values.entries()) {
+    if (!finite(v)) {
+      pen = false;
+      continue;
+    }
+    parts.push((pen ? "L" : "M") + x(i).toFixed(2) + " " + y(v).toFixed(2));
+    pen = true;
+  }
+  ch.marker = svgNode("line", { class: "position", y1: 0, y2: 57 });
+  ch.svg.append(
+    svgNode("path", { d: parts.join(" "), stroke: ch.color }),
+    ch.marker,
+  );
+}
+function cursor() {
+  const i = Number(byId("time").value);
+  const label = timeLabel(record.intervals[selected].start + i / 4);
+  byId("readout").textContent = label;
+  byId("time").setAttribute("aria-valuetext", label + " recording time");
+  for (const ch of traces) {
+    ch.marker.setAttribute("x1", ch.position(i));
+    ch.marker.setAttribute("x2", ch.position(i));
+    ch.read.textContent = finite(ch.values[i])
+      ? Number(ch.values[i].toFixed(4)).toString()
+      : "Missing";
+  }
+}
+function selectInterval(index, position = 120) {
+  if (!record) return;
+  selected = index;
+  overview.select(index);
+  const c = record.intervals[index];
+  byId("time").value = String(position);
+  byId("note").value = notes.get(index) || "";
+  byId("window").textContent = timeLabel(c.start) + " – " + timeLabel(c.end);
+  let explanation = BreathLensOverview.assessment(asRow(c), names).text;
+  if (c.rates.slice(0, 3).every(finite) && c.rates[4] === null) {
+    const values = c.rates.slice(0, 3),
+      mean = values.reduce((s, v) => s + v, 0) / 3;
+    const sd = Math.sqrt(values.reduce((s, v) => s + (v - mean) ** 2, 0) / 2);
+    explanation =
+      "Channel rates span " +
+      number(Math.min(...values)) +
+      "–" +
+      number(Math.max(...values)) +
+      "/min. Their sample SD is " +
+      number(sd) +
+      "/min. The agreement mean withholds above 4/min.";
+  }
+  byId("verdict").textContent = explanation;
+  byId("outputs").replaceChildren();
+  for (const [name, val] of [
+    ...names.map((n, i) => [n, c.rates[i + 3]]),
+    ["Reference", c.ref],
+    ...channels.map((n, i) => [n, c.rates[i]]),
+  ]) {
+    const row = document.createElement("div"),
+      label = document.createElement("dt"),
+      v = document.createElement("dd");
+    label.textContent = name;
+    v.textContent = finite(val)
+      ? number(val) + " /min"
+      : name === "Reference"
+        ? "Unassessed"
+        : "Withheld";
+    row.append(label, v);
+    byId("outputs").append(row);
+  }
+  byId("traces").replaceChildren();
+  traces = channels.map((name, k) => {
+    const section = document.createElement("div"),
+      head = document.createElement("div"),
+      title = document.createElement("strong"),
+      read = document.createElement("samp");
+    section.className = "signal";
+    head.className = "measure";
+    title.textContent = name;
+    const svg = svgNode("svg", {
+      class: "chart",
+      role: "img",
+      "aria-label": name + " signal in input amplitude units",
+    });
+    head.append(title, read);
+    section.append(head, svg);
+    byId("traces").append(section);
+    const ch = { values: c.traces[k], color: tones[k], svg, read };
+    drawTrace(ch);
+    svg.onclick = (e) => {
+      const bounds = svg.getBoundingClientRect();
+      byId("time").value = String(
+        Math.round(
+          239 *
+            Math.max(
+              0,
+              Math.min(1, (e.clientX - bounds.left - 43) / (bounds.width - 51)),
+            ),
+        ),
+      );
+      cursor();
+    };
+    return ch;
+  });
+  cursor();
+}
+function error(message) {
+  byId("error").textContent = message;
+  byId("error").hidden = false;
+}
+byId("file").onchange = async () => {
+  const version = ++importVersion;
+  try {
+    const f = byId("file").files[0];
+    if (f) await openEnvelope(JSON.parse(await f.text()), version);
+  } catch (e) {
+    if (version === importVersion)
+      error(e.message + " The previous recording remains open.");
+  } finally {
+    byId("file").value = "";
+  }
+};
+byId("time").oninput = cursor;
+byId("note").oninput = () => notes.set(selected, byId("note").value);
+byId("save").onclick = async () => {
+  try {
+    const recording = { ...record, intervals: [record.intervals[selected]] };
+    const body = JSON.stringify({
+      schema: "breathlens.modulation.investigation.v1",
+      originDigest: sourceDigest,
+      recording,
+      cursor: Number(byId("time").value),
+      note: notes.get(selected) || "",
+    });
+    const bytes = JSON.stringify({ body, sha256: await digest(body) });
+    const url = URL.createObjectURL(
+      new Blob([bytes], { type: "application/json" }),
+    );
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "BreathLens_modulation_investigation.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+  } catch (e) {
+    error(e.message);
+  }
+};
+new ResizeObserver(() => {
+  if (traces.length) {
+    traces.forEach(drawTrace);
+    cursor();
+  }
+}).observe(byId("traces"));
+BreathLensOverview.applyTheme(byId("theme"));
+openEnvelope(JSON.parse(byId("data").textContent), importVersion).catch((e) =>
+  error(e.message),
+);

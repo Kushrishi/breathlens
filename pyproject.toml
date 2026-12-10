@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools==84.2.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "breathlens-modulation"
+version = "0.1.0rc2"
+description = "Offline investigation of respiratory-rate estimates from precomputed modulation traces"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "licenses/RRest-notice.txt"]
+dependencies = ["numpy>=1.24,<3"]
+authors = [{name = "BreathLens project"}]
+[project.scripts]
+breathlens-modulation = "breathlens_modulation.cli:main"
+[tool.setuptools]
+packages = ["breathlens_modulation"]
+package-dir = {"" = "src"}
+[tool.setuptools.package-data]
+breathlens_modulation = ["assets/overview.css","assets/overview.js","assets/lab.html","assets/lab.js","assets/lab.css"]

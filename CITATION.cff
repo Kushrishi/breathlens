@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the software and acknowledge RRest."
+title: "BreathLens Modulation Lab"
+type: software
+authors:
+  - family-names: Rishi
+    given-names: Kush
+version: 0.1.0rc2
+license: GPL-3.0-or-later
+keywords:
+  - physiological signals
+  - respiratory modulation
+  - reproducible software

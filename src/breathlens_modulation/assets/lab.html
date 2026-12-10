@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BreathLens · Modulation lab</title>
+    <style>
+      STYLE_SLOT
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to signal evidence</a>
+    <header>
+      <div class="shell topline">
+        <strong>BreathLens <span> / Modulation lab</span></strong
+        ><button id="theme">Dark mode</button>
+      </div>
+    </header>
+    <main class="shell" id="main" tabindex="-1">
+      <section class="lead">
+        <div>
+          <p id="origin" class="kicker"></p>
+          <h1 id="name"></h1>
+          <p id="metadata"></p>
+        </div>
+        <div class="open">
+          <label for="file">Open recording or investigation</label
+          ><input type="file" id="file" accept=".json" />
+        </div>
+      </section>
+      <p id="error" role="alert" hidden></p>
+      <section
+        class="recording-map"
+        id="map"
+        aria-label="Recording overview"
+      ></section>
+      <section class="split">
+        <div class="signals">
+          <div class="signal-title">
+            <div>
+              <p class="kicker">Modulation evidence</p>
+              <h2 id="window"></h2>
+            </div>
+            <label for="time"
+              >Sample cursor <output id="readout" for="time"></output
+            ></label>
+          </div>
+          <div id="traces"></div>
+          <input
+            id="time"
+            type="range"
+            min="0"
+            max="239"
+            step="1"
+            value="120"
+            aria-label="Shared sample cursor"
+          />
+        </div>
+        <aside>
+          <h2>Fusion comparison</h2>
+          <p id="verdict"></p>
+          <dl id="outputs"></dl>
+          <details>
+            <summary>How the methods report</summary>
+            <p>
+              Count Advanced measures cycles in each channel. Median uses all
+              three finite channel rates. Agreement mean uses their arithmetic
+              mean only when their sample standard deviation is at most 4
+              breaths/min. A missing channel estimate withholds both fused
+              outputs.
+            </p>
+          </details>
+          <label for="note">Investigator note</label
+          ><textarea id="note" rows="2" maxlength="1200"></textarea
+          ><button id="save">Export investigation</button>
+        </aside>
+      </section>
+      <p class="foot">
+        All times use the source clock. Channel amplitudes retain input units.
+        The programmed rate is available only for generated examples.
+      </p>
+    </main>
+    <script type="application/json" id="data">
+      PAYLOAD_SLOT
+    </script>
+    <script>
+      PROGRAM_SLOT
+    </script>
+  </body>
+</html>
