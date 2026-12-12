@@ -6,7 +6,7 @@ Inspect a respiratory-rate estimate all the way back to the three optical modula
 
 ## Try the fourth minute
 
-Open **[the standalone example](examples/Modulation_Lab.html)** from the unpacked folder in a current browser. GitHub's HTML source view displays the file as text. The local example works without an installation or a server.
+**[Open the example in your browser](https://kushrishi.com/examples/breathlens/modulation-lab.html)**, or open [examples/Modulation_Lab.html](examples/Modulation_Lab.html) from a downloaded copy. It works offline without an installation or a server.
 
 1. Select **Next exception** to reach the interval ending at **04:00**. The pulse floor and pulse interval yield 20/min. Pulse amplitude yields 40/min.
 2. Compare the median, 20/min, with the withheld agreement mean. The spread exceeds the method's fixed limit. Click a trace or use the sample slider's arrow keys to compare all three signals at one instant.
