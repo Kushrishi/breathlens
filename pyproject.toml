@@ -11,7 +11,7 @@ requires-python = ">=3.11"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE", "licenses/RRest-notice.txt"]
 dependencies = ["numpy>=1.24,<3"]
-authors = [{name = "BreathLens project"}]
+authors = [{name = "Kush Rishi"}]
 [project.scripts]
 breathlens-modulation = "breathlens_modulation.cli:main"
 [tool.setuptools]
