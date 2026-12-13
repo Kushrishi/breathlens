@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 PACKAGE = "breathlens_modulation/"
 ASSETS = {"lab.css", "lab.js", "lab.html", "overview.css", "overview.js"}
-EXPECTED = {PACKAGE + name for name in ("cli.py", "count_advanced.py", "__init__.py")}
+EXPECTED = {PACKAGE + name for name in ("cli.py", "count_advanced.py", "plateau.py", "__init__.py")}
 EXPECTED.update(PACKAGE + "assets/" + name for name in ASSETS)
 
 

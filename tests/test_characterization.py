@@ -12,9 +12,11 @@ import unittest
 import numpy as np
 import contextlib
 import io
+import json
 
 from breathlens_modulation.cli import generate, main, read_channels, tied_minutes
 from breathlens_modulation.count_advanced import count_advanced, estimates
+from breathlens_modulation.plateau import count_advanced_plateau, estimates_plateau
 
 SECONDS = np.arange(240) / 4
 
@@ -165,6 +167,69 @@ class TiedSampleWarning(unittest.TestCase):
             with contextlib.redirect_stderr(stderr), contextlib.redirect_stdout(io.StringIO()):
                 main(['inspect', str(path), '--out', str(Path(tmp)/'view')])
             self.assertIn('1 of 1 minutes repeat a value', stderr.getvalue())
+
+
+class PlateauMergingOption(unittest.TestCase):
+    def test_identical_to_rrest_when_no_adjacent_samples_are_equal(self):
+        rng = np.random.default_rng(3)
+        for rate in np.arange(4, 60.5, 2.5):
+            for phase in np.linspace(0, 2*np.pi, 9)[:-1]:
+                trace = sine(rate, phase) + 0.05*rng.standard_normal(240)
+                self.assertFalse((np.diff(trace) == 0).any())
+                expected, merged = count_advanced(trace), count_advanced_plateau(trace)
+                with self.subTest(rate=rate, phase=phase):
+                    self.assertTrue(expected == merged or (np.isnan(expected) and np.isnan(merged)))
+
+    def test_recovers_minutes_that_rrest_withholds_on_quantized_channels(self):
+        self.assertEqual(count_advanced_plateau(sine(12, 3*np.pi/4)), 12)
+        for levels in (4, 16, 256):
+            for rate in (8, 12, 15, 20, 30):
+                for phase in np.linspace(0, 2*np.pi, 9)[:-1]:
+                    with self.subTest(levels=levels, rate=rate, phase=phase):
+                        self.assertAlmostEqual(count_advanced_plateau(np.round(levels*sine(rate, phase))), rate, delta=0.5)
+
+    def test_integer_millisecond_pulse_intervals(self):
+        # Pulse intervals near 850 ms, modulated by 15 breaths/min, recorded in whole ms.
+        rng = np.random.default_rng(11)
+        trace = np.round(850 + 6*sine(15, 0.4) + rng.normal(0, 0.8, 240))
+        self.assertTrue((np.diff(trace) == 0).any())
+        self.assertAlmostEqual(count_advanced_plateau(trace), 15, delta=1.5)
+
+    def test_long_flat_runs_use_their_centre(self):
+        # Square-ish wave with 5-sample plateaus at both extremes, period 20 samples (12/min).
+        cycle = [0, 1, 2, 2, 2, 2, 2, 1, 0, -1, -2, -2, -2, -2, -2, -1]
+        trace = np.tile(np.r_[cycle, [0, 0.5, 0.25, -0.25]], 12)
+        self.assertAlmostEqual(count_advanced_plateau(trace), 12, delta=0.5)
+
+    def test_rejects_the_same_invalid_input(self):
+        for trace in (np.ones(240), [1.0, 2.0], np.ones((2, 240)), np.r_[sine(12)[:-1], np.nan]):
+            self.assertTrue(np.isnan(count_advanced_plateau(trace)))
+
+    def test_fusion_rule_matches_default(self):
+        channels = [np.round(4*sine(rate, 3*np.pi/4)) for rate in (12, 12, 18)]
+        result = estimates_plateau(channels)
+        np.testing.assert_allclose(result[:3], [12, 12, 18], atol=0.1)
+        self.assertAlmostEqual(result[4], 14, delta=0.1)
+
+    def test_cli_flag_records_estimator_and_silences_warning(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'integer.csv'
+            rows = [f'{i/4},{round(4*s)},{round(4*s)},{round(4*s)}' for i, s in enumerate(sine(12, 3*np.pi/4))]
+            path.write_text('seconds,floor,amplitude,interval\n'+'\n'.join(rows)+'\n')
+            for flag, folder in (([], 'default'), (['--merge-plateaus'], 'merged')):
+                stderr = io.StringIO()
+                with contextlib.redirect_stderr(stderr), contextlib.redirect_stdout(io.StringIO()):
+                    main(['inspect', str(path), *flag, '--out', str(Path(tmp)/folder)])
+                body = json.loads(json.loads((Path(tmp)/folder/'recording.json').read_text())['body'])
+                rates = body['intervals'][0]['rates']
+                if flag:
+                    self.assertEqual(body['source']['estimator'], 'count-advanced-plateau-merge-v1')
+                    self.assertEqual(rates, [12, 12, 12, 12, 12])
+                    self.assertEqual(stderr.getvalue(), '')
+                else:
+                    self.assertNotIn('estimator', body['source'])
+                    self.assertEqual(rates, [None]*5)
+                    self.assertIn('--merge-plateaus', stderr.getvalue())
 
 
 if __name__ == '__main__':

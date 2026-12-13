@@ -14,6 +14,7 @@ import tempfile
 import numpy as np
 
 from .count_advanced import estimates
+from . import plateau
 
 CHANNELS = ('floor', 'amplitude', 'interval')
 SAMPLES = 240
@@ -81,12 +82,12 @@ def tied_minutes(traces):
     return minutes
 
 
-def study(times,traces,references,name,origin):
+def study(times,traces,references,name,origin,estimator=estimates):
     blocks=[]
     for i,ref in enumerate(references):
         start=i*SAMPLES
         x=traces[:,start:start+SAMPLES]
-        channel_rates=estimates(x)
+        channel_rates=estimator(x)
         blocks.append(dict(start=float(times[start]),end=float(times[start]+60),ref=ref,
                            rates=[nullable(r) for r in channel_rates],
                            traces=[[nullable(v) for v in channel] for channel in x]))
@@ -110,6 +111,8 @@ def main(argv=None):
     inp=sub.add_parser('inspect',help='Inspect an existing 4 Hz three-channel CSV')
     inp.add_argument('csv',type=Path)
     for s in (demo,inp):
+        s.add_argument('--merge-plateaus',action='store_true',
+                       help='Treat a run of equal samples as one turning point (not RRest; off by default)')
         s.add_argument('--out',type=Path,required=True,help='New directory for the offline view and machine-readable data')
     args=p.parse_args(argv)
     try:
@@ -122,11 +125,15 @@ def main(argv=None):
             t,x,refs=read_channels(args.csv,blob)
             name=args.csv.stem;origin={'type':'Imported modulation channels','sha256':sha256(blob).hexdigest()}
             tied=tied_minutes(x)
-            if tied:
+            if tied and not args.merge_plateaus:
                 print(f'Warning: {len(tied)} of {x.shape[1]//SAMPLES} minutes repeat a value on adjacent samples. '
                       'Count Advanced misses peaks and troughs spread over equal samples and may withhold those minutes. '
-                      'Integer-valued or quantized channels are the usual cause.',file=sys.stderr)
-        body=json.dumps(study(t,x,refs,name,origin),ensure_ascii=True,allow_nan=False,separators=(',',':'))
+                      'Integer-valued or quantized channels are the usual cause; --merge-plateaus handles them.',file=sys.stderr)
+        estimator=estimates
+        if args.merge_plateaus:
+            origin['estimator']=plateau.NAME
+            estimator=plateau.estimates_plateau
+        body=json.dumps(study(t,x,refs,name,origin,estimator),ensure_ascii=True,allow_nan=False,separators=(',',':'))
         data={'body':body,'sha256':sha256(body.encode()).hexdigest()}
         args.out.parent.mkdir(parents=True,exist_ok=True)
         # Link the completed temporary directory into place by same-filesystem rename.
