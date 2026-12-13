@@ -96,7 +96,11 @@ async function openEnvelope(wrapper, version) {
   recordDigest = wrapper.sha256;
   sourceDigest = excerpt ? item.originDigest : recordDigest;
   notes = new Map(excerpt ? [[0, item.note]] : []);
-  byId("origin").textContent = data.source.type;
+  byId("origin").textContent =
+    data.source.type +
+    (data.source.estimator === "count-advanced-plateau-merge-v1"
+      ? " · plateau-merging estimator (not RRest)"
+      : "");
   byId("name").textContent = data.name;
   byId("metadata").textContent =
     data.intervals.length +
