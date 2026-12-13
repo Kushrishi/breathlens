@@ -67,7 +67,10 @@
               three finite channel rates. Agreement mean uses their arithmetic
               mean only when their sample standard deviation is at most 4
               breaths/min. A missing channel estimate withholds both fused
-              outputs.
+              outputs. With the opt-in hybrid estimator, each channel also
+              gets an autoregressive spectral rate; the median then uses all
+              six rates, and the agreement median is withheld when their
+              sample standard deviation exceeds 4 breaths/min.
             </p>
           </details>
           <label for="note">Investigator note</label

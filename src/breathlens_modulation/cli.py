@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Build self-contained research views from three modulation traces on a 4 Hz clock."""
+"""Build self-contained research views from three modulation traces on a 4 Hz clock,
+supplied directly or derived from a raw PPG."""
 import argparse
 import csv
 import io
@@ -15,6 +16,7 @@ import numpy as np
 
 from .count_advanced import estimates
 from . import plateau
+from . import spectral
 
 CHANNELS = ('floor', 'amplitude', 'interval')
 SAMPLES = 240
@@ -88,10 +90,43 @@ def study(times,traces,references,name,origin,estimator=estimates):
         start=i*SAMPLES
         x=traces[:,start:start+SAMPLES]
         channel_rates=estimator(x)
-        blocks.append(dict(start=float(times[start]),end=float(times[start]+60),ref=ref,
-                           rates=[nullable(r) for r in channel_rates],
-                           traces=[[nullable(v) for v in channel] for channel in x]))
+        block=dict(start=float(times[start]),end=float(times[start]+60),ref=ref,
+                   rates=[nullable(r) for r in channel_rates],
+                   traces=[[nullable(v) for v in channel] for channel in x])
+        if estimator is spectral.estimates_hybrid:
+            block['spectral']=[nullable(spectral.channel_ar_rate(channel)) for channel in x]
+        blocks.append(block)
     return dict(schema='breathlens.modulation.v1',name=name,source=origin,fs=4,intervals=blocks)
+
+
+def read_ppg(blob,column):
+    """One PPG column from a CSV with a header row. Returns a float array."""
+    with io.StringIO(blob.decode('utf-8-sig'),newline='') as handle:
+        reader=csv.DictReader(handle)
+        names=[n.strip() for n in reader.fieldnames or ()]
+        reader.fieldnames=names
+        if column is None:
+            candidates=[n for n in names if n.lower() not in ('seconds','time','time [s]','t')]
+            if len(candidates)!=1:
+                raise ValueError('Name the PPG column with --column. Found: '+', '.join(names))
+            column=candidates[0]
+        if column not in names:
+            raise ValueError(f'Column {column!r} not found. Found: '+', '.join(names))
+        values=[]
+        for i,row in enumerate(reader):
+            text=(row.get(column) or '').strip()
+            try:
+                v=float(text)
+            except ValueError:
+                v=math.nan
+            if not math.isfinite(v):
+                raise ValueError(f'Missing or non-finite PPG value at data row {i+1}. Trim or interpolate gaps first.')
+            values.append(v)
+    return np.asarray(values),column
+
+
+ESTIMATORS={'count-advanced':estimates,'plateau':plateau.estimates_plateau,'hybrid':spectral.estimates_hybrid}
+ESTIMATOR_NAMES={'plateau':plateau.NAME,'hybrid':spectral.NAME}
 
 
 def render(record):
@@ -110,29 +145,55 @@ def main(argv=None):
     demo.add_argument('--minutes',type=int,default=8)
     inp=sub.add_parser('inspect',help='Inspect an existing 4 Hz three-channel CSV')
     inp.add_argument('csv',type=Path)
-    for s in (demo,inp):
-        s.add_argument('--merge-plateaus',action='store_true',
-                       help='Treat a run of equal samples as one turning point (not RRest; off by default)')
+    raw=sub.add_parser('ppg',help='Derive the three channels from a raw PPG CSV, then inspect them')
+    raw.add_argument('csv',type=Path)
+    raw.add_argument('--fs',type=float,required=True,help='PPG sampling rate in Hz')
+    raw.add_argument('--column',help='PPG column name (optional when the CSV has one non-time column)')
+    for s in (demo,inp,raw):
+        s.add_argument('--estimator',choices=sorted(ESTIMATORS),default='count-advanced',
+                       help='count-advanced (RRest, default), plateau (plateau-merging) or hybrid (six-rate median with AR spectra)')
+        s.add_argument('--merge-plateaus',action='store_true',help='Same as --estimator plateau')
         s.add_argument('--out',type=Path,required=True,help='New directory for the offline view and machine-readable data')
     args=p.parse_args(argv)
     try:
         if args.out.exists():raise ValueError('Choose a new output directory.')
+        if args.merge_plateaus:
+            if args.estimator not in ('count-advanced','plateau'):
+                raise ValueError('Choose either --merge-plateaus or --estimator.')
+            args.estimator='plateau'
+        channels_csv=None
         if args.action=='demo':
             t,x,refs=generate(args.minutes)
             name='Modulation study';origin={'type':'Generated analytic modulation','recipe':'phase-integrated-sine-v1'}
+        elif args.action=='ppg':
+            from . import ppg
+            if not (math.isfinite(args.fs) and args.fs>0):raise ValueError('Give a positive --fs.')
+            blob=args.csv.read_bytes()
+            signal,column=read_ppg(blob,args.column)
+            t,x,beats=ppg.modulation_channels(signal,args.fs)
+            minutes=x.shape[1]//SAMPLES
+            if minutes<1:raise ValueError('The PPG must contain at least one complete minute.')
+            t,x=t[:minutes*SAMPLES],x[:,:minutes*SAMPLES]
+            refs=[None]*minutes
+            name=args.csv.stem
+            origin={'type':'Channels derived from raw PPG','sha256':sha256(blob).hexdigest(),'column':column,
+                    'fs':args.fs,'extraction':'breathlens-ppg-features-v1','beats':int(len(beats['peaks']))}
+            buffer=io.StringIO(newline='')
+            w=csv.writer(buffer,lineterminator='\n');w.writerow(FIELDS)
+            for i in range(x.shape[1]):w.writerow([repr(float(t[i])),*(repr(float(v)) for v in x[:,i])])
+            channels_csv=buffer.getvalue()
         else:
             blob=args.csv.read_bytes()
             t,x,refs=read_channels(args.csv,blob)
             name=args.csv.stem;origin={'type':'Imported modulation channels','sha256':sha256(blob).hexdigest()}
             tied=tied_minutes(x)
-            if tied and not args.merge_plateaus:
+            if tied and args.estimator in ('count-advanced','hybrid'):
                 print(f'Warning: {len(tied)} of {x.shape[1]//SAMPLES} minutes repeat a value on adjacent samples. '
                       'Count Advanced misses peaks and troughs spread over equal samples and may withhold those minutes. '
-                      'Integer-valued or quantized channels are the usual cause; --merge-plateaus handles them.',file=sys.stderr)
-        estimator=estimates
-        if args.merge_plateaus:
-            origin['estimator']=plateau.NAME
-            estimator=plateau.estimates_plateau
+                      'Integer-valued or quantized channels are the usual cause; --estimator plateau (also spelled --merge-plateaus) handles them.',file=sys.stderr)
+        estimator=ESTIMATORS[args.estimator]
+        if args.estimator in ESTIMATOR_NAMES:
+            origin['estimator']=ESTIMATOR_NAMES[args.estimator]
         body=json.dumps(study(t,x,refs,name,origin,estimator),ensure_ascii=True,allow_nan=False,separators=(',',':'))
         data={'body':body,'sha256':sha256(body.encode()).hexdigest()}
         args.out.parent.mkdir(parents=True,exist_ok=True)
@@ -141,6 +202,7 @@ def main(argv=None):
             result=Path(temp)/'complete';result.mkdir()
             (result/'recording.json').write_text(json.dumps(data,allow_nan=False,separators=(',',':'))+'\n',encoding='utf-8')
             (result/'index.html').write_text(render(data),encoding='utf-8')
+            if channels_csv is not None:(result/'channels.csv').write_text(channels_csv,encoding='utf-8')
             if args.out.exists():raise ValueError('Destination already exists.')
             result.rename(args.out)
     except (ValueError,OSError,csv.Error) as exc:
