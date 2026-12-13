@@ -8,6 +8,7 @@ from importlib.resources import files
 import json
 import math
 from pathlib import Path
+import sys
 import tempfile
 
 import numpy as np
@@ -66,6 +67,20 @@ def read_channels(path, blob=None):
     return np.asarray(times),np.asarray(values).T,[None]*(len(times)//SAMPLES)
 
 
+def tied_minutes(traces):
+    """Indices of minutes where any channel repeats a finite value on adjacent samples.
+
+    Count Advanced, like RRest CtA.m, misses a turning point spread over equal
+    samples, which can withhold the whole minute. Integer-valued or quantized
+    channels are the usual cause.
+    """
+    minutes=[]
+    for i in range(traces.shape[1]//SAMPLES):
+        x=traces[:,i*SAMPLES:(i+1)*SAMPLES]
+        if ((np.diff(x,axis=1)==0)&np.isfinite(x[:,1:])).any():minutes.append(i)
+    return minutes
+
+
 def study(times,traces,references,name,origin):
     blocks=[]
     for i,ref in enumerate(references):
@@ -106,6 +121,11 @@ def main(argv=None):
             blob=args.csv.read_bytes()
             t,x,refs=read_channels(args.csv,blob)
             name=args.csv.stem;origin={'type':'Imported modulation channels','sha256':sha256(blob).hexdigest()}
+            tied=tied_minutes(x)
+            if tied:
+                print(f'Warning: {len(tied)} of {x.shape[1]//SAMPLES} minutes repeat a value on adjacent samples. '
+                      'Count Advanced misses peaks and troughs spread over equal samples and may withhold those minutes. '
+                      'Integer-valued or quantized channels are the usual cause.',file=sys.stderr)
         body=json.dumps(study(t,x,refs,name,origin),ensure_ascii=True,allow_nan=False,separators=(',',':'))
         data={'body':body,'sha256':sha256(body.encode()).hexdigest()}
         args.out.parent.mkdir(parents=True,exist_ok=True)

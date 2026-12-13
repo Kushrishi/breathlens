@@ -10,7 +10,10 @@ import tempfile
 import unittest
 
 import numpy as np
-from breathlens_modulation.cli import generate, read_channels
+import contextlib
+import io
+
+from breathlens_modulation.cli import generate, main, read_channels, tied_minutes
 from breathlens_modulation.count_advanced import count_advanced, estimates
 
 SECONDS = np.arange(240) / 4
@@ -144,6 +147,24 @@ class CsvContract(unittest.TestCase):
             with self.subTest(name):
                 with self.assertRaisesRegex(ValueError, message):
                     self.read(text)
+
+
+class TiedSampleWarning(unittest.TestCase):
+    def test_flags_only_minutes_with_adjacent_equal_finite_samples(self):
+        clean = np.vstack([sine(12, 0.3)]*3)
+        tied = clean.copy(); tied[2, 10] = tied[2, 11]
+        gap = clean.copy(); gap[0, 10:12] = np.nan
+        self.assertEqual(tied_minutes(np.hstack([clean, tied, gap])), [1])
+
+    def test_inspect_warns_on_integer_channels(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'integer.csv'
+            rows = [f'{i/4},{round(4*s)},{round(4*s)},{round(4*s)}' for i, s in enumerate(sine(12))]
+            path.write_text('seconds,floor,amplitude,interval\n'+'\n'.join(rows)+'\n')
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr), contextlib.redirect_stdout(io.StringIO()):
+                main(['inspect', str(path), '--out', str(Path(tmp)/'view')])
+            self.assertIn('1 of 1 minutes repeat a value', stderr.getvalue())
 
 
 if __name__ == '__main__':

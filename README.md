@@ -38,6 +38,8 @@ Open `index.html` in either new output folder. The companion `recording.json` re
 
 CSV headers must be exactly `seconds,floor,amplitude,interval`. An interrupted CSV clock, incomplete minute or nonfinite text produces an explicit error. Preserve missing samples with empty cells on the original clock. Importing raw PPG, extracting optical modulation and running fitted private estimators fall outside this edition. Agreement between optical channels alone cannot establish respiration or clinical accuracy.
 
+**Known limitation.** Like RRest's `CtA.m`, Count Advanced detects a peak or trough only where samples strictly rise then fall (or the reverse). A turning point spread over two equal samples is missed, and on regular signals the amplitude threshold can then remove the remaining extrema until the minute is withheld. Integer-valued or coarsely quantized channels, such as pulse intervals in whole milliseconds, are affected most: rounding test sinusoids to ±4 levels withheld 28 of 40 minutes. `inspect` warns when a channel repeats a value on adjacent samples. The estimator is kept identical to the RRest adaptation; supply channels at full numerical precision where possible.
+
 ## Reproduce, cite and contribute
 
 Run `python -m unittest discover -s tests -v` after installation. Build, browser and contribution instructions are in [CONTRIBUTING.md](CONTRIBUTING.md). Cite the software version in [CITATION.cff](CITATION.cff) and acknowledge Charlton and colleagues' RRest method. Source origins and dependency terms are in [PROVENANCE.md](PROVENANCE.md). This unpublished release candidate is prepared under [GPL-3.0-or-later](LICENSE).
