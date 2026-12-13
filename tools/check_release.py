@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 PACKAGE = "breathlens_modulation/"
 ASSETS = {"lab.css", "lab.js", "lab.html", "overview.css", "overview.js"}
-EXPECTED = {PACKAGE + name for name in ("cli.py", "count_advanced.py", "plateau.py", "__init__.py")}
+EXPECTED = {PACKAGE + name for name in ("cli.py", "count_advanced.py", "plateau.py", "ppg.py", "spectral.py", "__init__.py")}
 EXPECTED.update(PACKAGE + "assets/" + name for name in ASSETS)
 
 
@@ -32,7 +32,8 @@ def verify(root):
     with tarfile.open(source) as archive:
         names = {m.name.split("/", 1)[-1] for m in archive if m.isfile()}
         required = {"README.md", "CITATION.cff", "examples/triangle.csv", "examples/Modulation_Lab.html",
-                    "tools/check_browser.py", "licenses/RRest-notice.txt", "tests/test_modulation.py"}
+                    "tools/check_browser.py", "licenses/RRest-notice.txt", "tests/test_modulation.py",
+                    "tests/test_ppg_hybrid.py"}
         if not required <= names:
             raise ValueError(f"Source distribution lacks {required - names}")
     return wheel

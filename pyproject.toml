@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "breathlens-modulation"
-version = "0.1.0rc2"
-description = "Offline investigation of respiratory-rate estimates from precomputed modulation traces"
+version = "0.2.0rc1"
+description = "Offline investigation of respiratory-rate estimates from raw PPG or precomputed modulation traces"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE", "licenses/RRest-notice.txt"]
-dependencies = ["numpy>=1.24,<3"]
+dependencies = ["numpy>=1.24,<3", "scipy>=1.10,<2"]
 authors = [{name = "Kush Rishi"}]
 [project.scripts]
 breathlens-modulation = "breathlens_modulation.cli:main"

@@ -6,7 +6,7 @@ authors:
   - family-names: Rishi
     given-names: Kush
     orcid: "https://orcid.org/0009-0005-5799-1268"
-version: 0.1.0rc2
+version: 0.2.0rc1
 license: GPL-3.0-or-later
 keywords:
   - physiological signals

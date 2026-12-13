@@ -2,7 +2,8 @@
 "use strict";
 const byId = (id) => document.getElementById(id);
 const finite = Number.isFinite;
-const names = ["Three-channel median", "Agreement mean"];
+const HYBRID = "hybrid-median6-v1";
+let names = ["Three-channel median", "Agreement mean"];
 const channels = ["Pulse floor", "Pulse amplitude", "Pulse interval"];
 const tones = ["#89e5c4", "#f1bd88", "#bccaf9"];
 const number = BreathLensOverview.rate;
@@ -52,6 +53,16 @@ function validate(data) {
     )
       throw Error("A rate or reference is invalid.");
     if (
+      row.spectral !== undefined &&
+      (data.source.estimator !== HYBRID ||
+        !Array.isArray(row.spectral) ||
+        row.spectral.length !== 3 ||
+        !row.spectral.every((v) => v === null || (finite(v) && v >= 0)))
+    )
+      throw Error("A spectral rate is invalid.");
+    if (data.source.estimator === HYBRID && row.spectral === undefined)
+      throw Error("The hybrid estimator requires spectral rates.");
+    if (
       !Array.isArray(row.traces) ||
       row.traces.length !== 3 ||
       row.traces.some(
@@ -96,11 +107,17 @@ async function openEnvelope(wrapper, version) {
   recordDigest = wrapper.sha256;
   sourceDigest = excerpt ? item.originDigest : recordDigest;
   notes = new Map(excerpt ? [[0, item.note]] : []);
+  const hybrid = data.source.estimator === HYBRID;
+  names = hybrid
+    ? ["Six-rate median", "Agreement median"]
+    : ["Three-channel median", "Agreement mean"];
   byId("origin").textContent =
     data.source.type +
     (data.source.estimator === "count-advanced-plateau-merge-v1"
       ? " · plateau-merging estimator (not RRest)"
-      : "");
+      : hybrid
+        ? " · hybrid estimator: Count Advanced and AR spectra (not RRest)"
+        : "");
   byId("name").textContent = data.name;
   byId("metadata").textContent =
     data.intervals.length +
@@ -192,18 +209,22 @@ function selectInterval(index, position = 120) {
   byId("note").value = notes.get(index) || "";
   byId("window").textContent = timeLabel(c.start) + " – " + timeLabel(c.end);
   let explanation = BreathLensOverview.assessment(asRow(c), names).text;
-  if (c.rates.slice(0, 3).every(finite) && c.rates[4] === null) {
-    const values = c.rates.slice(0, 3),
-      mean = values.reduce((s, v) => s + v, 0) / 3;
-    const sd = Math.sqrt(values.reduce((s, v) => s + (v - mean) ** 2, 0) / 2);
+  const values = c.rates.slice(0, 3).concat(c.spectral || []);
+  if (values.every(finite) && c.rates[4] === null) {
+    const mean = values.reduce((s, v) => s + v, 0) / values.length;
+    const sd = Math.sqrt(
+      values.reduce((s, v) => s + (v - mean) ** 2, 0) / (values.length - 1),
+    );
     explanation =
-      "Channel rates span " +
+      (c.spectral ? "Six rates span " : "Channel rates span ") +
       number(Math.min(...values)) +
       "–" +
       number(Math.max(...values)) +
       "/min. Their sample SD is " +
       number(sd) +
-      "/min. The agreement mean withholds above 4/min.";
+      "/min. The " +
+      names[1].toLowerCase() +
+      " withholds above 4/min.";
   }
   byId("verdict").textContent = explanation;
   byId("outputs").replaceChildren();
@@ -211,6 +232,7 @@ function selectInterval(index, position = 120) {
     ...names.map((n, i) => [n, c.rates[i + 3]]),
     ["Reference", c.ref],
     ...channels.map((n, i) => [n, c.rates[i]]),
+    ...(c.spectral || []).map((v, i) => [channels[i] + " (AR spectrum)", v]),
   ]) {
     const row = document.createElement("div"),
       label = document.createElement("dt"),
