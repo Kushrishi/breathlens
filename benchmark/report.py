@@ -33,7 +33,7 @@ def load(name):
 
 def row(label, s):
     return (f"| {label} | {s['mae_median']:.2f} ({s['mae_q1']:.2f}–{s['mae_q3']:.2f}) | "
-            f"{s['mae_mean']:.2f} ± {s['mae_sd']:.2f} | {s['kept_mean']:.1f} | {s['bias']:+.2f} | {s['within_2']:.0f} |")
+            f"{s['mae_mean']:.2f} ± {s['mae_sd']:.2f} | {s['kept_mean']:.2f} | {s['bias']:+.2f} | {s['within_2']:.0f} |")
 
 
 HEAD = ('| Method | Per-record MAE, median (IQR) | Per-record MAE, mean ± SD (population SD) | Windows with an estimate, % | Bias | Errors within 2/min, % |\n'

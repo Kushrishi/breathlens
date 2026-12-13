@@ -190,7 +190,7 @@ def main(argv=None):
             if tied and args.estimator in ('count-advanced','hybrid'):
                 print(f'Warning: {len(tied)} of {x.shape[1]//SAMPLES} minutes repeat a value on adjacent samples. '
                       'Count Advanced misses peaks and troughs spread over equal samples and may withhold those minutes. '
-                      'Integer-valued or quantized channels are the usual cause; --merge-plateaus handles them.',file=sys.stderr)
+                      'Integer-valued or quantized channels are the usual cause; --estimator plateau (also spelled --merge-plateaus) handles them.',file=sys.stderr)
         estimator=ESTIMATORS[args.estimator]
         if args.estimator in ESTIMATOR_NAMES:
             origin['estimator']=ESTIMATOR_NAMES[args.estimator]

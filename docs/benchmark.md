@@ -89,13 +89,13 @@ estimate minus reference over all scored windows.
 
 | Method | Per-record MAE, median (IQR) | Per-record MAE, mean ± SD (population SD) | Windows with an estimate, % | Bias | Errors within 2/min, % |
 | --- | --- | --- | --- | --- | --- |
-| A. Count Advanced, three-channel median (BreathLens default) | 1.52 (0.67–2.79) | 2.38 ± 2.54 | 100.0 | +1.46 | 61 |
-| A. Count Advanced, agreement mean (RRest/Karlen fusion rule) | 2.00 (1.00–3.39) | 2.58 ± 2.32 | 83.8 | +1.51 | 61 |
-| B. Pimentel-style AR spectrum (reimplementation) | 0.51 (0.17–2.14) | 1.86 ± 2.76 | 100.0 | +0.06 | 82 |
-| C. Median of A channels and B | 1.12 (0.41–2.13) | 1.96 ± 2.36 | 100.0 | +1.15 | 71 |
-| D. Hybrid six-rate median (`--estimator hybrid`) | 0.51 (0.21–2.11) | 1.65 ± 2.28 | 100.0 | +0.75 | 77 |
-| D. Hybrid agreement median (withholds if SD > 4) | 0.32 (0.17–1.34) | 1.12 ± 2.47 | 69.2 | +0.42 | 90 |
-| HeartPy 1.2.7 `breathingrate` | 1.35 (0.86–3.17) | 3.10 ± 4.90 | 100.0 | -1.18 | 75 |
+| A. Count Advanced, three-channel median (BreathLens default) | 1.52 (0.67–2.79) | 2.38 ± 2.54 | 100.00 | +1.46 | 61 |
+| A. Count Advanced, agreement mean (RRest/Karlen fusion rule) | 2.00 (1.00–3.39) | 2.58 ± 2.32 | 83.76 | +1.51 | 61 |
+| B. Pimentel-style AR spectrum (reimplementation) | 0.51 (0.17–2.14) | 1.86 ± 2.76 | 100.00 | +0.06 | 82 |
+| C. Median of A channels and B | 1.12 (0.41–2.13) | 1.96 ± 2.36 | 100.00 | +1.15 | 71 |
+| D. Hybrid six-rate median (`--estimator hybrid`) | 0.51 (0.21–2.11) | 1.65 ± 2.28 | 100.00 | +0.75 | 77 |
+| D. Hybrid agreement median (withholds if SD > 4) | 0.32 (0.17–1.34) | 1.12 ± 2.47 | 69.25 | +0.42 | 90 |
+| HeartPy 1.2.7 `breathingrate` | 1.35 (0.86–3.17) | 3.10 ± 4.90 | 100.00 | -1.18 | 75 |
 
 Paired by record (D minus comparator; negative favours D; 95% percentile bootstrap CI over records, unadjusted for the 18 comparisons):
 
@@ -107,12 +107,12 @@ Paired by record (D minus comparator; negative favours D; 95% percentile bootstr
 
 | Method | Per-record MAE, median (IQR) | Per-record MAE, mean ± SD (population SD) | Windows with an estimate, % | Bias | Errors within 2/min, % |
 | --- | --- | --- | --- | --- | --- |
-| A. Count Advanced, three-channel median (BreathLens default) | 1.79 (0.74–3.06) | 2.48 ± 2.50 | 100.0 | +1.54 | 59 |
-| A. Count Advanced, agreement mean (RRest/Karlen fusion rule) | 1.85 (1.25–3.41) | 2.62 ± 2.38 | 76.8 | +1.43 | 62 |
-| B. Pimentel-style AR spectrum (reimplementation) | 1.09 (0.24–1.89) | 1.83 ± 2.33 | 100.0 | +0.08 | 84 |
-| C. Median of A channels and B | 1.36 (0.52–2.42) | 2.03 ± 2.30 | 100.0 | +1.16 | 70 |
-| D. Hybrid six-rate median (`--estimator hybrid`) | 0.78 (0.24–2.51) | 1.74 ± 2.27 | 100.0 | +0.78 | 76 |
-| D. Hybrid agreement median (withholds if SD > 4) | 0.46 (0.21–1.19) | 1.13 ± 2.36 | 64.8 | +0.26 | 92 |
+| A. Count Advanced, three-channel median (BreathLens default) | 1.79 (0.74–3.06) | 2.48 ± 2.50 | 99.96 | +1.54 | 59 |
+| A. Count Advanced, agreement mean (RRest/Karlen fusion rule) | 1.85 (1.25–3.41) | 2.62 ± 2.38 | 76.84 | +1.43 | 62 |
+| B. Pimentel-style AR spectrum (reimplementation) | 1.09 (0.24–1.89) | 1.83 ± 2.33 | 100.00 | +0.08 | 84 |
+| C. Median of A channels and B | 1.36 (0.52–2.42) | 2.03 ± 2.30 | 99.96 | +1.16 | 70 |
+| D. Hybrid six-rate median (`--estimator hybrid`) | 0.78 (0.24–2.51) | 1.74 ± 2.27 | 99.96 | +0.78 | 76 |
+| D. Hybrid agreement median (withholds if SD > 4) | 0.46 (0.21–1.19) | 1.13 ± 2.36 | 64.83 | +0.26 | 92 |
 
 Paired by record (D minus comparator; negative favours D; 95% percentile bootstrap CI over records, unadjusted for the 18 comparisons):
 
@@ -124,13 +124,13 @@ Paired by record (D minus comparator; negative favours D; 95% percentile bootstr
 
 | Method | Per-record MAE, median (IQR) | Per-record MAE, mean ± SD (population SD) | Windows with an estimate, % | Bias | Errors within 2/min, % |
 | --- | --- | --- | --- | --- | --- |
-| A. Count Advanced, three-channel median (BreathLens default) | 2.02 (1.30–3.04) | 2.58 ± 2.13 | 100.0 | -0.03 | 54 |
-| A. Count Advanced, agreement mean (RRest/Karlen fusion rule) | 1.85 (1.20–3.18) | 2.46 ± 1.84 | 72.2 | -0.14 | 55 |
-| B. Pimentel-style AR spectrum (reimplementation) | 2.81 (1.67–5.61) | 3.93 ± 3.26 | 100.0 | -2.59 | 57 |
-| C. Median of A channels and B | 1.76 (1.13–2.93) | 2.42 ± 2.05 | 100.0 | -0.48 | 59 |
-| D. Hybrid six-rate median (`--estimator hybrid`) | 1.83 (1.05–3.80) | 2.63 ± 2.16 | 100.0 | -1.00 | 58 |
-| D. Hybrid agreement median (withholds if SD > 4) | 1.24 (0.62–2.90) | 2.26 ± 2.45 | 42.1 | -1.45 | 66 |
-| HeartPy 1.2.7 `breathingrate` | 3.30 (2.28–5.22) | 3.90 ± 2.39 | 100.0 | -2.47 | 52 |
+| A. Count Advanced, three-channel median (BreathLens default) | 2.02 (1.30–3.04) | 2.58 ± 2.13 | 100.00 | -0.03 | 54 |
+| A. Count Advanced, agreement mean (RRest/Karlen fusion rule) | 1.85 (1.20–3.18) | 2.46 ± 1.84 | 72.21 | -0.14 | 55 |
+| B. Pimentel-style AR spectrum (reimplementation) | 2.81 (1.67–5.61) | 3.93 ± 3.26 | 100.00 | -2.59 | 57 |
+| C. Median of A channels and B | 1.76 (1.13–2.93) | 2.42 ± 2.05 | 100.00 | -0.48 | 59 |
+| D. Hybrid six-rate median (`--estimator hybrid`) | 1.83 (1.05–3.80) | 2.63 ± 2.16 | 100.00 | -1.00 | 58 |
+| D. Hybrid agreement median (withholds if SD > 4) | 1.24 (0.62–2.90) | 2.26 ± 2.45 | 42.10 | -1.45 | 66 |
+| HeartPy 1.2.7 `breathingrate` | 3.30 (2.28–5.22) | 3.90 ± 2.39 | 100.00 | -2.47 | 52 |
 
 Paired by record (D minus comparator; negative favours D; 95% percentile bootstrap CI over records, unadjusted for the 18 comparisons):
 
@@ -142,12 +142,12 @@ Paired by record (D minus comparator; negative favours D; 95% percentile bootstr
 
 | Method | Per-record MAE, median (IQR) | Per-record MAE, mean ± SD (population SD) | Windows with an estimate, % | Bias | Errors within 2/min, % |
 | --- | --- | --- | --- | --- | --- |
-| A. Count Advanced, three-channel median (BreathLens default) | 2.16 (1.49–3.34) | 2.74 ± 2.04 | 100.0 | +0.29 | 50 |
-| A. Count Advanced, agreement mean (RRest/Karlen fusion rule) | 2.03 (1.51–3.30) | 2.67 ± 1.76 | 62.6 | +0.11 | 52 |
-| B. Pimentel-style AR spectrum (reimplementation) | 2.94 (1.63–5.42) | 3.88 ± 2.94 | 100.0 | -2.14 | 58 |
-| C. Median of A channels and B | 1.87 (1.25–2.96) | 2.52 ± 1.95 | 100.0 | -0.24 | 58 |
-| D. Hybrid six-rate median (`--estimator hybrid`) | 1.97 (1.20–3.54) | 2.66 ± 2.08 | 100.0 | -0.70 | 58 |
-| D. Hybrid agreement median (withholds if SD > 4) | 1.77 (0.88–3.04) | 2.37 ± 2.22 | 37.3 | -1.20 | 65 |
+| A. Count Advanced, three-channel median (BreathLens default) | 2.16 (1.49–3.34) | 2.74 ± 2.04 | 100.00 | +0.29 | 50 |
+| A. Count Advanced, agreement mean (RRest/Karlen fusion rule) | 2.03 (1.51–3.30) | 2.67 ± 1.76 | 62.61 | +0.11 | 52 |
+| B. Pimentel-style AR spectrum (reimplementation) | 2.94 (1.63–5.42) | 3.88 ± 2.94 | 100.00 | -2.14 | 58 |
+| C. Median of A channels and B | 1.87 (1.25–2.96) | 2.52 ± 1.95 | 100.00 | -0.24 | 58 |
+| D. Hybrid six-rate median (`--estimator hybrid`) | 1.97 (1.20–3.54) | 2.66 ± 2.08 | 100.00 | -0.70 | 58 |
+| D. Hybrid agreement median (withholds if SD > 4) | 1.77 (0.88–3.04) | 2.37 ± 2.22 | 37.27 | -1.20 | 65 |
 
 Paired by record (D minus comparator; negative favours D; 95% percentile bootstrap CI over records, unadjusted for the 18 comparisons):
 
@@ -159,13 +159,13 @@ Paired by record (D minus comparator; negative favours D; 95% percentile bootstr
 
 | Method | Per-record MAE, median (IQR) | Per-record MAE, mean ± SD (population SD) | Windows with an estimate, % | Bias | Errors within 2/min, % |
 | --- | --- | --- | --- | --- | --- |
-| A. Count Advanced, three-channel median (BreathLens default) | 1.99 (1.36–3.33) | 2.66 ± 2.32 | 100.0 | +1.02 | 52 |
-| A. Count Advanced, agreement mean (RRest/Karlen fusion rule) | 1.90 (1.51–3.14) | 2.60 ± 2.29 | 75.8 | +1.17 | 50 |
-| B. Pimentel-style AR spectrum (reimplementation) | 2.54 (0.88–4.19) | 2.86 ± 2.25 | 100.0 | -1.91 | 60 |
-| C. Median of A channels and B | 2.02 (1.11–2.67) | 2.33 ± 2.17 | 100.0 | +0.35 | 59 |
-| D. Hybrid six-rate median (`--estimator hybrid`) | 1.88 (1.20–2.63) | 2.20 ± 1.99 | 100.0 | -0.16 | 63 |
-| D. Hybrid agreement median (withholds if SD > 4) | 1.68 (0.58–2.28) | 2.02 ± 2.07 | 53.7 | -0.40 | 72 |
-| HeartPy 1.2.7 `breathingrate` | 2.50 (1.12–3.57) | 2.72 ± 2.08 | 97.0 | -1.03 | 70 |
+| A. Count Advanced, three-channel median (BreathLens default) | 1.99 (1.36–3.33) | 2.66 ± 2.32 | 100.00 | +1.02 | 52 |
+| A. Count Advanced, agreement mean (RRest/Karlen fusion rule) | 1.90 (1.51–3.14) | 2.60 ± 2.29 | 75.82 | +1.17 | 50 |
+| B. Pimentel-style AR spectrum (reimplementation) | 2.54 (0.88–4.19) | 2.86 ± 2.25 | 100.00 | -1.91 | 60 |
+| C. Median of A channels and B | 2.02 (1.11–2.67) | 2.33 ± 2.17 | 100.00 | +0.35 | 59 |
+| D. Hybrid six-rate median (`--estimator hybrid`) | 1.88 (1.20–2.63) | 2.20 ± 1.99 | 100.00 | -0.16 | 63 |
+| D. Hybrid agreement median (withholds if SD > 4) | 1.68 (0.58–2.28) | 2.02 ± 2.07 | 53.70 | -0.40 | 72 |
+| HeartPy 1.2.7 `breathingrate` | 2.50 (1.12–3.57) | 2.72 ± 2.08 | 96.99 | -1.03 | 70 |
 
 Paired by record (D minus comparator; negative favours D; 95% percentile bootstrap CI over records, unadjusted for the 18 comparisons):
 
@@ -177,12 +177,12 @@ Paired by record (D minus comparator; negative favours D; 95% percentile bootstr
 
 | Method | Per-record MAE, median (IQR) | Per-record MAE, mean ± SD (population SD) | Windows with an estimate, % | Bias | Errors within 2/min, % |
 | --- | --- | --- | --- | --- | --- |
-| A. Count Advanced, three-channel median (BreathLens default) | 2.19 (1.63–3.88) | 3.04 ± 2.58 | 99.7 | +1.39 | 48 |
-| A. Count Advanced, agreement mean (RRest/Karlen fusion rule) | 2.22 (1.71–3.41) | 3.06 ± 2.49 | 69.2 | +1.41 | 49 |
-| B. Pimentel-style AR spectrum (reimplementation) | 2.91 (1.35–4.43) | 2.99 ± 2.00 | 100.0 | -1.52 | 60 |
-| C. Median of A channels and B | 2.18 (1.45–2.82) | 2.64 ± 2.37 | 99.7 | +0.67 | 57 |
-| D. Hybrid six-rate median (`--estimator hybrid`) | 2.10 (1.45–2.68) | 2.46 ± 2.09 | 99.7 | +0.24 | 61 |
-| D. Hybrid agreement median (withholds if SD > 4) | 1.78 (1.07–2.16) | 2.03 ± 1.67 | 47.4 | -0.21 | 72 |
+| A. Count Advanced, three-channel median (BreathLens default) | 2.19 (1.63–3.88) | 3.04 ± 2.58 | 99.71 | +1.39 | 48 |
+| A. Count Advanced, agreement mean (RRest/Karlen fusion rule) | 2.22 (1.71–3.41) | 3.06 ± 2.49 | 69.21 | +1.41 | 49 |
+| B. Pimentel-style AR spectrum (reimplementation) | 2.91 (1.35–4.43) | 2.99 ± 2.00 | 100.00 | -1.52 | 60 |
+| C. Median of A channels and B | 2.18 (1.45–2.82) | 2.64 ± 2.37 | 99.71 | +0.67 | 57 |
+| D. Hybrid six-rate median (`--estimator hybrid`) | 2.10 (1.45–2.68) | 2.46 ± 2.09 | 99.71 | +0.24 | 61 |
+| D. Hybrid agreement median (withholds if SD > 4) | 1.78 (1.07–2.16) | 2.03 ± 1.67 | 47.35 | -0.21 | 72 |
 
 Paired by record (D minus comparator; negative favours D; 95% percentile bootstrap CI over records, unadjusted for the 18 comparisons):
 
@@ -202,12 +202,12 @@ Paired by record (D minus comparator; negative favours D; 95% percentile bootstr
 
 | Method | Per-record MAE, median (IQR) | Per-record MAE, mean ± SD (population SD) | Windows with an estimate, % | Bias | Errors within 2/min, % |
 | --- | --- | --- | --- | --- | --- |
-| A. Count Advanced, three-channel median (BreathLens default) | 1.99 (1.36–3.33) | 2.40 ± 1.42 | 100.0 | +0.92 | 52 |
-| A. Count Advanced, agreement mean (RRest/Karlen fusion rule) | 1.90 (1.51–3.14) | 2.35 ± 1.39 | 75.8 | +1.04 | 51 |
-| B. Pimentel-style AR spectrum (reimplementation) | 2.44 (0.63–4.15) | 2.64 ± 2.09 | 100.0 | -2.00 | 60 |
-| C. Median of A channels and B | 2.02 (1.11–2.67) | 2.08 ± 1.23 | 100.0 | +0.25 | 59 |
-| D. Hybrid six-rate median (`--estimator hybrid`) | 1.88 (1.20–2.63) | 1.98 ± 1.28 | 100.0 | -0.25 | 64 |
-| D. Hybrid agreement median (withholds if SD > 4) | 1.68 (0.58–2.28) | 1.87 ± 1.75 | 54.7 | -0.49 | 73 |
+| A. Count Advanced, three-channel median (BreathLens default) | 1.99 (1.36–3.33) | 2.40 ± 1.42 | 100.00 | +0.92 | 52 |
+| A. Count Advanced, agreement mean (RRest/Karlen fusion rule) | 1.90 (1.51–3.14) | 2.35 ± 1.39 | 75.82 | +1.04 | 51 |
+| B. Pimentel-style AR spectrum (reimplementation) | 2.44 (0.63–4.15) | 2.64 ± 2.09 | 100.00 | -2.00 | 60 |
+| C. Median of A channels and B | 2.02 (1.11–2.67) | 2.08 ± 1.23 | 100.00 | +0.25 | 59 |
+| D. Hybrid six-rate median (`--estimator hybrid`) | 1.88 (1.20–2.63) | 1.98 ± 1.28 | 100.00 | -0.25 | 64 |
+| D. Hybrid agreement median (withholds if SD > 4) | 1.68 (0.58–2.28) | 1.87 ± 1.75 | 54.70 | -0.49 | 73 |
 <!-- tables:end -->
 
 ## Limits
@@ -230,13 +230,14 @@ Paired by record (D minus comparator; negative favours D; 95% percentile bootstr
   breaths; BIDMC windows where the two annotators differ by more than 2/min are
   excluded. VitalDB's reference is the anaesthesia machine's capnography rate,
   and most of those patients were mechanically ventilated at a steady rate.
-  In one VitalDB case (0009) all 35 scored windows have a reference of 0–2/min
-  while the PPG continues; a post hoc table excludes them.
+  Some VitalDB references fall below 4/min while the PPG continues: 35 of the
+  37 windows of case 0009 at 64 s (values 0–2/min), and at 32 s 40 windows from
+  cases 0009 and 0018. A post hoc table excludes them at 64 s.
 - **Reimplementations.** Methods B, D's AR step and the PPG front end are
   reimplemented from published descriptions, not the authors' code.
 - **Beat gaps.** When a detected pulse has no valid onset it is dropped, and the
-  interval channel then spans two beats. This is rare and was left unchanged
-  because the method was fixed before scoring.
+  interval channel then spans two beats. How often this happened was not
+  measured; it was left unchanged because the method was fixed before scoring.
 - **Edge transients.** Band-pass filtering and interpolation can distort the
   first seconds of each channel. Windows at the start of a record include them.
 - **Scope.** Adults and children at rest or under anaesthesia, finger PPG. No

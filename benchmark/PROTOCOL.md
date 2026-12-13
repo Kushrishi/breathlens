@@ -10,12 +10,8 @@ Development data: CapnoBase IEEE TBME benchmark (42 x 8 min). Held-out data:
 BIDMC (53 x 8 min). The baseline (RRest Count Advanced per channel, median and
 SD <= 4 fusion), a reimplementation of the Pimentel et al. (2017) AR method and
 HeartPy had already been scored on both datasets with the raw-PPG front end in
-`src/breathlens_modulation/ppg.py`. That front end was written once and its
-parameters were not tuned on either dataset. The repository history cannot
-confirm this, because the work was committed in one commit.
-
-Because A and B had been scored on BIDMC before candidates C and D were
-defined, BIDMC is not a clean held-out set for D. Only VitalDB (section 2) is.
+`src/breathlens_modulation/ppg.py`. That front end was written once and has not
+been changed since; no parameter was tuned on either dataset.
 
 Candidates, all on the same 4 Hz floor/amplitude/interval channels, every
 window, no tuning:
@@ -36,7 +32,7 @@ Outcome on CapnoBase: D was selected (0.78 and 0.51; A 1.79 and 1.52; B 1.09 and
 
 ## 2. After the BIDMC run, before any VitalDB data was opened
 
-BIDMC result (validation, see above): D did not beat A when paired by record (D better in 23 of 53
+BIDMC result: D did not beat A when paired by record (D better in 23 of 53
 records at 64 s), although D's per-record-MAE median was lower. Because BIDMC
 has now informed us, a third, untouched dataset was added as the final held-out
 test. No candidate, parameter or rule was changed before it ran.
@@ -71,7 +67,24 @@ test. No candidate, parameter or rule was changed before it ran.
 
 - VitalDB windows whose reference is below 4 breaths/min (capnography reading 0
   to 2, that is no detected breathing, while the ventilator runs) fall outside
-  every method's range. All 35 such windows are from one case (0009). A sensitivity summary excluding them is reported
+  every method's range. A sensitivity summary excluding them is reported
   separately; the primary VitalDB numbers keep them, as pre-declared.
 - 60 s non-overlapping windows, the lab's native unit, are reported as a
   secondary view.
+
+## 5. Added after an in-project review (2026-12-13, after all results above)
+
+These notes were written after every result had been seen. They correct how the
+sections above can be read; they did not change any method or result.
+
+- Because A and B had been scored on BIDMC before candidates C and D were
+  defined, and D combines them, BIDMC is a validation set for D, not a clean
+  held-out set as section 1 calls it. Only VitalDB (section 2) was opened after
+  D was fixed.
+- Section 1 says the front end "has not been changed since". The repository
+  cannot confirm that order, because the work was committed in one commit.
+- "100% coverage" in section 1 is approximate at 32 s: A, C and D have an
+  estimate in 99.96% of CapnoBase windows.
+- The windows with a VitalDB reference below 4 breaths/min come from case 0009
+  (35 of its 37 windows at 64 s); at 32 s there are 40 such windows, 36 from
+  0009 and 4 from 0018.
