@@ -5,9 +5,14 @@ type: software
 authors:
   - family-names: Rishi
     given-names: Kush
+    orcid: "https://orcid.org/0009-0005-5799-1268"
 version: 0.1.0rc2
 license: GPL-3.0-or-later
 keywords:
   - physiological signals
   - respiratory modulation
   - reproducible software
+abstract: >-
+  Offline investigation of respiratory-rate estimates from precomputed modulation traces.
+repository-code: "https://github.com/Kushrishi/breathlens"
+url: "https://kushrishi.com"
