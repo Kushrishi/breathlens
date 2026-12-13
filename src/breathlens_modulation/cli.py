@@ -187,7 +187,7 @@ def main(argv=None):
             t,x,refs=read_channels(args.csv,blob)
             name=args.csv.stem;origin={'type':'Imported modulation channels','sha256':sha256(blob).hexdigest()}
             tied=tied_minutes(x)
-            if tied and args.estimator=='count-advanced' and not args.merge_plateaus:
+            if tied and args.estimator in ('count-advanced','hybrid'):
                 print(f'Warning: {len(tied)} of {x.shape[1]//SAMPLES} minutes repeat a value on adjacent samples. '
                       'Count Advanced misses peaks and troughs spread over equal samples and may withhold those minutes. '
                       'Integer-valued or quantized channels are the usual cause; --merge-plateaus handles them.',file=sys.stderr)

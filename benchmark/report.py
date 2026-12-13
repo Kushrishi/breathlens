@@ -33,17 +33,18 @@ def load(name):
 
 def row(label, s):
     return (f"| {label} | {s['mae_median']:.2f} ({s['mae_q1']:.2f}–{s['mae_q3']:.2f}) | "
-            f"{s['mae_mean']:.2f} ± {s['mae_sd']:.2f} | {s['kept_mean']:.0f} | {s['bias']:+.2f} | {s['within_2']:.0f} |")
+            f"{s['mae_mean']:.2f} ± {s['mae_sd']:.2f} | {s['kept_mean']:.1f} | {s['bias']:+.2f} | {s['within_2']:.0f} |")
 
 
-HEAD = ('| Method | Per-record MAE, median (IQR) | Per-record MAE, mean ± SD | Windows with an estimate, % | Bias | Errors within 2/min, % |\n'
+HEAD = ('| Method | Per-record MAE, median (IQR) | Per-record MAE, mean ± SD (population SD) | Windows with an estimate, % | Bias | Errors within 2/min, % |\n'
         '| --- | --- | --- | --- | --- | --- |')
 
 
 def tables():
     out = []
-    for dataset, title in (('capnobase', 'CapnoBase (development set)'), ('bidmc', 'BIDMC (held out)'),
-                           ('vitaldb', 'VitalDB (fresh held-out set)')):
+    for dataset, title in (('capnobase', 'CapnoBase (development set; D selected here)'),
+                           ('bidmc', 'BIDMC (validation; A and B were scored here before D was defined)'),
+                           ('vitaldb', 'VitalDB (held out; opened after D was fixed)')):
         for w in (64, 32):
             r = load(f'{dataset}_w{w}_s3.json.gz')
             n = r['summary']['D_hybrid_median6']
@@ -59,11 +60,11 @@ def tables():
                 except FileNotFoundError:
                     pass
             out.append('')
-            out.append('Paired by record (D minus comparator; negative favours D; 95% bootstrap CI over records):\n')
+            out.append('Paired by record (D minus comparator; negative favours D; 95% percentile bootstrap CI over records, unadjusted for the 18 comparisons):\n')
             for k, p in r['paired'].items():
                 other = LABELS[k.split('-', 1)[1]].split(' (')[0]
                 out.append(f"- vs {other}: median difference {p['median_difference']:+.2f} "
-                           f"[{p['ci_low']:+.2f}, {p['ci_high']:+.2f}], D lower in {p['a_better']} of {p['records']} records")
+                           f"[{p['ci_low']:+.3f}, {p['ci_high']:+.3f}], D lower in {p['a_better']} of {p['records']} records")
             out.append('')
     out.append('#### 60 s non-overlapping windows (the lab\'s native unit; secondary)\n')
     out.append('| Dataset | ' + ' | '.join(LABELS[m].split(' (')[0] for m in ('A_count_advanced_median', 'B_pimentel_style_ar', 'D_hybrid_median6')) + ' |')

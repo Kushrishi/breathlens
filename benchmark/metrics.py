@@ -48,6 +48,8 @@ def summarise(records, method, min_reference=None):
             maes.append(float(np.mean(np.abs(est[ok]-ref[ok]))))
             errors.extend(est[ok]-ref[ok])
     maes, errors = np.array(maes), np.array(errors)
+    if not len(maes):
+        return dict(records=len(kept), records_with_estimates=0, windows=0, kept_mean=float(np.mean(kept)) if kept else 0.0)
     return dict(records=len(kept), records_with_estimates=len(maes), windows=len(errors),
                 mae_median=float(np.median(maes)), mae_q1=float(np.percentile(maes, 25)),
                 mae_q3=float(np.percentile(maes, 75)), mae_mean=float(np.mean(maes)), mae_sd=float(np.std(maes)),

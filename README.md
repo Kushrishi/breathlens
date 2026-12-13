@@ -2,7 +2,7 @@
 
 Inspect a respiratory-rate estimate all the way back to the three optical modulation channels that produced it. This offline research tool starts from a raw photoplethysmogram (PPG) or from precomputed channels, shows what each channel reported, when fusion withheld a rate, and the samples behind that decision.
 
-On three public datasets with independent respiratory references (CapnoBase, BIDMC and VitalDB), the opt-in hybrid estimator gave a median per-record error of 0.51, 1.83 and 1.88 breaths/min on 64-second windows, with an estimate in every window. In a published 64-second comparison of five classical methods, medians ranged from 0.8 to 10.2 on CapnoBase and from 2.3 to 5.7 on BIDMC, with different reference processing. The hybrid was selected on CapnoBase, so only BIDMC and VitalDB are held out. Details, paired comparisons and limits are in [docs/benchmark.md](docs/benchmark.md).
+On three public datasets with independent respiratory references (CapnoBase, BIDMC and VitalDB), the opt-in hybrid estimator gave a median per-record error of 0.51, 1.83 and 1.88 breaths/min on 64-second windows, with an estimate in every window. In Pimentel and colleagues' published 64-second comparison of five classical methods, medians ranged from 0.8 to 10.2 on CapnoBase and from 2.3 to 5.7 on BIDMC, with different reference processing. The hybrid was selected on CapnoBase and BIDMC had already been seen, so only VitalDB is a clean held-out test; on BIDMC the hybrid did not beat the default estimator. Details, paired comparisons and limits are in [docs/benchmark.md](docs/benchmark.md).
 
 ![Generated fourth minute with a doubled pulse-amplitude rhythm, the three synchronized traces and withheld agreement mean](docs/modulation-lab.png)
 

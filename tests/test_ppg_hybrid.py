@@ -169,6 +169,19 @@ class Command(unittest.TestCase):
                 self.assertEqual(a['rates'][:3], b['rates'][:3])
             self.assertIn('hybrid-median6-v1', (tmp/'view/index.html').read_text())
 
+    def test_hybrid_still_warns_on_tied_channels(self):
+        # Three of the six hybrid rates come from Count Advanced, which misses plateaus.
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            t = np.arange(240)/4
+            with (tmp/'int.csv').open('w', newline='') as f:
+                w = csv.writer(f); w.writerow(['seconds', 'floor', 'amplitude', 'interval'])
+                for i, s in enumerate(t):
+                    v = round(4*np.sin(2*np.pi*12/60*s))
+                    w.writerow([s, v, v, v])
+            self.assertIn('Warning', self.run_main(['inspect', str(tmp/'int.csv'), '--estimator', 'hybrid', '--out', str(tmp/'a')]))
+            self.assertNotIn('Warning', self.run_main(['inspect', str(tmp/'int.csv'), '--estimator', 'plateau', '--out', str(tmp/'b')]))
+
     def test_ppg_command_errors(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
