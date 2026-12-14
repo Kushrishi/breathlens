@@ -7,6 +7,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Question | Answer | Checked on |
 | --- | --- | --- |
 | [How close is it to a breathing reference on unseen surgical patients?](#held-out-error) | Shown | Level 4, independent data |
+| [Does it reach the accuracy a cleared pulse oximeter states?](#device-figures) | Unclear | Level 4, independent data |
 | [How close is it on intensive-care patients?](#bidmc-error) | Shown | Level 2, development data |
 | [Is the hybrid estimator better than the default one?](#hybrid-vs-default) | Unclear | Level 4, independent data |
 | [Does each reading's 90% range contain the true rate about 90% of the time on unseen patients?](#reading-range-coverage) | Shown | Level 3, held-out data |
@@ -26,6 +27,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Uncertainty | Middle half of recordings: 1.20 to 2.63 breaths/min (interquartile range of per-recording errors) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): VitalDB, 35 surgical recordings with a capnography breathing reference. Plan fixed before the result was seen. |
 | Does not show | Anaesthetised adults lying still; not people moving, children or phone cameras. A typical error, not a range for any single reading. A research benchmark, not a clinical validation. |
+| Details | [docs/benchmark.md](../docs/benchmark.md) |
+
+<a id="device-figures"></a>
+
+## Does it reach the accuracy a cleared pulse oximeter states?
+
+**Unclear.** Close, but not shown. On unseen surgical patients its root-mean-square error was 2.74 breaths/min, under the 3 breaths/min a cleared device states, but the interval reaches 3.31.
+
+| | |
+| --- | --- |
+| Number | 2.74 breaths/min: root-mean-square error over all 64-second windows with a reference of 4 to 70 breaths/min (hybrid estimator), the form used in device clearances such as Masimo RRp (FDA K193242) |
+| Uncertainty | 95% interval: 2.22 to 3.31 breaths/min (bootstrap over recordings, 4,000 resamples) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): VitalDB, 35 surgical recordings with a capnography reference, opened after the method was fixed. Plan not fixed in advance. |
+| Does not show | The device figure comes from the maker's own testing on its own subjects; this compares numbers, not devices. This way of scoring was chosen after the held-out errors were known. 35 recordings; more would narrow the interval. |
 | Details | [docs/benchmark.md](../docs/benchmark.md) |
 
 <a id="bidmc-error"></a>

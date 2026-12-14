@@ -1,0 +1,226 @@
+{
+ "bootstrap": {
+  "draws": 4000,
+  "seed": 20261214,
+  "unit": "record"
+ },
+ "datasets": {
+  "bidmc": {
+   "methods": {
+    "A_count_advanced_median": {
+     "arms": 3.810084253613523,
+     "arms_95": [
+      2.9116675385210886,
+      4.686612549299301
+     ],
+     "mean_error": -0.026876667158771683,
+     "mean_error_95": [
+      -0.8862336291414181,
+      0.9144946051646572
+     ],
+     "records": 53,
+     "verdict": "unclear",
+     "windows": 7099,
+     "windows_reported_percent": 100.0
+    },
+    "B_pimentel_style_ar": {
+     "arms": 6.411331351005272,
+     "arms_95": [
+      5.280945163888776,
+      7.549793003737622
+     ],
+     "mean_error": -2.594540040763709,
+     "mean_error_95": [
+      -3.7140120971971964,
+      -1.4210380831912532
+     ],
+     "records": 53,
+     "verdict": "not met",
+     "windows": 7099,
+     "windows_reported_percent": 100.0
+    },
+    "D_hybrid_agreement": {
+     "arms": 3.6351554916400937,
+     "arms_95": [
+      2.6542823081471942,
+      4.571455339428354
+     ],
+     "mean_error": -1.4507756762180763,
+     "mean_error_95": [
+      -2.3603715476726275,
+      -0.5242060296671186
+     ],
+     "records": 50,
+     "verdict": "unclear",
+     "windows": 2986,
+     "windows_reported_percent": 42.062262290463444
+    },
+    "D_hybrid_median6": {
+     "arms": 4.088650601385837,
+     "arms_95": [
+      3.1817027695942746,
+      4.999571781147307
+     ],
+     "mean_error": -0.9966687927355389,
+     "mean_error_95": [
+      -1.8255701593766114,
+      -0.08260320229438714
+     ],
+     "records": 53,
+     "verdict": "not met",
+     "windows": 7099,
+     "windows_reported_percent": 100.0
+    }
+   },
+   "role": "seen before the method was fixed"
+  },
+  "capnobase": {
+   "methods": {
+    "A_count_advanced_median": {
+     "arms": 3.5108941302144134,
+     "arms_95": [
+      2.5043477768550355,
+      4.538909977808767
+     ],
+     "mean_error": 1.4228595319977007,
+     "mean_error_95": [
+      0.6671754719648751,
+      2.2542824115239974
+     ],
+     "records": 42,
+     "verdict": "unclear",
+     "windows": 5261,
+     "windows_reported_percent": 100.0
+    },
+    "B_pimentel_style_ar": {
+     "arms": 4.535478687789351,
+     "arms_95": [
+      2.990373002791284,
+      5.8820292690894584
+     ],
+     "mean_error": 0.049353758218951736,
+     "mean_error_95": [
+      -0.754627065290971,
+      0.8573781386075865
+     ],
+     "records": 42,
+     "verdict": "unclear",
+     "windows": 5261,
+     "windows_reported_percent": 100.0
+    },
+    "D_hybrid_agreement": {
+     "arms": 1.7176150953474605,
+     "arms_95": [
+      1.000857818392648,
+      2.47985180819054
+     ],
+     "mean_error": 0.4246574769712911,
+     "mean_error_95": [
+      0.18507681814332672,
+      0.7118550563971698
+     ],
+     "records": 42,
+     "verdict": "met",
+     "windows": 3731,
+     "windows_reported_percent": 70.91807641132864
+    },
+    "D_hybrid_median6": {
+     "arms": 3.0264137138049443,
+     "arms_95": [
+      1.9225864027911723,
+      4.147517238075018
+     ],
+     "mean_error": 0.7250347395773422,
+     "mean_error_95": [
+      0.08122324521267534,
+      1.4753192474956311
+     ],
+     "records": 42,
+     "verdict": "unclear",
+     "windows": 5261,
+     "windows_reported_percent": 100.0
+    }
+   },
+   "role": "development"
+  },
+  "vitaldb": {
+   "methods": {
+    "A_count_advanced_median": {
+     "arms": 2.971185864141797,
+     "arms_95": [
+      2.4396265716845216,
+      3.4912478532276836
+     ],
+     "mean_error": 0.9176735233486901,
+     "mean_error_95": [
+      0.09654766172442376,
+      1.758417214379438
+     ],
+     "records": 35,
+     "verdict": "unclear",
+     "windows": 4443,
+     "windows_reported_percent": 100.0
+    },
+    "B_pimentel_style_ar": {
+     "arms": 4.21953352878493,
+     "arms_95": [
+      3.3700665435363546,
+      5.009277662240003
+     ],
+     "mean_error": -1.996151249156003,
+     "mean_error_95": [
+      -2.8211670075614377,
+      -1.2085527035243364
+     ],
+     "records": 35,
+     "verdict": "not met",
+     "windows": 4443,
+     "windows_reported_percent": 100.0
+    },
+    "D_hybrid_agreement": {
+     "arms": 2.2460508084352733,
+     "arms_95": [
+      1.656266819170744,
+      2.9251972684568464
+     ],
+     "mean_error": -0.48969813070677337,
+     "mean_error_95": [
+      -1.166025977451971,
+      0.14159709502060094
+     ],
+     "records": 35,
+     "verdict": "unclear",
+     "windows": 2314,
+     "windows_reported_percent": 52.0819266261535
+    },
+    "D_hybrid_median6": {
+     "arms": 2.7390537840231826,
+     "arms_95": [
+      2.2165528217932295,
+      3.3144450028034274
+     ],
+     "mean_error": -0.2540046298131371,
+     "mean_error_95": [
+      -0.9999935100779274,
+      0.4720985126601165
+     ],
+     "records": 35,
+     "verdict": "unclear",
+     "windows": 4443,
+     "windows_reported_percent": 100.0
+    }
+   },
+   "role": "held out"
+  }
+ },
+ "device": {
+  "arms": 3.0,
+  "mean_error": 1.0,
+  "name": "Masimo RRp (FDA 510(k) K193242)"
+ },
+ "reference_range": [
+  4.0,
+  70.0
+ ],
+ "window": "w64_s3"
+}
