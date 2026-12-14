@@ -29,6 +29,7 @@ def build(output):
         raise SystemExit("web/index.html WHEEL constant does not match the built wheel")
     for name in ("index.html", "example-bidmc_01.csv", "example-reference.json", "README.md"):
         shutil.copyfile(WEB / name, output / name)
+    shutil.copytree(WEB / "camera", output / "camera", ignore=shutil.ignore_patterns("package.json"))
 
 
 def main():

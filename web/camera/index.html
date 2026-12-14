@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BreathLens: breathing rate from your fingertip</title>
+<meta name="description" content="Hold a fingertip over your phone's camera for about a minute and get your breathing rate with a 90% range. Runs on your phone; no video leaves it.">
+<meta name="theme-color" content="#16201d">
+<style>
+:root{--paper:#f7f6f2;--panel:#edeee8;--ink:#16201d;--muted:#55605b;--accent:#1f5c4f;--mark:#c0702a;--line:#d6d8d0;--band:rgba(31,92,79,.16)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Manrope,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 18px calc(56px + env(safe-area-inset-bottom))}
+h1{font:400 2.3rem/1.08 "Instrument Serif",Georgia,serif;margin:0 0 10px}
+h2{font:400 1.45rem/1.2 "Instrument Serif",Georgia,serif;margin:28px 0 8px}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+.lede{font-size:1.05rem}
+.note{color:var(--muted);font-size:.9rem}
+ol.steps{padding-left:1.2em;margin:14px 0}
+ol.steps li{margin:6px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,a.button{font:inherit;font-weight:700;border-radius:10px;padding:12px 18px;min-height:48px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.secondary,a.button.secondary{background:transparent;color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+label{font-weight:600;font-size:.92rem}
+select{font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:44px}
+.error{color:#9b2c1f;font-weight:600}
+[hidden]{display:none!important}
+/* live */
+.band{background:var(--ink);color:#f3f1ea;border-radius:14px;padding:16px;position:relative;overflow:hidden}
+.band canvas#trace{width:100%;height:120px;display:block}
+.live-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ring{width:84px;height:84px;flex:none}
+.ring circle{fill:none;stroke-width:6}
+.ring text{fill:#f3f1ea;font:600 15px Manrope,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.85rem;font-weight:600;background:#2a3532}
+.chip[data-level=good]{background:#24594b}
+.chip[data-level=weak]{background:#7a4a1f}
+.pulse{font:400 2rem/1 "Instrument Serif",Georgia,serif}
+#guide{font-size:1.02rem;margin:12px 0 0;min-height:3.1em}
+#video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.pacer{display:flex;align-items:center;gap:16px;margin-top:14px}
+.pacer-ring{width:72px;height:72px;border-radius:50%;border:2px solid #4b5a55;display:grid;place-items:center;flex:none}
+#pacer-dot{width:64px;height:64px;border-radius:50%;background:var(--mark);transform:scale(.45);transition:none}
+#pacer-word{font:400 1.6rem/1 "Instrument Serif",Georgia,serif}
+/* result */
+.value{font:400 3rem/1.02 "Instrument Serif",Georgia,serif;margin:4px 0}
+.range{font-size:1.15rem;font-weight:700;color:var(--accent)}
+.trust{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:.92rem}
+.trust b{font-weight:700}
+canvas.chart{width:100%;display:block}
+#rates{height:96px}
+#channels{height:150px}
+#history{height:70px}
+.legend{font-size:.82rem;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin:0 4px 0 8px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.9rem;margin:8px 0}
+dl.kv dt{color:var(--muted)}
+pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.8rem}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Breathing rate from your fingertip</h1>
+<p class="lede">Rest a fingertip on your phone's back camera for about a minute. The camera sees your pulse in the light that passes through your finger, and breathing slightly changes that pulse. BreathLens finds the breathing rhythm in it and tells you how far to trust the number.</p>
+<p class="note">Runs on your phone. No video is recorded or sent anywhere. Research software, not a medical device: do not use it for health decisions.</p>
+
+<section id="intro">
+<ol class="steps">
+<li>Sit down. Rest your hand and the phone on a table or your knee.</li>
+<li>Cover the back camera and the light next to it with one fingertip. Press lightly; pressing hard squeezes the blood out.</li>
+<li>Breathe normally and keep still for about 70 seconds.</li>
+</ol>
+<div class="row">
+<button id="start" type="button">Start</button>
+<label for="pace">Breathing guide</label>
+<select id="pace" aria-describedby="pace-help">
+<option value="off">Off (breathe normally)</option>
+<option value="6">6 breaths/min</option>
+<option value="10">10 breaths/min</option>
+<option value="15">15 breaths/min</option>
+<option value="20">20 breaths/min</option>
+</select>
+</div>
+<p id="pace-help" class="note" style="margin-top:8px">The guide lets you check the reading yourself: breathe with it for a minute and see whether its rate falls inside the range.</p>
+<p id="no-camera" class="note" hidden>This browser cannot use a camera here. Open the page on a phone, or try the stored example.</p>
+<p id="intro-error" class="error" role="alert" hidden></p>
+<p><button id="example" type="button" class="secondary">Try a stored example</button></p>
+<section id="checks" class="panel" hidden>
+<p id="checks-summary" style="margin:0 0 8px"></p>
+<a id="checks-download" class="button secondary" download="breathlens-guided-checks.json" href="#">Download my checks</a>
+<p class="note" style="margin-top:8px">Kept only in this browser.</p>
+</section>
+</section>
+
+<section id="live" hidden aria-live="polite">
+<div class="band">
+<div class="live-top">
+<div>
+<span id="quality" class="chip" data-level="none">Pulse: looking</span>
+<div style="margin-top:8px"><span id="pulse" class="pulse">--</span> <span style="font-size:.9rem">beats/min</span></div>
+</div>
+<svg class="ring" viewBox="0 0 84 84" role="img" aria-label="Progress to the first reading">
+<circle cx="42" cy="42" r="34" stroke="#2f3b38"/>
+<circle id="ring-arc" cx="42" cy="42" r="34" stroke="#c0702a" stroke-linecap="round" stroke-dasharray="0 214" transform="rotate(-90 42 42)"/>
+<text id="ring-text" x="42" y="42">0 s</text>
+</svg>
+</div>
+<canvas id="trace" aria-label="Live pulse trace from the camera"></canvas>
+<p id="guide"></p>
+<div id="pacer" class="pacer" hidden>
+<div class="pacer-ring"><div id="pacer-dot"></div></div>
+<div><div id="pacer-word">Breathe in</div><div id="pacer-rate" style="font-size:.9rem"></div></div>
+</div>
+<p id="live-source" class="note" style="color:#b9c2bd;margin:10px 0 0"></p>
+</div>
+<div class="row" style="margin-top:12px"><button id="stop" type="button" class="secondary">Stop</button></div>
+<video id="video" playsinline muted></video>
+
+<section id="result" class="panel" hidden>
+<div id="value" class="value"></div>
+<div id="range" class="range"></div>
+<p id="paced-result" style="margin-top:8px" hidden></p>
+<div class="trust">
+<p><b>Checked on:</b> <span id="checked"></span></p>
+<p><b>Not checked:</b> <span id="notchecked"></span></p>
+</div>
+<h2>Why this number</h2>
+<p class="note">Six estimates of the last 64 seconds: breaths counted in three breathing signals, and the peak of each signal's spectrum. The reading is their median; the shaded band is the 90% range. The more they disagree, the wider the range.</p>
+<canvas id="rates" class="chart" aria-label="The six estimates on a scale of 0 to 60 breaths per minute"></canvas>
+<p class="legend"><span class="dot" style="background:var(--mark)"></span>counted <span class="dot" style="background:var(--accent)"></span>spectrum peak</p>
+<canvas id="channels" class="chart" aria-label="The three breathing signals over the last 64 seconds"></canvas>
+<div id="history-block" hidden>
+<h2>Over time</h2>
+<canvas id="history" class="chart" aria-label="Readings since the first one, with their ranges"></canvas>
+</div>
+<div class="row" style="margin-top:12px"><button id="copy" type="button" class="secondary">Copy result as JSON</button></div>
+<pre id="copy-out" hidden></pre>
+<details>
+<summary>Details</summary>
+<dl class="kv">
+<dt>Camera</dt><dd id="detail-camera">-</dd>
+<dt>Light</dt><dd id="detail-torch">-</dd>
+<dt>Exposure</dt><dd id="detail-exposure">-</dd>
+<dt>Colour used</dt><dd id="detail-channel">-</dd>
+</dl>
+<p class="note">Readings use the last 64 seconds and update every 3 seconds. A reading is withheld when the pulse signal was weak for much of that minute, by a quality check learned from 3,888 phone-camera recordings rated by experts (BUT PPG).</p>
+</details>
+</section>
+</section>
+
+<footer>
+<p>How it works and how it was tested: <a href="https://github.com/Kushrishi/breathlens/blob/main/docs/camera.md">camera write-up</a> · <a href="https://kushrishi.com/research/breathlens">BreathLens</a> · <a href="https://github.com/Kushrishi/breathlens/tree/main/web/camera">source</a> (GPL-3.0-or-later). Method: Count Advanced (Charlton and colleagues' RRest) and autoregressive spectra, combined by median. Quality check trained on BUT PPG (Nemcova et al., PhysioNet, CC BY 4.0).</p>
+</footer>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
