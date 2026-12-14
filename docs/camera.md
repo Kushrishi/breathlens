@@ -1,0 +1,69 @@
+# Breathing rate from a phone camera
+
+[Open it on a phone](https://kushrishi.com/breathe) · [source](../web/camera/) · [protocol](../benchmark/camera/PROTOCOL.md)
+
+Hold a fingertip over the phone's back camera and light for about a minute. The page reads the pulse from the light that passes through the finger, runs BreathLens on it, and gives a breathing rate with a 90% range. Everything runs on the phone: frames are averaged to three numbers on a 40 by 30 canvas and thrown away. Nothing is recorded or uploaded. It is research software, not a medical device.
+
+## What it does
+
+1. **Camera.** Rear camera at 30 frames/s, light (torch) on where the browser allows it, exposure and white balance held after the finger settles where the browser allows it. Each frame's centre is averaged per colour, timed by the frame's own timestamp, and resampled to a steady 30 Hz.
+2. **Finger and quality.** A finger is assumed when red dominates the frame. Every second, the last 10 s go through a quality check learned from real phone recordings (below). The page uses whichever of red or green scores better in the first 10 s.
+3. **Reading.** Every 3 s after the first 64 s, BreathLens's hybrid estimator runs on the last 64 s: three breathing signals from the pulse (baseline, pulse height, beat timing), a counted rate and a spectral rate for each, and their median. This is the same code as the Python package, ported to JavaScript so the page needs no 30 MB Python download; the port matches Python within 2e-13 breaths/min on 8,956 test windows.
+4. **Range.** A 90% range from split conformal calibration: the more the six rates disagree, the wider the range. A reading is withheld when the rates cannot be computed or the pulse quality was poor for most of the minute.
+5. **Self-check.** An optional breathing guide (6, 10, 15 or 20 breaths/min) lets anyone check the reading against a known rate, as Lázaro et al. (2015) did with a metronome. Results are kept only in the browser and can be downloaded.
+
+The reading is reported the same way as the other projects: the value, "90% range LOW to HIGH", a "Checked on" line with its evidence level, and a "Not checked" line.
+
+## How it was tested
+
+The order of decisions is in [benchmark/camera/PROTOCOL.md](../benchmark/camera/PROTOCOL.md), committed before the tests ran. Results are in `benchmark/results/camera_*.json`.
+
+| Test | Data | Result |
+| --- | --- | --- |
+| Quality check | BUT PPG 2.0.0: 3,888 ten-second phone-camera recordings, 50 people, experts' labels | AUC 0.83 (95% CI 0.79 to 0.87), 5-fold cross-validation with each person in one fold |
+| Range, pulse oximeter signal | VitalDB, 35 surgical cases, 4,478 windows; not used to build the method or range | held the reference in 93% of windows; median width 10.6 breaths/min |
+| Range, simulated camera, typical | same cases, made to look like a phone camera | 84% coverage; per-case error median 2.5 (IQR 1.2 to 5.5) breaths/min |
+| Range, simulated camera, hard | adds drift, a brightness step, more noise and dropped frames | 80% coverage; per-case error median 2.4 (IQR 1.9 to 5.9) |
+| As the page computes it (typical) | 120 s buffer, window ending at the newest sample | 85% coverage; per-case error median 2.3 |
+| Whole page in Chrome | fake camera playing a video made from the stored example | reading 18, range 10 to 25; reference about 21 to 23 |
+
+So the range is honest on the pulse oximeter signals it was calibrated for, and **too narrow on camera-like signals**: it held the true rate 84% of the time, not 90%. The page says so next to every reading.
+
+How the camera imitation was built: brightness falls as blood rises, with the pulse size (0.48% of brightness) and noise (8% of the pulse, 20% for "hard") taken from the median and 90th percentile of BUT PPG's good recordings, 30 frames/s with 3 ms timing jitter and 1 to 3% dropped frames ([simulate.py](../benchmark/camera/simulate.py)).
+
+The quality check is a logistic regression on seven features of 10 s of signal: how concentrated the spectrum is at the pulse rate, beat shape consistency, beat interval variation, agreement of beat and spectral pulse rates, slow drift, kurtosis and pulse size. At its threshold it rejects 90% of recordings the experts rated poor and keeps 58% of those they rated good. On recordings rated good, the beat detector's pulse rate was within 5 beats/min of the ECG in 74% (red) and 77% (green).
+
+## How it compares
+
+| Study | Phone signal | Breathing reference | Result |
+| --- | --- | --- | --- |
+| Karlen et al., IEEE JBHI 2015 | Samsung Galaxy Ace, 20 frames/s, 19 adults, 60 s | capnography, spontaneous breathing | RMSE 6.0 breaths/min (2.3 for a pulse oximeter on the same people), 27% withheld |
+| Lázaro et al., Physiol. Meas. 2015 | iPhone 4S, iPod 5, HTC One M8, 30 young adults | metronome, 12 to 36 breaths/min | median relative error about 1% at normal rates, worse above 30 |
+| Nam et al., PLoS One 2016 | front camera watching the chest (finger on the back camera gave heart rate only), 11 adults | chest belts, mostly metronome-paced | median error about 1 to 1.6% paced, 3.8% spontaneous |
+| This page | any phone browser, no install | none yet on phones; simulated camera on VitalDB with capnography | 90% range shown with each reading; measured coverage 84% on simulated camera signals |
+
+Differences: the earlier studies needed a custom app on specific phones and report error after the fact; this page runs in any modern phone browser, shows a range with every reading, says how often that range was right in testing, and lets each user test it on themselves.
+
+## What is not known
+
+- No public dataset pairs a minute or more of phone-camera fingertip video with a breathing reference, so the camera itself has not been tested against measured breathing. The simulation copies the camera's timing, noise and drift, not how a finger pressed on a lens carries breathing.
+- The range was calibrated on hospital pulse oximeter data and is too narrow on camera-like signals.
+- Not tested on: movement, children, irregular breathing, dark or very cold fingers, every phone model. iPhone torch control needs iOS 17.4 or later; some Android phones do not let the browser hold exposure.
+
+The next step is a small paced-breathing study on real phones: a few people, three guided rates each, run on this page. That would move the camera evidence from "simulated" to "measured".
+
+## Reproduce
+
+```sh
+python -m pip install . wfdb scikit-learn vitaldb==1.7.2 playwright==1.62.0
+python benchmark/camera/train_quality.py /data/butppg          # BUT PPG 2.0.0 from PhysioNet
+python benchmark/camera/conformal.py
+python benchmark/camera/run_camera.py /data/vitaldb/vital_files --sums /data/vitaldb/SHA256SUMS.txt
+python benchmark/camera/write_evidence.py
+python benchmark/camera/make_example.py
+python tools/gen_camera_filters.py
+python -m unittest tests.test_camera_port
+python tools/check_camera.py web/camera --camera
+```
+
+Data: BUT PPG 2.0.0 (Nemcova et al., PhysioNet, CC BY 4.0, doi:10.13026/tn53-8153); VitalDB 1.0.0 (PhysioNet open-data bucket); BIDMC record 01 for the stored example (ODC-BY 1.0).

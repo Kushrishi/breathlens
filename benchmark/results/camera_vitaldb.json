@@ -1,0 +1,62 @@
+{
+  "window": 64.0,
+  "step": 3.0,
+  "range_model": "web/camera/range-model.json",
+  "clean": {
+    "records": 35,
+    "windows": 4478,
+    "windows_with_estimate": 4478,
+    "mae_median": 1.8762367642084388,
+    "mae_q1": 1.1954470615219681,
+    "mae_q3": 2.634829850226015,
+    "coverage": 0.9343456900401965,
+    "coverage_per_case_median": 0.9856115107913669,
+    "coverage_per_case_min": 0.0,
+    "cases_below_80pct": 5,
+    "width_median": 10.578835626540334
+  },
+  "camera_typical": {
+    "records": 35,
+    "windows": 4478,
+    "windows_with_estimate": 4478,
+    "mae_median": 2.469317594347801,
+    "mae_q1": 1.176173681239015,
+    "mae_q3": 5.519792112372743,
+    "coverage": 0.8416703885663243,
+    "coverage_per_case_median": 0.9424460431654677,
+    "coverage_per_case_min": 0.0,
+    "cases_below_80pct": 10,
+    "width_median": 14.615904246157912
+  },
+  "camera_hard": {
+    "records": 35,
+    "windows": 4478,
+    "windows_with_estimate": 4478,
+    "mae_median": 2.4304321262099053,
+    "mae_q1": 1.8951618089293598,
+    "mae_q3": 5.894541197045827,
+    "coverage": 0.8048235819562305,
+    "coverage_per_case_median": 0.9064748201438849,
+    "coverage_per_case_min": 0.0,
+    "cases_below_80pct": 12,
+    "width_median": 14.615904246157912
+  },
+  "camera_typical_realtime": {
+    "records": 35,
+    "windows": 4478,
+    "windows_with_estimate": 4478,
+    "mae_median": 2.2684064089886715,
+    "mae_q1": 1.2511700598347688,
+    "mae_q3": 4.852655351810216,
+    "coverage": 0.8474765520321572,
+    "coverage_per_case_median": 0.9280575539568345,
+    "coverage_per_case_min": 0.0,
+    "cases_below_80pct": 9,
+    "width_median": 14.615904246157912
+  },
+  "port_check": {
+    "windows": 8956,
+    "max_abs_diff": 2.2737367544323206e-13,
+    "null_mismatch": 0
+  }
+}

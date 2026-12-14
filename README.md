@@ -8,7 +8,7 @@
 
 A pulse oximeter records the pulse at the fingertip (a photoplethysmogram, or PPG). Breathing changes that signal in three small ways: the baseline drifts, the pulse height varies and the beat-to-beat timing shifts. BreathLens estimates breathing rate from each of the three, combines them, and shows every step, so you can see why an estimate was given or withheld.
 
-[Try it on your recording](https://kushrishi.com/examples/breathlens/) · [Worked example](https://kushrishi.com/examples/breathlens/modulation-lab.html) · [Write-up](https://kushrishi.com/research/breathlens) · [Benchmark](docs/benchmark.md) · [Input format](docs/input-format.md)
+[Try it on your recording](https://kushrishi.com/examples/breathlens/) · [How far to trust this](trust/README.md) · [Worked example](https://kushrishi.com/examples/breathlens/modulation-lab.html) · [Write-up](https://kushrishi.com/research/breathlens) · [Benchmark](docs/benchmark.md) · [Input format](docs/input-format.md)
 
 ![Dot chart of error per patient recording on three public datasets. Most recordings sit below 3 breaths per minute. Medians are 0.51 on CapnoBase, 1.83 on BIDMC and 1.88 on VitalDB.](docs/assets/overview.png)
 
@@ -29,6 +29,8 @@ It gave an estimate in every window. For context, Pimentel et al. (IEEE TBME 201
 Paired comparisons, all methods, and limits: [docs/benchmark.md](docs/benchmark.md). This is a research benchmark, not a clinical validation.
 
 ## Try it
+
+**With your phone's camera.** [Open kushrishi.com/breathe](https://kushrishi.com/breathe) on a phone, rest a fingertip on the back camera and light for about a minute, and get a breathing rate with a 90% range. It runs on the phone and nothing is uploaded. A breathing guide lets you check it against a known rate. How it was built and tested, including where the range falls short: [docs/camera.md](docs/camera.md).
 
 **On your own recording, in the browser.** [Open BreathLens](https://kushrishi.com/examples/breathlens/), choose a CSV of fingertip pulse (PPG) samples and get the breathing rate for each minute, with the lab below for every minute. Or press **Try a public recording** to run it on a BIDMC hospital recording next to its reference. The file is read in the browser and not uploaded ([source](web/)).
 
