@@ -32,3 +32,5 @@ jobs:
         run: python tools/check_browser.py example-run/index.html
       - if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         run: python web/build.py web/dist && python tools/check_web.py web/dist
+      - if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: python tools/check_camera.py web/dist/camera --camera

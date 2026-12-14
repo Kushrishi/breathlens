@@ -1,0 +1,21 @@
+{
+ "level": 1,
+ "level_label": "Simulated known answer",
+ "data": "VitalDB, 35 surgical recordings, pulse oximeter signals made to look like a phone camera",
+ "checked": "level 1, simulated. On 35 hospital pulse recordings (VitalDB) made to look like a phone camera, the range held the true rate in 84% of readings, not the 90% it aims for (80% in a harder version with drift and more noise). On the same recordings without the camera imitation it held 93%.",
+ "not_checked": "real phone cameras against a breathing sensor; movement; children; irregular breathing. Use the breathing guide to check it on yourself.",
+ "limits": [
+  "no phone-camera recordings with a breathing reference were available",
+  "range calibrated on pulse-oximeter data (CapnoBase, BIDMC)",
+  "simulated camera coverage below 90%",
+  "adults at rest only"
+ ],
+ "numbers": {
+  "coverage_clean": 0.9343456900401965,
+  "coverage_typical": 0.8416703885663243,
+  "coverage_hard": 0.8048235819562305,
+  "width_median_typical": 14.615904246157912,
+  "mae_median_typical": 2.469317594347801,
+  "quality_auc": 0.8305690769987017
+ }
+}

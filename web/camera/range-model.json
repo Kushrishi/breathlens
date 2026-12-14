@@ -1,0 +1,51 @@
+{
+ "name": "spread-binned-split-conformal-v1",
+ "level": 0.9,
+ "calibration": "CapnoBase (42) and BIDMC (53), every 64 s window with all six rates",
+ "residual": "reference minus hybrid median",
+ "windows": 12378,
+ "bins": [
+  {
+   "sd_from": 0.0,
+   "sd_to": 1.0,
+   "n": 1470,
+   "low": -0.5566622251831497,
+   "high": 0.2280228553873478
+  },
+  {
+   "sd_from": 1.0,
+   "sd_to": 2.0,
+   "n": 1633,
+   "low": -2.2433353516422727,
+   "high": 2.3899904876310245
+  },
+  {
+   "sd_from": 2.0,
+   "sd_to": 3.0,
+   "n": 1674,
+   "low": -2.7604909278778234,
+   "high": 7.52189320754313
+  },
+  {
+   "sd_from": 3.0,
+   "sd_to": 4.0,
+   "n": 1940,
+   "low": -3.565387631971232,
+   "high": 7.013447994569102
+  },
+  {
+   "sd_from": 4.0,
+   "sd_to": 6.0,
+   "n": 3339,
+   "low": -7.955887224954516,
+   "high": 7.162003153014551
+  },
+  {
+   "sd_from": 6.0,
+   "sd_to": null,
+   "n": 2322,
+   "low": -8.067124842112532,
+   "high": 6.54877940404538
+  }
+ ]
+}

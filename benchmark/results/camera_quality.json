@@ -1,0 +1,69 @@
+{
+  "dataset": "BUT PPG 2.0.0",
+  "records": 3888,
+  "examples": 7728,
+  "subjects": 50,
+  "good_examples": 1625,
+  "features": [
+    "concentration",
+    "template_r",
+    "ibi_cv",
+    "hr_mismatch",
+    "drift_ratio",
+    "kurtosis",
+    "perfusion"
+  ],
+  "single_feature_auc": {
+    "concentration": 0.6886376687379474,
+    "template_r": 0.7824273560291912,
+    "ibi_cv": 0.1958977047857926,
+    "hr_mismatch": 0.24612339454744828,
+    "drift_ratio": 0.487742976342026,
+    "kurtosis": 0.3237793266867493,
+    "perfusion": 0.31652942436884757
+  },
+  "cv": {
+    "scheme": "5-fold, grouped by subject",
+    "auc": 0.8305690769987017,
+    "auc_by_colour": {
+      "red": 0.8360366252452585,
+      "green": 0.8269806157119105
+    },
+    "auc_95ci_subject_bootstrap": [
+      0.7889197633508634,
+      0.8658993882813202
+    ],
+    "threshold": 0.3376098888149591,
+    "target_specificity": 0.9,
+    "sensitivity": 0.5753846153846154,
+    "specificity": 0.8998853023103391,
+    "accepted_share_good": 0.6047865459249676
+  },
+  "heart_rate": {
+    "good_label_red": {
+      "n": 830,
+      "median_abs_error": 2.714285714285708,
+      "within_5": 0.7385542168674699
+    },
+    "good_label_green": {
+      "n": 795,
+      "median_abs_error": 2.068965517241381,
+      "within_5": 0.7710691823899372
+    },
+    "accepted_by_check": {
+      "n": 1546,
+      "median_abs_error": 3.0,
+      "within_5": 0.6086675291073739
+    },
+    "rejected_by_check": {
+      "n": 6182,
+      "median_abs_error": 14.123339658444024,
+      "within_5": 0.23293432546101586
+    },
+    "all": {
+      "n": 7728,
+      "median_abs_error": 11.454545454545453,
+      "within_5": 0.30810041407867494
+    }
+  }
+}
