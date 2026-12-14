@@ -90,6 +90,8 @@ a{color:var(--accent)}
 "use strict";
 const WHEEL = "breathlens_modulation-0.2.0rc1-py3-none-any.whl";
 const $ = (id) => document.getElementById(id);
+// Resolve bundled files against this page's folder, also when served without a trailing slash.
+const HERE = new URL(/\/$|\.html$/.test(location.pathname) ? location.pathname : location.pathname + "/", location.origin);
 const status = (text, error = false) => { $("status").textContent = text; $("status").className = error ? "error" : ""; };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const TIME = /^(time|seconds|t|time \[s\]|time_s|timestamp)$/i;
@@ -132,7 +134,7 @@ async function boot() {
   try {
     pyodide = await loadPyodide();
     await pyodide.loadPackage(["micropip", "numpy", "scipy"]);
-    await pyodide.pyimport("micropip").install.callKwargs(new URL(WHEEL, location.href).href, {deps: false});
+    await pyodide.pyimport("micropip").install.callKwargs(new URL(WHEEL, HERE).href, {deps: false});
     pyodide.runPython(GLUE);
     pyodide.FS.mkdirTree("/work");
     $("example").disabled = false;
@@ -216,7 +218,7 @@ $("file").addEventListener("change", async () => {
 $("run").addEventListener("click", estimate);
 $("example").addEventListener("click", async () => {
   status("Fetching the public recording...");
-  const [csv, ref] = await Promise.all([fetch("example-bidmc_01.csv"), fetch("example-reference.json")]);
+  const [csv, ref] = await Promise.all([fetch(new URL("example-bidmc_01.csv", HERE)), fetch(new URL("example-reference.json", HERE))]);
   $("file").value = "";
   fileName = "bidmc_01.csv";
   prepare(new Uint8Array(await csv.arrayBuffer()));
