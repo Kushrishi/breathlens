@@ -194,7 +194,13 @@ def main(argv=None):
         estimator=ESTIMATORS[args.estimator]
         if args.estimator in ESTIMATOR_NAMES:
             origin['estimator']=ESTIMATOR_NAMES[args.estimator]
-        body=json.dumps(study(t,x,refs,name,origin,estimator),ensure_ascii=True,allow_nan=False,separators=(',',':'))
+        result=study(t,x,refs,name,origin,estimator)
+        if args.action=='ppg' and args.estimator=='hybrid':
+            from .confidence import reading_ranges
+            origin['range']='breathlens.confidence.v1, 90% prediction range'
+            for block,rng in zip(result['intervals'],reading_ranges(x,beats,args.fs,len(result['intervals']))):
+                if rng is not None:block['range']=rng
+        body=json.dumps(result,ensure_ascii=True,allow_nan=False,separators=(',',':'))
         data={'body':body,'sha256':sha256(body.encode()).hexdigest()}
         args.out.parent.mkdir(parents=True,exist_ok=True)
         # Link the completed temporary directory into place by same-filesystem rename.

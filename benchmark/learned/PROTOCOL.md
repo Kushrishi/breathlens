@@ -63,8 +63,33 @@ and CapnoBase. That is the failure this protocol is built to detect.
 Secondary, already seen during development: the same three numbers with each of
 CapnoBase, BIDMC and the VitalDB development set held out in turn.
 
+Secondary, on the same test set: the same model trained on 64 s windows
+(`confidence_model_w64.json`, for the phone-camera page, which uses 64 s windows),
+scored on 64 s windows of the test cases. Both models were trained and saved
+before the test set was downloaded.
+
 ## Neural estimator (fixed after the development check below)
 
-To be filled in before the test set is opened. If the development check shows no
-gain over the hybrid median, the network is reported as a negative result and is
-not shipped.
+Design in `neural.py`: five convolutional blocks over the three channels of a
+60 s window, output a probability over 4 to 60 breaths/min in 0.5 steps, estimate
+= its mean. Soft labels (Gaussian, SD 1), random time-stretch (rate divided by 1
+to 1.5) on half of each batch, random channel sign, AdamW and a one-cycle
+schedule, 8 epochs, batch 256. Three seeds (0, 1, 2), estimates averaged. The
+final network is trained on all three training sets.
+
+Development check (single seed, before this section was written; each dataset
+held out in turn, per-record MAE median in breaths/min):
+
+| Held out | Network | Hybrid median | Network better |
+| --- | ---: | ---: | ---: |
+| CapnoBase | 0.25 | 0.53 | 26 of 42 records |
+| BIDMC | 0.50 | 1.91 | 48 of 53 |
+| VitalDB development | 0.69 | 1.61 | 324 of 391 |
+
+**Primary outcome on the VitalDB test set:** median over records of (network
+per-record MAE minus hybrid per-record MAE), percentile bootstrap 95% CI over
+records (`metrics.paired`, 5,000 draws). Success: the whole CI below 0. Also
+reported: both per-record MAE medians and how many records each wins.
+
+The network is only an estimator. It does not replace the learned range, which
+stays defined around the hybrid median, unless a later protocol says otherwise.

@@ -131,3 +131,30 @@ class TreeEnsemble:
 def load_model():
     text = (files('breathlens_modulation') / 'assets' / 'confidence_model.json').read_text(encoding='utf-8')
     return TreeEnsemble(json.loads(text))
+
+
+def reading_ranges(traces, beats, fs, minutes, samples=240, level='0.9', model=None):
+    """Per minute: the hybrid median and its learned range, or None when a rate is missing.
+
+    traces: (3, n) channels on the 4 Hz clock; beats: dict from ppg.modulation_channels.
+    """
+    from .spectral import hybrid_rates
+    model = model or load_model()
+    raw, peaks, onsets = beats['raw'], beats['peaks'], beats['onsets']
+    out = []
+    for i in range(minutes):
+        seg = traces[:, i*samples:(i+1)*samples]
+        rates = np.array(hybrid_rates(seg), float)
+        if not np.isfinite(rates).all():
+            out.append(None)
+            continue
+        a, b = int(round(i*60*fs)), int(round((i+1)*60*fs))
+        inside = (peaks >= a) & (peaks < b)
+        feats = window_features(raw[a:b], fs, peaks[inside]-a, onsets[inside]-a, seg, rates)
+        median = float(np.median(rates))
+        half = float(model.half_width(feats, level)[0])
+        out.append(dict(kind='prediction range', level=float(level), value=median,
+                        low=max(0.0, median-half), high=median+half,
+                        method='learned signal-quality scale with split-conformal calibration '
+                               '(breathlens.confidence.v1)'))
+    return out

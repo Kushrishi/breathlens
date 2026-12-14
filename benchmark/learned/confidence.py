@@ -134,11 +134,15 @@ def main(argv=None):
     p.add_argument('path', type=Path)
     p.add_argument('--features', type=Path, help='FEATURES_DIR for test (to retrain baselines identically)')
     p.add_argument('--out', type=Path)
+    p.add_argument('--window', type=int, default=60, choices=(60, 64),
+                   help='64 trains the secondary variant for 64 s windows (benchmark/learned/confidence_model_w64.json)')
     a = p.parse_args(argv)
+    prefix = 'w60_' if a.window == 60 else ''
+    model_path = MODEL_PATH if a.window == 60 else HERE/'confidence_model_w64.json'
     import sklearn
     env = dict(python=platform.python_version(), numpy=np.__version__, sklearn=sklearn.__version__)
     if a.action == 'lodo':
-        parts = {n: load(a.path/f'w60_{n}.npz', n) for n in TRAIN_SETS}
+        parts = {n: load(a.path/f'{prefix}{n}.npz', n) for n in TRAIN_SETS}
         result = {}
         for test in TRAIN_SETS:
             model, q, qc, qs, counts = train_calibrated([parts[n] for n in TRAIN_SETS if n != test])
@@ -148,22 +152,22 @@ def main(argv=None):
                   f"{r['level_0.9']['width_ratio_learned_to_constant']:.2f} keep50 learned "
                   f"{r['keep_0.5']['learned_mae']:.2f} vs spread {r['keep_0.5']['spread_mae']:.2f}")
     elif a.action == 'train':
-        parts = [load(a.path/f'w60_{n}.npz', n) for n in TRAIN_SETS]
+        parts = [load(a.path/f'{prefix}{n}.npz', n) for n in TRAIN_SETS]
         model, q, qc, qs, counts = train_calibrated(parts)
         spec = export(model, q, dict(constant_quantiles=qc, spread_quantiles=qs, offset=OFFSET,
-                                     training=dict(datasets=list(TRAIN_SETS), window_seconds=60, **counts),
+                                     training=dict(datasets=list(TRAIN_SETS), window_seconds=a.window, **counts),
                                      params={k: v for k, v in PARAMS.items()}, environment=env))
         check = TreeEnsemble(spec)
         X = cat(parts)['X'][:500]
         assert np.allclose(check.raw(X), model.predict(X), atol=1e-9), 'export mismatch'
-        MODEL_PATH.write_text(json.dumps(spec, separators=(',', ':'))+'\n')
-        print(MODEL_PATH, len(spec['trees']), 'trees', q)
+        model_path.write_text(json.dumps(spec, separators=(',', ':'))+'\n')
+        print(model_path, len(spec['trees']), 'trees', q)
         return
     else:
-        spec = json.loads(MODEL_PATH.read_text())
+        spec = json.loads(model_path.read_text())
         model = TreeEnsemble(spec)
         data = load(a.path, 'vitaldb_test')
-        result = dict(model_sha256=__import__('hashlib').sha256(MODEL_PATH.read_bytes()).hexdigest(),
+        result = dict(model_sha256=__import__('hashlib').sha256(model_path.read_bytes()).hexdigest(),
                       **evaluate(model.scale(data['X']), data, spec['conformal_quantiles'],
                                  spec['constant_quantiles'], spec['spread_quantiles']))
         print(json.dumps(result, indent=1))

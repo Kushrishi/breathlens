@@ -18,4 +18,4 @@ breathlens-modulation = "breathlens_modulation.cli:main"
 packages = ["breathlens_modulation"]
 package-dir = {"" = "src"}
 [tool.setuptools.package-data]
-breathlens_modulation = ["assets/overview.css","assets/overview.js","assets/lab.html","assets/lab.js","assets/lab.css"]
+breathlens_modulation = ["assets/overview.css","assets/overview.js","assets/lab.html","assets/lab.js","assets/lab.css","assets/confidence_model.json"]
