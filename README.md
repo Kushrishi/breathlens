@@ -8,7 +8,7 @@
 
 A pulse oximeter records the pulse at the fingertip (a photoplethysmogram, or PPG). Breathing changes that signal in three small ways: the baseline drifts, the pulse height varies and the beat-to-beat timing shifts. BreathLens estimates breathing rate from each of the three, combines them, and shows every step, so you can see why an estimate was given or withheld.
 
-[Try it on your recording](https://kushrishi.com/examples/breathlens/) · [Worked example](https://kushrishi.com/examples/breathlens/modulation-lab.html) · [Write-up](https://kushrishi.com/research/breathlens) · [Benchmark](docs/benchmark.md) · [Input format](docs/input-format.md)
+[Try it on your recording](https://kushrishi.com/examples/breathlens/) · [How far to trust this](trust/README.md) · [Worked example](https://kushrishi.com/examples/breathlens/modulation-lab.html) · [Write-up](https://kushrishi.com/research/breathlens) · [Benchmark](docs/benchmark.md) · [Input format](docs/input-format.md)
 
 ![Dot chart of error per patient recording on three public datasets. Most recordings sit below 3 breaths per minute. Medians are 0.51 on CapnoBase, 1.83 on BIDMC and 1.88 on VitalDB.](docs/assets/overview.png)
 
