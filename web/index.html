@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BreathLens: breathing rate from your PPG recording</title>
+<meta name="description" content="Estimate breathing rate from a fingertip pulse recording, minute by minute, in your browser. Your file is not uploaded.">
+<style>
+:root{--paper:#f7f6f2;--panel:#edeee8;--ink:#16201d;--muted:#55605b;--accent:#1f5c4f;--mark:#c0702a;--line:#d6d8d0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Manrope,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 20px 80px}
+h1{font:400 2.4rem/1.1 "Instrument Serif",Georgia,serif;margin:0 0 8px}
+h2{font:400 1.6rem/1.2 "Instrument Serif",Georgia,serif;margin:36px 0 10px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{color:var(--muted);font-size:1.05rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:18px}
+.fields{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:14px}
+@media (max-width:760px){.fields{grid-template-columns:1fr 1fr}}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
+input,select{width:100%;font:inherit;font-size:.9rem;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+input[type=file]{padding:4px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+button,a.button{font:inherit;font-weight:600;border-radius:8px;padding:9px 16px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;text-decoration:none}
+.secondary{background:transparent!important;color:var(--accent)!important}
+button:disabled{opacity:.5;cursor:default}
+#status{color:var(--muted);font-size:.92rem}
+#status.error{color:#9b2c1f;font-weight:600}
+table{border-collapse:collapse;font-size:.9rem;background:#fff;border:1px solid var(--line);min-width:420px}
+th,td{text-align:left;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--panel);font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+td.off{color:var(--mark);font-weight:600}
+.wrap{overflow-x:auto}
+iframe{width:100%;height:860px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:12px}
+details{margin-top:14px}
+summary{cursor:pointer;font-weight:600}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem}
+pre{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto}
+[hidden]{display:none!important}
+footer{margin-top:48px;color:var(--muted);font-size:.85rem}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>BreathLens</h1>
+<p class="lede">Estimate breathing rate, minute by minute, from a fingertip pulse recording (PPG), and see why each estimate was given or withheld. It runs in this browser; your file is not uploaded. Research software, not a medical device.</p>
+
+<section class="panel" aria-labelledby="inputs-title">
+<h2 id="inputs-title" style="margin-top:0">Your recording</h2>
+<div class="fields">
+<div><label for="file">PPG file (CSV with a header row)</label><input id="file" type="file" accept=".csv,text/csv"></div>
+<div><label for="column">PPG column</label><select id="column" disabled><option>Choose a file</option></select></div>
+<div><label for="fs">Sampling rate (Hz)</label><input id="fs" type="number" min="1" step="any" placeholder="e.g. 125"></div>
+<div><label for="estimator">Method</label><select id="estimator"><option value="count-advanced">Count Advanced (default)</option><option value="hybrid">Hybrid: counts and spectra</option></select></div>
+</div>
+<div class="actions">
+<button id="run" type="button" disabled>Estimate</button>
+<button id="example" type="button" class="secondary" disabled>Try a public recording</button>
+<span id="status" role="status" aria-live="polite">Loading Python in the browser (about 30 MB the first time)...</span>
+</div>
+<details>
+<summary>File format</summary>
+<p>A CSV with a header row and at least one full minute of PPG. A time column is optional; if it is there, the sampling rate is filled in from it. Gaps must be trimmed or interpolated first. Example:</p>
+<pre>Time [s],PLETH
+0,0.43597
+0.008,0.43206</pre>
+<p>The same tool runs offline from the command line: <code>breathlens-modulation ppg recording.csv --fs 125 --column PLETH --out review</code>. <a href="https://github.com/Kushrishi/breathlens/blob/main/docs/input-format.md">Input format</a> · <a href="https://github.com/Kushrishi/breathlens/blob/main/docs/benchmark.md">How accurate it is</a></p>
+</details>
+</section>
+
+<section id="results" hidden aria-labelledby="results-title">
+<h2 id="results-title">Breathing rate per minute</h2>
+<p id="summary"></p>
+<div class="wrap"><table><thead id="thead"></thead><tbody id="rates"></tbody></table></div>
+<h2>Why each minute got its estimate</h2>
+<p>Three breathing signals are taken from the pulse: the baseline, the pulse height and the beat-to-beat timing. Select a minute to see each signal and its rate.</p>
+<div class="actions">
+<a id="download" class="button secondary" download="breathlens-review.html" href="#">Download this view</a>
+<a id="channels" class="button secondary" download="channels.csv" href="#">Download the three signals (CSV)</a>
+</div>
+<iframe id="lab" title="BreathLens review of the recording" sandbox="allow-scripts allow-downloads"></iframe>
+</section>
+
+<footer>Method: Count Advanced from Charlton and colleagues' RRest, checked against RRest's own code; the hybrid adds autoregressive spectra. Public example: BIDMC PPG and Respiration Dataset, record 01 (PhysioNet, ODC-BY 1.0). <a href="https://github.com/Kushrishi/breathlens">Source</a> · GPL-3.0-or-later.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+<script>
+"use strict";
+const WHEEL = "breathlens_modulation-0.2.0rc1-py3-none-any.whl";
+const $ = (id) => document.getElementById(id);
+const status = (text, error = false) => { $("status").textContent = text; $("status").className = error ? "error" : ""; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const TIME = /^(time|seconds|t|time \[s\]|time_s|timestamp)$/i;
+
+const GLUE = `
+import contextlib, io, json, re, shutil
+from pathlib import Path
+from breathlens_modulation.cli import main
+
+def run(fs, column, estimator, name):
+    out = Path("/work/out")
+    shutil.rmtree(out, ignore_errors=True)
+    stem = re.sub(r"[^A-Za-z0-9_.-]+", "_", Path(name).stem)[:60] or "recording"
+    source = Path("/work/in") / (stem + ".csv")
+    shutil.rmtree(source.parent, ignore_errors=True)
+    source.parent.mkdir(parents=True)
+    source.write_bytes(Path("/work/input.csv").read_bytes())
+    err = io.StringIO()
+    argv = ["ppg", str(source), "--fs", repr(float(fs)), "--estimator", estimator, "--out", str(out)]
+    if column:
+        argv += ["--column", column]
+    try:
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            main(argv)
+    except SystemExit as stop:
+        if stop.code:
+            raise ValueError(err.getvalue().strip().removeprefix("Could not build view. ") or "failed")
+    body = json.loads(json.loads((out / "recording.json").read_text())["body"])
+    minutes = [{"start": b["start"], "rates": b["rates"]} for b in body["intervals"]]
+    return json.dumps({
+        "html": (out / "index.html").read_text(encoding="utf-8"),
+        "channels": (out / "channels.csv").read_text(encoding="utf-8"),
+        "beats": body["source"]["beats"],
+        "minutes": minutes,
+    })
+`;
+
+let pyodide = null, bytes = null, reference = null, fileName = "recording.csv";
+async function boot() {
+  try {
+    pyodide = await loadPyodide();
+    await pyodide.loadPackage(["micropip", "numpy", "scipy"]);
+    await pyodide.pyimport("micropip").install.callKwargs(new URL(WHEEL, location.href).href, {deps: false});
+    pyodide.runPython(GLUE);
+    pyodide.FS.mkdirTree("/work");
+    $("example").disabled = false;
+    status("Ready. Choose a file or try the public recording.");
+  } catch (error) {
+    status("Python could not load in this browser: " + error.message, true);
+  }
+}
+
+function prepare(data) {
+  bytes = data;
+  const text = new TextDecoder().decode(data.subarray(0, 200000));
+  const lines = text.split(/\r?\n/).filter((l) => l.trim());
+  const header = (lines[0] || "").split(",").map((h) => h.trim().replace(/^"|"$/g, ""));
+  const options = header.filter((h) => !TIME.test(h));
+  $("column").innerHTML = options.map((h) => `<option>${esc(h)}</option>`).join("");
+  $("column").disabled = options.length === 0;
+  const pleth = options.find((h) => /pleth|ppg/i.test(h));
+  if (pleth) $("column").value = pleth;
+  const t = header.findIndex((h) => TIME.test(h));
+  if (t >= 0 && lines.length > 20) {
+    const times = lines.slice(1, 202).map((l) => parseFloat(l.split(",")[t])).filter(Number.isFinite);
+    const steps = times.slice(1).map((v, i) => v - times[i]).filter((d) => d > 0).sort((a, b) => a - b);
+    if (steps.length) {
+      const step = steps[Math.floor(steps.length / 2)];
+      $("fs").value = String(Math.round(1000 / step) / 1000);
+    }
+  }
+  $("run").disabled = !pyodide || options.length === 0;
+}
+
+async function estimate() {
+  const fs = parseFloat($("fs").value);
+  if (!bytes) { status("Choose a file first.", true); return; }
+  if (!(fs > 0)) { status("Enter the sampling rate in Hz.", true); return; }
+  $("run").disabled = $("example").disabled = true;
+  $("results").hidden = true;
+  status("Estimating...");
+  await new Promise((r) => setTimeout(r, 30));
+  try {
+    pyodide.FS.writeFile("/work/input.csv", bytes);
+    show(JSON.parse(pyodide.globals.get("run")(fs, $("column").value, $("estimator").value, fileName)));
+    status("Done. Nothing left this browser.");
+  } catch (error) {
+    const lines = String(error.message || error).trim().split("\n");
+    status("Could not estimate: " + lines[lines.length - 1].replace(/^\w+Error: /, ""), true);
+  } finally {
+    $("run").disabled = false; $("example").disabled = false;
+  }
+}
+
+const rate = (v) => v === null || v === undefined ? "withheld" : v.toFixed(1);
+function show(r) {
+  const withRef = Array.isArray(reference);
+  $("thead").innerHTML = "<tr><th>Minute</th><th>Baseline</th><th>Height</th><th>Timing</th><th>Median</th><th>Agreement estimate</th>" + (withRef ? "<th>Reference</th>" : "") + "</tr>";
+  $("rates").innerHTML = r.minutes.map((m, i) => {
+    const [a, b, c, med, agree] = m.rates;
+    const ref = withRef ? reference[i] : undefined;
+    return `<tr><td>${i + 1}</td><td class="num">${rate(a)}</td><td class="num">${rate(b)}</td><td class="num">${rate(c)}</td><td class="num">${rate(med)}</td><td class="num${agree === null ? " off" : ""}">${rate(agree)}</td>` +
+      (withRef ? `<td class="num">${ref === null || ref === undefined ? "excluded" : ref.toFixed(1)}</td>` : "") + "</tr>";
+  }).join("");
+  const given = r.minutes.filter((m) => m.rates[4] !== null).length;
+  $("summary").textContent = `${r.minutes.length} full minutes, ${r.beats} pulses found. Breaths per minute from each signal, their median, and an agreement estimate that is given only when the three signals agree within 4 breaths/min (given in ${given} of ${r.minutes.length} minutes).` +
+    (withRef ? " The reference is the mean of two people's breath counts from a separate breathing sensor." : "");
+  $("lab").srcdoc = r.html;
+  for (const [id, content, type] of [["download", r.html, "text/html"], ["channels", r.channels, "text/csv"]]) {
+    const old = $(id).href;
+    if (old.startsWith("blob:")) URL.revokeObjectURL(old);
+    $(id).href = URL.createObjectURL(new Blob([content], {type}));
+  }
+  $("results").hidden = false;
+  $("results").scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+$("file").addEventListener("change", async () => {
+  const f = $("file").files[0];
+  reference = null;
+  if (f) fileName = f.name;
+  if (f) prepare(new Uint8Array(await f.arrayBuffer()));
+});
+$("run").addEventListener("click", estimate);
+$("example").addEventListener("click", async () => {
+  status("Fetching the public recording...");
+  const [csv, ref] = await Promise.all([fetch("example-bidmc_01.csv"), fetch("example-reference.json")]);
+  $("file").value = "";
+  fileName = "bidmc_01.csv";
+  prepare(new Uint8Array(await csv.arrayBuffer()));
+  reference = (await ref.json()).per_minute;
+  await estimate();
+});
+boot();
+</script>
+</body>
+</html>

@@ -5,3 +5,5 @@ build/
 dist/
 example-run/
 triangle-review/
+web/dist/
+web/web-check.png
