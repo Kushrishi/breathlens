@@ -60,6 +60,21 @@ function validate(data) {
         !row.spectral.every((v) => v === null || (finite(v) && v >= 0)))
     )
       throw Error("A spectral rate is invalid.");
+    if (
+      row.range !== undefined &&
+      (!row.range ||
+        !finite(row.range.low) ||
+        !finite(row.range.high) ||
+        !finite(row.range.level) ||
+        row.range.low > row.range.high)
+    )
+      throw Error("A reading range is invalid.");
+    if (
+      row.neural !== undefined &&
+      row.neural !== null &&
+      !(finite(row.neural) && row.neural >= 0)
+    )
+      throw Error("A network rate is invalid.");
     if (data.source.estimator === HYBRID && row.spectral === undefined)
       throw Error("The hybrid estimator requires spectral rates.");
     if (
@@ -77,7 +92,13 @@ function validate(data) {
   }
 }
 function asRow(c) {
-  return { start: c.start, end: c.end, a: c.rates[3], b: c.rates[4], ref: c.ref };
+  return {
+    start: c.start,
+    end: c.end,
+    a: c.rates[3],
+    b: c.rates[4],
+    ref: c.ref,
+  };
 }
 async function openEnvelope(wrapper, version) {
   if (
@@ -226,10 +247,26 @@ function selectInterval(index, position = 120) {
       names[1].toLowerCase() +
       " withholds above 4/min.";
   }
+  if (c.range) {
+    const half = (c.range.high - c.range.low) / 2;
+    explanation +=
+      " Learned check: likely " +
+      number(c.range.low) +
+      "–" +
+      number(c.range.high) +
+      "/min (" +
+      Math.round(c.range.level * 100) +
+      "% range)" +
+      (half > 3 ? ", wide, so check this minute." : ".");
+  }
   byId("verdict").textContent = explanation;
   byId("outputs").replaceChildren();
   for (const [name, val] of [
     ...names.map((n, i) => [n, c.rates[i + 3]]),
+    ...(c.range
+      ? [[Math.round(c.range.level * 100) + "% range", c.range]]
+      : []),
+    ...(c.neural !== undefined ? [["Neural network", c.neural]] : []),
     ["Reference", c.ref],
     ...channels.map((n, i) => [n, c.rates[i]]),
     ...(c.spectral || []).map((v, i) => [channels[i] + " (AR spectrum)", v]),
@@ -238,11 +275,14 @@ function selectInterval(index, position = 120) {
       label = document.createElement("dt"),
       v = document.createElement("dd");
     label.textContent = name;
-    v.textContent = finite(val)
-      ? number(val) + " /min"
-      : name === "Reference"
-        ? "Unassessed"
-        : "Withheld";
+    v.textContent =
+      val && typeof val === "object"
+        ? number(val.low) + "–" + number(val.high) + " /min"
+        : finite(val)
+          ? number(val) + " /min"
+          : name === "Reference"
+            ? "Unassessed"
+            : "Withheld";
     row.append(label, v);
     byId("outputs").append(row);
   }

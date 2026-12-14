@@ -82,7 +82,8 @@ def beat_features(raw, peaks, onsets, fs):
 
 def modulation_channels(ppg, fs):
     """Return (seconds, channels, beats): a 4 Hz clock, a (3, n) array of floor, amplitude
-    and interval channels, and a dict with the beat peak and onset sample indices."""
+    and interval channels, and a dict with the beat peak and onset sample indices and the
+    low-passed PPG they were measured on."""
     pk, on, raw = detect_beats(ppg, fs)
     good = pk > on
     pk, on = pk[good], on[good]
@@ -93,4 +94,4 @@ def modulation_channels(ppg, fs):
     for values, times in beat_features(raw, pk, on, fs):
         v = np.interp(t, times, values)
         channels.append(_bandpass(v-np.mean(v), FS_OUT, BAND_BPM[0]/60, BAND_BPM[1]/60))
-    return t, np.array(channels), dict(peaks=pk, onsets=on)
+    return t, np.array(channels), dict(peaks=pk, onsets=on, raw=raw)

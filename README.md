@@ -8,7 +8,7 @@
 
 A pulse oximeter records the pulse at the fingertip (a photoplethysmogram, or PPG). Breathing changes that signal in three small ways: the baseline drifts, the pulse height varies and the beat-to-beat timing shifts. BreathLens estimates breathing rate from each of the three, combines them, and shows every step, so you can see why an estimate was given or withheld.
 
-[Try it on your recording](https://kushrishi.com/examples/breathlens/) · [How far to trust this](trust/README.md) · [Worked example](https://kushrishi.com/examples/breathlens/modulation-lab.html) · [Write-up](https://kushrishi.com/research/breathlens) · [Benchmark](docs/benchmark.md) · [Input format](docs/input-format.md)
+[Try it on your recording](https://kushrishi.com/examples/breathlens/) · [How far to trust this](trust/README.md) · [Worked example](https://kushrishi.com/examples/breathlens/modulation-lab.html) · [Write-up](https://kushrishi.com/research/breathlens) · [Benchmark](docs/benchmark.md) · [Learned range and network](docs/learned.md) · [Input format](docs/input-format.md)
 
 ![Dot chart of error per patient recording on three public datasets. Most recordings sit below 3 breaths per minute. Medians are 0.51 on CapnoBase, 1.83 on BIDMC and 1.88 on VitalDB.](docs/assets/overview.png)
 
@@ -28,6 +28,13 @@ It gave an estimate in every window. For context, Pimentel et al. (IEEE TBME 201
 
 Paired comparisons, all methods, and limits: [docs/benchmark.md](docs/benchmark.md). This is a research benchmark, not a clinical validation.
 
+### Learned components, tested on 93 new patients
+
+Two learned parts were added and tested once on 93 VitalDB surgical patients that no model had seen, under a protocol committed before the data was downloaded ([details](docs/learned.md)):
+
+- **A range for every reading.** A small tree model reads 30 signal-quality measures of each minute and gives the hybrid reading a 90% range. The ranges contained the reference 87.2% of the time (95% CI 82.6 to 91.2), were 43% narrower than a fixed-width range, and the half of readings it trusted most had half the error of those picked by the old agreement rule (0.68 against 1.47 breaths/min). It does not carry over to simulated phone-camera signals.
+- **A neural network estimate.** A small convolutional network reads the three breathing signals directly. Its median per-patient error was 0.19 breaths/min against 1.60 for the hybrid, better for 90 of 93 patients (paired difference −1.13, CI −1.40 to −0.89). Most of these patients were on a ventilator; for spontaneous breathing the only evidence is a held-out-dataset check on BIDMC (0.50 against 1.91).
+
 ## Try it
 
 **With your phone's camera.** [Open kushrishi.com/breathe](https://kushrishi.com/breathe) on a phone, rest a fingertip on the back camera and light for about a minute, and get a breathing rate with a 90% range. It runs on the phone and nothing is uploaded. A breathing guide lets you check it against a known rate. How it was built and tested, including where the range falls short: [docs/camera.md](docs/camera.md).
@@ -46,7 +53,7 @@ breathlens-modulation demo --minutes 8 --out example-run
 breathlens-modulation ppg recording.csv --fs 125 --column PLETH --estimator hybrid --out ppg-review
 ```
 
-Open `index.html` in the output folder. `ppg` takes a CSV with a header row, the sampling rate and the PPG column name. To start from signals you already extracted, use `breathlens-modulation inspect channels.csv --out review` ([format](docs/input-format.md)).
+Open `index.html` in the output folder. With `--estimator hybrid` each minute also gets its learned 90% range and the neural network's estimate. `ppg` takes a CSV with a header row, the sampling rate and the PPG column name. To start from signals you already extracted, use `breathlens-modulation inspect channels.csv --out review` ([format](docs/input-format.md)).
 
 ![The lab at the fourth minute: three breathing signals, their rates and the withheld agreement estimate](docs/modulation-lab.png)
 
@@ -56,6 +63,7 @@ Open `index.html` in the output folder. `ppg` takes a CSV with a header row, the
 2. **Resample** the three series to a common 4 Hz clock and band-pass them to 4 to 60 breaths/min.
 3. **Estimate a rate per signal** each minute by counting breaths (Count Advanced, adapted from Charlton's RRest), and with `--estimator hybrid` also from an autoregressive spectrum.
 4. **Combine.** Report the median, and an agreement estimate only when the rates' standard deviation is at most 4 breaths/min. Otherwise the estimate is withheld and the lab shows why.
+5. **Learned checks** (`--estimator hybrid`). A tree model turns 30 signal-quality measures into a 90% range for the reading, and a small neural network gives its own estimate from the three signals. Both ship as data files and run with NumPy ([how they were trained and tested](docs/learned.md)).
 
 The counting method is checked against RRest's own code: run in GNU Octave on 237 fixed windows, every rate agrees within 1e-9 breaths/min ([details](tests/fixtures/rrest_v3/README.md)). Signals with repeated equal samples, such as whole-millisecond pulse intervals, can make the counter miss breaths; `inspect` warns about this and `--merge-plateaus` handles it ([known limitation](docs/input-format.md#known-limitation)).
 
@@ -66,6 +74,7 @@ The counting method is checked against RRest's own code: run in GNU Octave on 23
 | `src/breathlens_modulation/` | Pulse detection, rate estimators and the command-line tool |
 | `examples/` | The offline browser lab and a small test recording |
 | `benchmark/` | Dataset loaders, the benchmark protocol and saved results (data not redistributed) |
+| `benchmark/learned/` | Training, protocol and tests for the learned range and the neural network |
 | `tests/` | Unit tests and the RRest cross-check fixtures |
 | `tools/` | Browser and release checks |
 | `docs/` | Benchmark report and input format |
