@@ -1,7 +1,7 @@
 include CITATION.cff PROVENANCE.md CONTRIBUTING.md
 recursive-include examples *.html *.csv
 recursive-include docs *.png
-recursive-include tests *.py
+recursive-include tests *.py *.csv *.gz *.m *.md
 recursive-include tools *.py
 recursive-include benchmark *.py *.md *.json
 include docs/benchmark.md
