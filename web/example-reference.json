@@ -1,0 +1,14 @@
+{
+ "source": "BIDMC PPG and Respiration Dataset 1.0.0, record bidmc_01 (PhysioNet, doi:10.13026/C2208R, ODC-BY 1.0)",
+ "reference": "Mean of two annotators' breath counts on impedance pneumography per minute; null when they differ by more than 2 breaths/min",
+ "per_minute": [
+  22.807,
+  22.017,
+  20.989,
+  21.09,
+  20.628,
+  20.467,
+  20.979,
+  21.025
+ ]
+}
