@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Check this project's trust report and write its readable page.
 
 A trust report answers, for each headline result: what was measured, the
@@ -6,13 +5,14 @@ number, how uncertain it is, what data it was checked on, and what it does
 not show. Every number in it is read from the result file that produced it,
 so the report cannot drift from the results.
 
-    python trust/check.py            # check report.json and README.md, exit 1 on any problem
-    python trust/check.py --write    # rewrite trust/README.md from report.json
-    python trust/check.py --json     # print the report with every number resolved
+    python trust/check.py          # check report.json and README.md, exit 1 if wrong
+    python trust/check.py --write  # rewrite trust/README.md from report.json
+    python trust/check.py --json   # print the report with every number resolved
 
 Format: trust-report/1, shared by all of Kush Rishi's projects
 (https://kushrishi.com/trust). Standard library only.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -31,8 +31,14 @@ ROOT = HERE.parent
 LEVELS = {
     1: ("Simulated", "the right answer was made by a program"),
     2: ("Development data", "real data used while building or tuning the method"),
-    3: ("Held-out data", "real data from the same source, kept aside until the method was fixed"),
-    4: ("Independent data", "real data from a different source, kept aside until the method was fixed"),
+    3: (
+        "Held-out data",
+        "real data from the same source, kept aside until the method was fixed",
+    ),
+    4: (
+        "Independent data",
+        "real data from a different source, kept aside until the method was fixed",
+    ),
     5: ("Outside use", "someone else ran it on their own data"),
 }
 STATUSES = {"shown": "Shown", "not shown": "Not shown", "unclear": "Unclear"}
@@ -41,7 +47,26 @@ RANGE_KINDS = {
     "prediction range": "where a single new reading probably falls",
     "spread": "how results varied across cases; not an uncertainty",
 }
-BANNED = ("—", "– ", "leverage", "robust", "seamless", "cutting-edge", "state-of-the-art")
+BANNED = (
+    "—",
+    "– ",
+    "leverage",
+    "robust",
+    "seamless",
+    "cutting-edge",
+    "state-of-the-art",
+)
+
+
+INTRO = (
+    "Each result below says what was measured, the number, how uncertain it is,"
+    " what data it was checked on and what it does not show. Every number is read"
+    " from the result file that produced it by [`check.py`](check.py), which runs"
+    " with the tests, so this page cannot drift from the results."
+    " Machine-readable version: [`report.json`](report.json)."
+    " The same format is used in all of Kush Rishi's projects:"
+    " [kushrishi.com/trust](https://kushrishi.com/trust)."
+)
 
 
 class ReportError(Exception):
@@ -89,8 +114,13 @@ class Sources:
             self.tmp = tempfile.TemporaryDirectory()
         out = Path(self.tmp.name) / name
         out.mkdir()
-        cmd = [sys.executable if c == "python" else c.replace("{out}", str(out)) for c in spec["command"]]
-        proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        cmd = [
+            sys.executable if c == "python" else c.replace("{out}", str(out))
+            for c in spec["command"]
+        ]
+        proc = subprocess.run(
+            cmd, cwd=ROOT, capture_output=True, text=True, check=False
+        )
         if proc.returncode != 0:
             raise ReportError(f"run {name!r} failed: {proc.stderr.strip()[-500:]}")
         (out / "stdout.json").write_text(proc.stdout, encoding="utf-8")
@@ -119,7 +149,11 @@ def fmt(x: float, digits: int) -> str:
 
 
 def resolve_number(spec, sources: Sources, where: str) -> dict:
-    """A number is {"from": "file#/pointer", "shown": 0.61, "digits": 2, "scale": 1, "count": false}."""
+    """Check one number against its source.
+
+    A number is {"from": "file#/pointer", "shown": 0.61}, with optional
+    "digits" (default 0), "scale" (default 1) and "count" (use the length).
+    """
     if not isinstance(spec, dict) or "from" not in spec or "shown" not in spec:
         raise ReportError(f"{where}: a number needs 'from' and 'shown'")
     raw = sources.value(spec["from"])
@@ -129,9 +163,17 @@ def resolve_number(spec, sources: Sources, where: str) -> dict:
         raise ReportError(f"{where}: source value {raw!r} is not a number")
     digits = int(spec.get("digits", 0))
     actual = raw * float(spec.get("scale", 1))
-    if round(actual, digits) != round(float(spec["shown"]), digits) or not math.isfinite(actual):
-        raise ReportError(f"{where}: report shows {spec['shown']} but {spec['from']} gives {actual:.6g}")
-    return {"value": round(actual, digits), "text": fmt(round(actual, digits), digits), "source": spec["from"]}
+    shown = round(float(spec["shown"]), digits)
+    if not math.isfinite(actual) or round(actual, digits) != shown:
+        raise ReportError(
+            f"{where}: report shows {spec['shown']}"
+            f" but {spec['from']} gives {actual:.6g}"
+        )
+    return {
+        "value": round(actual, digits),
+        "text": fmt(round(actual, digits), digits),
+        "source": spec["from"],
+    }
 
 
 def need(obj: dict, key: str, where: str, kind=str):
@@ -171,10 +213,14 @@ def resolve(report: dict) -> dict:
         rng_out = None
         if rng is not None:
             if rng.get("kind") not in RANGE_KINDS:
-                raise ReportError(f"{where}: range kind must be one of {sorted(RANGE_KINDS)}")
+                raise ReportError(
+                    f"{where}: range kind must be one of {sorted(RANGE_KINDS)}"
+                )
             need(rng, "method", where + " range")
             level = rng.get("level")
-            if rng["kind"] != "spread" and not (isinstance(level, (int, float)) and 0 < level < 1):
+            if rng["kind"] != "spread" and not (
+                isinstance(level, (int, float)) and 0 < level < 1
+            ):
                 raise ReportError(f"{where}: range needs a level between 0 and 1")
             low = resolve_number(rng.get("low"), sources, where + " range low")
             high = resolve_number(rng.get("high"), sources, where + " range high")
@@ -188,12 +234,21 @@ def resolve(report: dict) -> dict:
             raise ReportError(f"{where}: evidence level must be 1 to 5")
         need(ev, "data", where + " evidence")
         if not isinstance(ev.get("plan_fixed_first"), bool):
-            raise ReportError(f"{where}: evidence.plan_fixed_first must be true or false")
+            raise ReportError(
+                f"{where}: evidence.plan_fixed_first must be true or false"
+            )
         limits = need(c, "limits", where, list)
         need(c, "details", where)
         if not (ROOT / c["details"].split("#")[0]).exists():
             raise ReportError(f"{where}: details file {c['details']} not found")
-        for text in [c["question"], c["answer"], c["measure"], ev["data"], *limits, c.get("no_range_because", "")]:
+        for text in [
+            c["question"],
+            c["answer"],
+            c["measure"],
+            ev["data"],
+            *limits,
+            c.get("no_range_because", ""),
+        ]:
             check_text(text, where)
         out_claims.append({**c, "value": {**c["value"], **value}, "range": rng_out})
     check_text(report["question"] + report["next_check"], "report")
@@ -204,7 +259,8 @@ def range_text(r: dict, unit: str) -> str:
     if r["kind"] == "spread":
         label = r.get("label", "Spread")
     else:
-        label = f"{round(r['level'] * 100):g}% {'interval' if r['kind'] == 'confidence interval' else 'range'}"
+        word = "interval" if r["kind"] == "confidence interval" else "range"
+        label = f"{round(r['level'] * 100):g}% {word}"
     u = f" {unit}" if unit else ""
     return f"{label}: {r['low']['text']} to {r['high']['text']}{u} ({r['method']})"
 
@@ -215,41 +271,52 @@ def render(rep: dict) -> str:
         "",
         f"**{rep['question']}**",
         "",
-        "Each result below says what was measured, the number, how uncertain it is, what data it was "
-        "checked on and what it does not show. Every number is read from the result file that produced it "
-        "by [`check.py`](check.py), which runs in CI, so this page cannot drift from the results. "
-        "Machine-readable version: [`report.json`](report.json). "
-        "The format is shared by all of Kush Rishi's projects: [kushrishi.com/trust](https://kushrishi.com/trust).",
+        INTRO,
         "",
         "| Question | Answer | Checked on |",
         "| --- | --- | --- |",
     ]
     for c in rep["claims"]:
         lvl = c["evidence"]["level"]
-        lines.append(f"| [{c['question']}](#{c['id']}) | {STATUSES[c['status']]} | Level {lvl}, {LEVELS[lvl][0].lower()} |")
+        link = f"[{c['question']}](#{c['id']})"
+        level = f"Level {lvl}, {LEVELS[lvl][0].lower()}"
+        lines.append(f"| {link} | {STATUSES[c['status']]} | {level} |")
     lines += ["", f"**Next check:** {rep['next_check']}", ""]
     for c in rep["claims"]:
         unit = c.get("unit", "")
         u = f" {unit}" if unit else ""
         ev = c["evidence"]
         lvl = ev["level"]
-        lines += [f'<a id="{c["id"]}"></a>', "", f"## {c['question']}", "", f"**{STATUSES[c['status']]}.** {c['answer']}", ""]
+        lines += [
+            f'<a id="{c["id"]}"></a>',
+            "",
+            f"## {c['question']}",
+            "",
+            f"**{STATUSES[c['status']]}.** {c['answer']}",
+            "",
+        ]
         lines += ["| | |", "| --- | --- |"]
         lines.append(f"| Number | {c['value']['text']}{u}: {c['measure']} |")
         if c["range"]:
             lines.append(f"| Uncertainty | {range_text(c['range'], unit)} |")
         else:
             lines.append(f"| Uncertainty | None given: {c['no_range_because']} |")
-        plan = "Plan fixed before the result was seen." if ev["plan_fixed_first"] else "Plan not fixed in advance."
-        lines.append(f"| Checked on | Level {lvl} of 5, {LEVELS[lvl][0].lower()} ({LEVELS[lvl][1]}): {ev['data']}. {plan} |")
-        lines.append(f"| Does not show | {' '.join(x if x.endswith('.') else x + '.' for x in c['limits'])} |")
+        plan = (
+            "Plan fixed before the result was seen."
+            if ev["plan_fixed_first"]
+            else "Plan not fixed in advance."
+        )
+        level = f"Level {lvl} of 5, {LEVELS[lvl][0].lower()} ({LEVELS[lvl][1]})"
+        lines.append(f"| Checked on | {level}: {ev['data']}. {plan} |")
+        limits = " ".join(x if x.endswith(".") else x + "." for x in c["limits"])
+        lines.append(f"| Does not show | {limits} |")
         details = f"[{c['details']}](../{c['details']})"
         lines.append(f"| Details | {details} |")
         lines.append("")
     lines += [
         "## Evidence levels",
         "",
-        "The same five levels are used in every project. Higher levels are harder to reach.",
+        "Every project uses these five levels. Higher levels are harder to reach.",
         "",
     ]
     for n, (name, desc) in LEVELS.items():
@@ -261,7 +328,9 @@ def render(rep: dict) -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--write", action="store_true", help="rewrite trust/README.md")
-    ap.add_argument("--json", action="store_true", help="print the resolved report as JSON")
+    ap.add_argument(
+        "--json", action="store_true", help="print the resolved report as JSON"
+    )
     args = ap.parse_args(argv)
     try:
         rep = resolve(load_json(HERE / "report.json"))
@@ -273,12 +342,17 @@ def main(argv=None) -> int:
     if args.write:
         readme.write_text(page, encoding="utf-8")
     elif not readme.exists() or readme.read_text(encoding="utf-8") != page:
-        print("trust report: trust/README.md is out of date; run python trust/check.py --write", file=sys.stderr)
+        print(
+            "trust report: trust/README.md is out of date;"
+            " run python trust/check.py --write",
+            file=sys.stderr,
+        )
         return 1
     if args.json:
         print(json.dumps(rep, indent=2, ensure_ascii=False))
     else:
-        print(f"trust report: {len(rep['claims'])} results checked against their sources")
+        n = len(rep["claims"])
+        print(f"trust report: {n} results checked against their sources")
     return 0
 
 
