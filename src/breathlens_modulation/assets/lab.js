@@ -69,6 +69,12 @@ function validate(data) {
         row.range.low > row.range.high)
     )
       throw Error("A reading range is invalid.");
+    if (
+      row.neural !== undefined &&
+      row.neural !== null &&
+      !(finite(row.neural) && row.neural >= 0)
+    )
+      throw Error("A network rate is invalid.");
     if (data.source.estimator === HYBRID && row.spectral === undefined)
       throw Error("The hybrid estimator requires spectral rates.");
     if (
@@ -260,6 +266,7 @@ function selectInterval(index, position = 120) {
     ...(c.range
       ? [[Math.round(c.range.level * 100) + "% range", c.range]]
       : []),
+    ...(c.neural !== undefined ? [["Neural network", c.neural]] : []),
     ["Reference", c.ref],
     ...channels.map((n, i) => [n, c.rates[i]]),
     ...(c.spectral || []).map((v, i) => [channels[i] + " (AR spectrum)", v]),

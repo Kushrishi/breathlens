@@ -129,10 +129,33 @@ def score(data, pred):
                 hybrid_mae_median=med('hybrid'), paired_neural_minus_hybrid=paired(recs, 'neural', 'hybrid'))
 
 
+def export(states, out):
+    """Fold batch norm into each convolution and save float16 weights for the NumPy runtime."""
+    arrays = {}
+    for i, st in enumerate(states):
+        conv_ids = [k for k in st if k.endswith('.weight') and st[k].dim() == 3]
+        for layer, key in enumerate(conv_ids):
+            base = key.rsplit('.', 1)[0]
+            bn = str(int(base)+1)
+            w, b = st[key].numpy().astype(np.float64), st[base+'.bias'].numpy().astype(np.float64)
+            g, beta = st[bn+'.weight'].numpy(), st[bn+'.bias'].numpy()
+            mu, var = st[bn+'.running_mean'].numpy(), st[bn+'.running_var'].numpy()
+            scale = g/np.sqrt(var+1e-5)
+            arrays[f'net{i}.conv{layer}.w'] = (w*scale[:, None, None]).astype(np.float16)
+            arrays[f'net{i}.conv{layer}.b'] = ((b-mu)*scale+beta).astype(np.float16)
+        lin = [k for k in st if k.endswith('.weight') and st[k].dim() == 2]
+        for j, key in enumerate(lin):
+            base = key.rsplit('.', 1)[0]
+            arrays[f'net{i}.fc{j+1}.w'] = st[key].numpy().astype(np.float16)
+            arrays[f'net{i}.fc{j+1}.b'] = st[base+'.bias'].numpy().astype(np.float16)
+    np.savez_compressed(out, **arrays)
+    print(out, sum(v.size for v in arrays.values()), 'parameters')
+
+
 def main(argv=None):
     import torch
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('action', choices=('lodo', 'train', 'test'))
+    p.add_argument('action', choices=('lodo', 'train', 'test', 'export'))
     p.add_argument('path', type=Path)
     p.add_argument('--model', type=Path)
     p.add_argument('--out', type=Path)
@@ -157,6 +180,9 @@ def main(argv=None):
         models = [train_one(C, y, s) for s in SEEDS]
         torch.save([m.state_dict() for m in models], a.out)
         print(a.out)
+        return
+    elif a.action == 'export':
+        export(torch.load(a.model), a.out)
         return
     else:
         states = torch.load(a.model)

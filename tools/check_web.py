@@ -45,6 +45,9 @@ def main(dist):
         first = page.locator("#rates tr").first.text_content()
         if "22.8" not in first:
             failures.append(f"first minute row lacks the reference 22.8: {first}")
+        head = page.text_content("#thead")
+        if "Likely range" not in head or "Neural network" not in head:
+            failures.append(f"learned columns missing from the default view: {head}")
         page.frame_locator("#lab").locator("body").wait_for()
         page.set_input_files("#file", files=[{"name": "bad.csv", "mimeType": "text/csv", "buffer": b"time,ppg\n0,1\n0.01,2\n"}])
         page.fill("#fs", "100")

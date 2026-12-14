@@ -1,0 +1,21 @@
+{
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "torch": "2.15.0+cu132"
+ },
+ "result": {
+  "records": 93,
+  "windows": 12255,
+  "neural_mae_median": 0.18796440426892275,
+  "hybrid_mae_median": 1.5955302685436354,
+  "paired_neural_minus_hybrid": {
+   "records": 93,
+   "median_difference": -1.1288591092928413,
+   "ci_low": -1.399308570374368,
+   "ci_high": -0.8859911361831319,
+   "a_better": 90,
+   "b_better": 3
+  }
+ }
+}

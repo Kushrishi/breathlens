@@ -73,6 +73,8 @@ def main(argv=None):
     p.add_argument('--window', type=float, default=64)
     p.add_argument('--step', type=float, default=3)
     p.add_argument('--workers', type=int, default=4)
+    p.add_argument('--camera', choices=('typical', 'hard'),
+                   help='replace each PPG by the simulated 30 Hz phone-camera signal (benchmark/camera/simulate.py)')
     a = p.parse_args(argv)
     if a.dataset == 'capnobase':
         recs = list(datasets.capnobase(a.folder))
@@ -84,6 +86,16 @@ def main(argv=None):
             for r in datasets.vitaldb(a.folder, a.selection, a.sums, t0=s, t1=s+480):
                 r['id'] = f"{r['id']}@{s}"
                 recs.append(r)
+    if a.camera:
+        sys.path.insert(0, str(HERE.parent/'camera'))
+        from simulate import FPS, camera_signal
+        for k, r in enumerate(recs):
+            n_src = len(r['ppg'])
+            r['ppg'] = camera_signal(r['ppg'], r['fs'], a.camera, seed=k)
+            if 'missing' in r:
+                src_t = np.arange(n_src)/r['fs']
+                r['missing'] = np.interp(np.arange(len(r['ppg']))/FPS, src_t, r['missing'].astype(float)) > 0
+            r['fs'] = FPS
     with Pool(a.workers) as pool:
         out = [row for rows in pool.imap(_job, [(r, a.window, a.step) for r in recs]) for row in rows]
     a.out.parent.mkdir(parents=True, exist_ok=True)

@@ -195,6 +195,11 @@ def main(argv=None):
         if args.estimator in ESTIMATOR_NAMES:
             origin['estimator']=ESTIMATOR_NAMES[args.estimator]
         result=study(t,x,refs,name,origin,estimator)
+        if args.estimator=='hybrid':
+            from . import neural
+            origin['neural']=neural.NAME
+            for i,block in enumerate(result['intervals']):
+                block['neural']=nullable(neural.rate(x[:,i*SAMPLES:(i+1)*SAMPLES]))
         if args.action=='ppg' and args.estimator=='hybrid':
             from .confidence import reading_ranges
             origin['range']='breathlens.confidence.v1, 90% prediction range'

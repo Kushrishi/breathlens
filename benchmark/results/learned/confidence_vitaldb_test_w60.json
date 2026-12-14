@@ -1,0 +1,98 @@
+{
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "sklearn": "1.10.0"
+ },
+ "result": {
+  "model_sha256": "1c21db9f175f0d0f246fef30110711438d560c323be0792f0e1c896e88d6b445",
+  "windows": 12255,
+  "records": 93,
+  "mae_all": 2.082788630472455,
+  "level_0.8": {
+   "learned": {
+    "coverage": 0.7605059159526724,
+    "mean_half_width": 2.4102316483489696,
+    "coverage_ci": [
+     0.7042235817466415,
+     0.8107917952950173
+    ]
+   },
+   "constant": {
+    "coverage": 0.8039983680130559,
+    "mean_half_width": 3.6419354838709452
+   },
+   "spread": {
+    "coverage": 0.7980416156670747,
+    "mean_half_width": 3.456609197610507
+   },
+   "width_ratio_learned_to_constant": 0.6617996554368336,
+   "width_ratio_ci": [
+    0.6017323030222813,
+    0.7226888714474318
+   ]
+  },
+  "level_0.9": {
+   "learned": {
+    "coverage": 0.8719706242350062,
+    "mean_half_width": 3.2955249325160096,
+    "coverage_ci": [
+     0.8255412000492509,
+     0.9123996550007446
+    ]
+   },
+   "constant": {
+    "coverage": 0.9057527539779682,
+    "mean_half_width": 5.770523594053006
+   },
+   "spread": {
+    "coverage": 0.898735210118319,
+    "mean_half_width": 5.389428671834095
+   },
+   "width_ratio_learned_to_constant": 0.57109634486415,
+   "width_ratio_ci": [
+    0.5192615560004806,
+    0.6236403563631336
+   ]
+  },
+  "level_0.95": {
+   "learned": {
+    "coverage": 0.9480212158302733,
+    "mean_half_width": 4.537059468681503,
+    "coverage_ci": [
+     0.922924707803822,
+     0.969343528728264
+    ]
+   },
+   "constant": {
+    "coverage": 0.9541411668706651,
+    "mean_half_width": 7.576392812314879
+   },
+   "spread": {
+    "coverage": 0.9569971440228479,
+    "mean_half_width": 7.72119065651128
+   },
+   "width_ratio_learned_to_constant": 0.5988416362608391,
+   "width_ratio_ci": [
+    0.5444885834747302,
+    0.6539383674949443
+   ]
+  },
+  "keep_0.5": {
+   "learned_mae": 0.6793949352607063,
+   "spread_mae": 1.469161865756137,
+   "difference_ci": [
+    -1.0952665954000826,
+    -0.5284269202363163
+   ]
+  },
+  "keep_0.8": {
+   "learned_mae": 1.384472676434553,
+   "spread_mae": 1.8002040236928274,
+   "difference_ci": [
+    -0.6239194684886471,
+    -0.24700996273236472
+   ]
+  }
+ }
+}

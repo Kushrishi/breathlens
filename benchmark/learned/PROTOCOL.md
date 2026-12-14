@@ -93,3 +93,13 @@ reported: both per-record MAE medians and how many records each wins.
 
 The network is only an estimator. It does not replace the learned range, which
 stays defined around the hybrid median, unless a later protocol says otherwise.
+
+## Notes added after the test set was scored
+
+- The two VitalDB selection files are in this folder
+  (`vitaldb_dev_selection.json`, `vitaldb_test_selection.json`), not in
+  `results/`. The test selection is IDs 3001 to 3106; 93 of the 100 cases had a
+  usable segment and reference.
+- The phone-camera check (the same test patients passed through
+  `benchmark/camera/simulate.py`, typical and hard conditions) was added after
+  the primary results were seen. It is a sensitivity check, not a pre-set test.
