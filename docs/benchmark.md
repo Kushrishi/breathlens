@@ -74,7 +74,9 @@ Other tools checked: NeuroKit2 0.3.0 has no function that estimates respiratory
 rate from PPG (it has ECG-derived respiration); HeartPy 1.2.7's `breathingrate`
 was run on the same windows and is in the tables. RRest (MATLAB) implements
 Count Advanced and Smart Fusion; BreathLens's Count Advanced is a Python
-adaptation of it, but RRest itself was not run here.
+adaptation of it. RRest's own `CtA.m` and `SFu.m`, run in GNU Octave, agree with
+the adaptation on 237 fixed test windows (`tests/test_rrest_crosscheck.py`), but
+RRest's full pipeline was not run on these datasets.
 
 ## Results
 
