@@ -1,0 +1,27 @@
+name: Something broke
+description: BreathLens gave an error or a result that looks wrong.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: ran
+    attributes:
+      label: What you ran
+      description: The command, or the steps in the browser version. Do not attach patient recordings or any data you are not allowed to share. Describe it instead.
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: Paste the error or describe the result.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      placeholder: "commit or version, Python version, operating system"

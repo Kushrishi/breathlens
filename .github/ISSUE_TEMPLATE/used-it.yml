@@ -1,0 +1,35 @@
+name: I tried it on my own data
+description: Tell me how BreathLens did on data I have never seen. Good and bad results both help.
+labels: ["used-it"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you for trying it. Do not attach patient recordings or any data you are not allowed to share. Describe it instead."
+  - type: textarea
+    id: data
+    attributes:
+      label: Your data
+      description: What kind, roughly how much, and where it came from.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: How it went
+      description: What worked, what did not, and any numbers you measured.
+    validations:
+      required: true
+  - type: textarea
+    id: missing
+    attributes:
+      label: What would make it more useful to you
+  - type: dropdown
+    id: mention
+    attributes:
+      label: Can I mention this result publicly?
+      options:
+        - "Yes, with my name"
+        - "Yes, without my name"
+        - "No"
+    validations:
+      required: true
