@@ -1,7 +1,7 @@
 {
   "format": "trust-report/1",
   "project": "BreathLens",
-  "question": "Breathing rate from a fingertip pulse sensor, with the reason behind each reading.",
+  "question": "Can a fingertip pulse sensor measure breathing rate and show its work?",
   "next_check": "Test the range and the neural network on phone-camera recordings with a breathing reference, and on people breathing on their own.",
   "claims": [
     {
@@ -37,7 +37,7 @@
         "plan_fixed_first": true
       },
       "limits": [
-        "Anaesthetised adults lying still; not people moving, children or phone cameras",
+        "Anaesthetized adults lying still; not people moving, children or phone cameras",
         "A typical error, not a range for any single reading",
         "A research benchmark, not a clinical validation"
       ],
@@ -155,7 +155,7 @@
       "limits": [
         "Average over windows; some patients' ranges miss more often",
         "Does not hold on simulated phone-camera signals (81% and 72%)",
-        "Anaesthetised adults in hospital"
+        "Anaesthetized adults in hospital"
       ],
       "details": "docs/learned.md"
     },

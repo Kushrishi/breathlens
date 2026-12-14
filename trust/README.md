@@ -1,6 +1,6 @@
 # How far to trust BreathLens
 
-**Breathing rate from a fingertip pulse sensor, with the reason behind each reading.**
+**Can a fingertip pulse sensor measure breathing rate and show its work?**
 
 Each result below says what was measured, the number, how uncertain it is, what data it was checked on and what it does not show. Every number is read from the result file that produced it by [`check.py`](check.py), which runs with the tests, so this page cannot drift from the results. Machine-readable version: [`report.json`](report.json). The same format is used in all of Kush Rishi's projects: [kushrishi.com/trust](https://kushrishi.com/trust).
 
@@ -25,7 +25,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 1.88 breaths/min: median, across recordings, of each recording's mean absolute error on 64-second windows (hybrid estimator) |
 | Uncertainty | Middle half of recordings: 1.20 to 2.63 breaths/min (interquartile range of per-recording errors) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): VitalDB, 35 surgical recordings with a capnography breathing reference. Plan fixed before the result was seen. |
-| Does not show | Anaesthetised adults lying still; not people moving, children or phone cameras. A typical error, not a range for any single reading. A research benchmark, not a clinical validation. |
+| Does not show | Anaesthetized adults lying still; not people moving, children or phone cameras. A typical error, not a range for any single reading. A research benchmark, not a clinical validation. |
 | Details | [docs/benchmark.md](../docs/benchmark.md) |
 
 <a id="bidmc-error"></a>
@@ -67,7 +67,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 87.2 %: share of one-minute windows whose learned 90% range contained the capnography reference |
 | Uncertainty | 95% interval: 82.6 to 91.2 % (percentile bootstrap over patients, 2,000 draws) |
 | Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): VitalDB, 93 surgical patients (IDs 3001 to 3106) kept aside until the model and protocol were committed; other VitalDB patients were used in development. Plan fixed before the result was seen. |
-| Does not show | Average over windows; some patients' ranges miss more often. Does not hold on simulated phone-camera signals (81% and 72%). Anaesthetised adults in hospital. |
+| Does not show | Average over windows; some patients' ranges miss more often. Does not hold on simulated phone-camera signals (81% and 72%). Anaesthetized adults in hospital. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
 <a id="neural-error"></a>
