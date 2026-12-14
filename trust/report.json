@@ -1,0 +1,121 @@
+{
+  "format": "trust-report/1",
+  "project": "BreathLens",
+  "question": "Breathing rate from a fingertip pulse sensor, with the reason behind each reading.",
+  "next_check": "Give each reading its own 90% range, calibrated on CapnoBase and BIDMC and tested once on fresh VitalDB cases, then test on phone-camera recordings with a breathing reference.",
+  "claims": [
+    {
+      "id": "held-out-error",
+      "question": "How close is it to a breathing reference on unseen surgical patients?",
+      "status": "shown",
+      "answer": "Within about 2 breaths per minute for a typical recording, on a dataset opened only after the method was fixed.",
+      "measure": "median, across recordings, of each recording's mean absolute error on 64-second windows (hybrid estimator)",
+      "unit": "breaths/min",
+      "value": {
+        "from": "benchmark/results/vitaldb_w64_s3.json.gz#/summary/D_hybrid_median6/mae_median",
+        "shown": 1.88,
+        "digits": 2
+      },
+      "range": {
+        "kind": "spread",
+        "label": "Middle half of recordings",
+        "low": {
+          "from": "benchmark/results/vitaldb_w64_s3.json.gz#/summary/D_hybrid_median6/mae_q1",
+          "shown": 1.2,
+          "digits": 2
+        },
+        "high": {
+          "from": "benchmark/results/vitaldb_w64_s3.json.gz#/summary/D_hybrid_median6/mae_q3",
+          "shown": 2.63,
+          "digits": 2
+        },
+        "method": "interquartile range of per-recording errors"
+      },
+      "evidence": {
+        "level": 4,
+        "data": "VitalDB, 35 surgical recordings with a capnography breathing reference",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Anaesthetised adults lying still; not people moving, children or phone cameras",
+        "A typical error, not a range for any single reading",
+        "A research benchmark, not a clinical validation"
+      ],
+      "details": "docs/benchmark.md"
+    },
+    {
+      "id": "bidmc-error",
+      "question": "How close is it on intensive-care patients?",
+      "status": "shown",
+      "answer": "About as close as on surgical patients. These recordings had been used to score earlier estimators, so they are not fully unseen.",
+      "measure": "median, across recordings, of each recording's mean absolute error on 64-second windows (hybrid estimator)",
+      "unit": "breaths/min",
+      "value": {
+        "from": "benchmark/results/bidmc_w64_s3.json.gz#/summary/D_hybrid_median6/mae_median",
+        "shown": 1.83,
+        "digits": 2
+      },
+      "range": {
+        "kind": "spread",
+        "label": "Middle half of recordings",
+        "low": {
+          "from": "benchmark/results/bidmc_w64_s3.json.gz#/summary/D_hybrid_median6/mae_q1",
+          "shown": 1.05,
+          "digits": 2
+        },
+        "high": {
+          "from": "benchmark/results/bidmc_w64_s3.json.gz#/summary/D_hybrid_median6/mae_q3",
+          "shown": 3.8,
+          "digits": 2
+        },
+        "method": "interquartile range of per-recording errors"
+      },
+      "evidence": {
+        "level": 2,
+        "data": "BIDMC, 53 intensive-care recordings with breaths marked by two annotators",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Other estimators were scored on these recordings before the hybrid was defined, so this is not a clean test"
+      ],
+      "details": "docs/benchmark.md"
+    },
+    {
+      "id": "hybrid-vs-default",
+      "question": "Is the hybrid estimator better than the default one?",
+      "status": "unclear",
+      "answer": "Not established. On the held-out surgical data the hybrid was slightly better in 22 of 35 recordings, but the interval includes no difference, and on BIDMC it was not better.",
+      "measure": "median per-recording difference in error, hybrid minus default",
+      "unit": "breaths/min",
+      "value": {
+        "from": "benchmark/results/vitaldb_w64_s3.json.gz#/paired/D_hybrid_median6-A_count_advanced_median/median_difference",
+        "shown": -0.11,
+        "digits": 2
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "benchmark/results/vitaldb_w64_s3.json.gz#/paired/D_hybrid_median6-A_count_advanced_median/ci_low",
+          "shown": -0.99,
+          "digits": 2
+        },
+        "high": {
+          "from": "benchmark/results/vitaldb_w64_s3.json.gz#/paired/D_hybrid_median6-A_count_advanced_median/ci_high",
+          "shown": 0.08,
+          "digits": 2
+        },
+        "method": "percentile bootstrap over recordings, 5,000 resamples"
+      },
+      "evidence": {
+        "level": 4,
+        "data": "VitalDB, the same 35 surgical recordings",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "35 recordings cannot rule out a difference of up to about 1 breath per minute"
+      ],
+      "details": "docs/benchmark.md"
+    }
+  ]
+}
