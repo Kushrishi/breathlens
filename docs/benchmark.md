@@ -212,6 +212,33 @@ Paired by record (D minus comparator; negative favours D; 95% percentile bootstr
 | D. Hybrid agreement median (withholds if SD > 4) | 1.68 (0.58–2.28) | 1.87 ± 1.75 | 54.70 | -0.49 | 73 |
 <!-- tables:end -->
 
+## Does a learned combiner help? (exploratory)
+
+The hybrid combines its six rates with a fixed median. [benchmark/learned_fusion.py](../benchmark/learned_fusion.py)
+asks whether a trained model combines them better. A gradient-boosted model sees the
+six rates, their spread and the last 30 s of window medians from the same record,
+and predicts a correction to the median. It runs on the committed 64 s outputs, so it
+needs no download. This check was designed after the hybrid's results on all three
+datasets were known.
+
+Per-record MAE median in breaths/min, with the 95% bootstrap interval for the
+paired difference from the hybrid (negative means better):
+
+| Method | CapnoBase | BIDMC | VitalDB |
+| --- | --- | --- | --- |
+| Hybrid median (D) | 0.51 | 1.83 | 1.88 |
+| Learned, trained on the other two datasets | 2.68 (+0.35 to +1.78) | 2.38 (−0.05 to +0.66) | 1.76 (−0.43 to +0.22) |
+| Learned, 10-fold by record over all three | 0.97 (−0.01 to +0.40) | 1.56 (−0.63 to −0.25) | 1.52 (−0.52 to +0.07) |
+| Median of the last 30 s, no learning | 0.47 (−0.04 to −0.00) | 1.84 (−0.06 to +0.00) | 1.70 (−0.09 to −0.03) |
+
+A learned combiner did not transfer: trained on two datasets, it was worse than the
+fixed median on the third in two of three cases, by up to 2 breaths/min on
+CapnoBase. When the training data included recordings like the test recording it
+helped on BIDMC and hurt on CapnoBase. Smoothing over the last 30 s was slightly
+better than the hybrid on every dataset, by under 0.2 breaths/min. BreathLens keeps
+the fixed median. A learned model would need training data from the setting it will
+be used in, which these three datasets cannot stand in for.
+
 ## Limits
 
 - **Data access.** physionet.org and borealisdata.ca were not reachable from
