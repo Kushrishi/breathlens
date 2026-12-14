@@ -44,6 +44,45 @@
       "details": "docs/benchmark.md"
     },
     {
+      "id": "device-figures",
+      "question": "Does it reach the accuracy a cleared pulse oximeter states?",
+      "status": "unclear",
+      "answer": "Close, but not shown. On unseen surgical patients its root-mean-square error was 2.74 breaths/min, under the 3 breaths/min a cleared device states, but the interval reaches 3.31.",
+      "measure": "root-mean-square error over all 64-second windows with a reference of 4 to 70 breaths/min (hybrid estimator), the form used in device clearances such as Masimo RRp (FDA K193242)",
+      "unit": "breaths/min",
+      "value": {
+        "from": "benchmark/results/device_metrics.json#/datasets/vitaldb/methods/D_hybrid_median6/arms",
+        "shown": 2.74,
+        "digits": 2
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "benchmark/results/device_metrics.json#/datasets/vitaldb/methods/D_hybrid_median6/arms_95/0",
+          "shown": 2.22,
+          "digits": 2
+        },
+        "high": {
+          "from": "benchmark/results/device_metrics.json#/datasets/vitaldb/methods/D_hybrid_median6/arms_95/1",
+          "shown": 3.31,
+          "digits": 2
+        },
+        "method": "bootstrap over recordings, 4,000 resamples"
+      },
+      "evidence": {
+        "level": 4,
+        "data": "VitalDB, 35 surgical recordings with a capnography reference, opened after the method was fixed",
+        "plan_fixed_first": false
+      },
+      "limits": [
+        "The device figure comes from the maker's own testing on its own subjects; this compares numbers, not devices",
+        "This way of scoring was chosen after the held-out errors were known",
+        "35 recordings; more would narrow the interval"
+      ],
+      "details": "docs/benchmark.md"
+    },
+    {
       "id": "bidmc-error",
       "question": "How close is it on intensive-care patients?",
       "status": "shown",
