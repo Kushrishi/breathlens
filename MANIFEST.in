@@ -4,4 +4,4 @@ recursive-include docs *.png
 recursive-include tests *.py *.csv *.gz *.m *.md
 recursive-include tools *.py
 recursive-include benchmark *.py *.md *.json
-include docs/benchmark.md
+include docs/benchmark.md docs/input-format.md
