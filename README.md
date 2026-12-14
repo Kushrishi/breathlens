@@ -4,11 +4,15 @@
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 
+**Breathing rate from a fingertip pulse sensor, with the reason behind each reading.**
+
 A pulse oximeter records the pulse at the fingertip (a photoplethysmogram, or PPG). Breathing changes that signal in three small ways: the baseline drifts, the pulse height varies and the beat-to-beat timing shifts. BreathLens estimates breathing rate from each of the three, combines them, and shows every step, so you can see why an estimate was given or withheld.
 
 [Try it in the browser](https://kushrishi.com/examples/breathlens/modulation-lab.html) · [Write-up](https://kushrishi.com/research/breathlens) · [Benchmark](docs/benchmark.md) · [Input format](docs/input-format.md)
 
-![The lab at the fourth minute: three breathing signals, their rates and the withheld agreement estimate](docs/modulation-lab.png)
+![Dot chart of error per patient recording on three public datasets. Most recordings sit below 3 breaths per minute. Medians are 0.51 on CapnoBase, 1.83 on BIDMC and 1.88 on VitalDB.](docs/assets/overview.png)
+
+*Average error for each recording, in breaths per minute, on 64-second windows. Lower is better. The method was tuned on CapnoBase, BIDMC had been seen before, and VitalDB was opened only after the method was fixed.*
 
 ## Result
 
@@ -39,6 +43,8 @@ breathlens-modulation ppg recording.csv --fs 125 --column PLETH --estimator hybr
 ```
 
 Open `index.html` in the output folder. `ppg` takes a CSV with a header row, the sampling rate and the PPG column name. To start from signals you already extracted, use `breathlens-modulation inspect channels.csv --out review` ([format](docs/input-format.md)).
+
+![The lab at the fourth minute: three breathing signals, their rates and the withheld agreement estimate](docs/modulation-lab.png)
 
 ## How it works
 
