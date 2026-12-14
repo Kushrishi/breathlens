@@ -148,8 +148,8 @@
         "method": "percentile bootstrap over patients, 2,000 draws"
       },
       "evidence": {
-        "level": 4,
-        "data": "VitalDB, 93 surgical patients (IDs 3001 to 3106) downloaded after the model and protocol were committed",
+        "level": 3,
+        "data": "VitalDB, 93 surgical patients (IDs 3001 to 3106) kept aside until the model and protocol were committed; other VitalDB patients were used in development",
         "plan_fixed_first": true
       },
       "limits": [
@@ -187,8 +187,8 @@
         "method": "percentile bootstrap over patients, 5,000 draws"
       },
       "evidence": {
-        "level": 4,
-        "data": "the same 93 VitalDB patients, opened once after the network design was committed",
+        "level": 3,
+        "data": "the same 93 VitalDB patients, opened once after the network design was committed; other VitalDB patients were used in development",
         "plan_fixed_first": true
       },
       "limits": [
