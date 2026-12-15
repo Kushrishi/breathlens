@@ -155,6 +155,15 @@ reference; the MIMIC-III-Ext-PPG test stays the main fresh test
 nothing was refitted. Full numbers:
 [auricle_summary.json](../benchmark/results/learned/auricle_summary.json).
 
+Review note (15 December 2026, added after an independent review; numbers
+unchanged). "A one-size range would have done better" overstates it: the
+fixed-width range calibrated on the second test was narrower (±8.5 against
+±13.5 breaths/min) but held only 79.0%, below the 85% target. The width test
+compares widths only, which is what v2 failed. Against that same fixed-width
+range, v3 was narrower (±6.1) and held more often (87.6%). v3 sits a little
+under its nominal level at every level checked: 76.8% at 80% (interval 71.3 to
+81.7), 87.6% at 90% and 94.3% at 95%.
+
 ## Limits
 
 - Coverage is an average over windows, not a promise for each patient. On the
