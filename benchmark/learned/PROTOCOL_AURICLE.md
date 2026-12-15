@@ -85,3 +85,10 @@ heart-failure and non-clinical cohorts separately.
 
 Code: `benchmark/learned/auricle.py` (`run`, `score`), tests in
 `tests/test_auricle.py`, workflow `.github/workflows/auricle-test.yml`.
+
+## Addition before the run (2026-12-15)
+
+Before any Auricle signal was downloaded, range v3 (`PROTOCOL_RANGE_V3.md`) was
+added to the same run: the same windows are also scored by `range_v3.py test`
+with its own pre-set tests. The range v2 tests above are unchanged and remain
+the primary result of this protocol.

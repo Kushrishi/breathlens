@@ -240,7 +240,9 @@ def run(out, workers):
 
 def score(out, write):
     import range_v2
+    import range_v3
     result = range_v2.test(out/'w60_auricle_rest.npz', 'spontaneous', out/'range_v2_auricle.json')
+    result_v3 = range_v3.test(out/'w60_auricle_rest.npz', 'spontaneous', out/'range_v3_auricle.json')
     d = np.load(out/'w60_auricle_rest.npz')
     rec = np.asarray(d['record']).astype(str)
     ref = d['ref']
@@ -261,14 +263,14 @@ def score(out, write):
             cohorts[cohort] = range_v2.evaluate({k: v[m] for k, v in w.items()}, spec)['level_0.9']
     summary = dict(
         protocol='benchmark/learned/PROTOCOL_AURICLE.md', interim=True,
-        range_v2=result, by_cohort_level_0_9=cohorts,
+        range_v2=result, range_v3=result_v3, by_cohort_level_0_9=cohorts,
         mae=dict(hybrid_per_record_median=float(np.median(per_record_mae(hybrid))),
                  neural_per_record_median=float(np.median(per_record_mae(nn)))),
         windows=int(len(ref)), records=int(len(np.unique(rec))))
     text = json.dumps(summary, indent=1)+'\n'
     if write:
         RESULT.write_text(text)
-    print(json.dumps(summary['range_v2']['checks']), summary['mae'])
+    print(json.dumps(summary['range_v2']['checks']), json.dumps(summary['range_v3']['checks']), summary['mae'])
     return summary
 
 
