@@ -21,9 +21,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install
-        run: python -m pip install . pytest
+        run: python -m pip install . pytest scikit-learn==1.10.0
       - name: Re-run the protocol's checks
-        run: python -m pytest -q tests/test_auricle.py tests/test_range_v2.py
+        run: python -m pytest -q tests/test_auricle.py tests/test_range_v2.py tests/test_range_v3.py
       - name: Download and extract
         env:
           OMP_NUM_THREADS: "1"
