@@ -34,18 +34,26 @@ Paired comparisons, all methods, and limits: [docs/benchmark.md](docs/benchmark.
 
 Two learned parts were tested once, on 93 VitalDB surgical patients that no model had seen. The protocol was committed before the data was downloaded ([details](docs/learned.md)).
 
-- **A range for every reading.** A small tree model reads 30 signal-quality measures of each minute and gives the hybrid reading a 90% range. The ranges contained the reference 87.2% of the time (95% interval 82.6 to 91.2) and were 43% narrower than a fixed-width range. On a second test of 292 patients breathing on their own they held only 73.3% of the time. That failed the pre-set target of 85%, so the range is not reliable for spontaneous breathing yet. A new range centred on the neural network's estimate ([range v3](benchmark/learned/PROTOCOL_RANGE_V3.md)) then passed all its pre-set tests on 67 adults at rest from an open dataset nobody had used (Auricle): it held 87.6% of the time (83.6 to 90.9) with ranges less than half as wide. That is an interim test with an automatic belt reference; the main test, on MIMIC-III-Ext-PPG, is still to come, and the package still ships the old range. The half of readings it trusted most had half the error of those picked by the old agreement rule (0.68 against 1.47 breaths/min). It does not carry over to simulated phone-camera signals.
-- **A neural network estimate.** A small convolutional network reads the three breathing signals directly. Its accuracy depends on how the patient breathes. Median per-patient error, network against hybrid: **0.18 against 1.28** for 149 patients on a ventilator and **1.65 against 2.76** for 292 patients breathing on their own (second held-out test). It was more accurate for 143 of 149 and 216 of 292. The first test's 0.19 against 1.60 (93 patients) was almost all ventilated patients.
+- Every hybrid reading gets a 90% range from a small tree model that reads 30 signal-quality measures of each minute. The ranges contained the reference 87.2% of the time (95% interval 82.6 to 91.2) and were 43% narrower than a fixed-width range. On a second test of 292 patients breathing on their own they held only 73.3% of the time. That failed the pre-set target of 85%, so the range is not reliable for spontaneous breathing yet. A new range centred on the neural network's estimate ([range v3](benchmark/learned/PROTOCOL_RANGE_V3.md)) then passed all its pre-set tests on 67 adults at rest from an open dataset nobody had used (Auricle): it held 87.6% of the time (83.6 to 90.9) with ranges less than half as wide. That is an interim test with an automatic belt reference; the main test, on MIMIC-III-Ext-PPG, is still to come, and the package still ships the old range. The half of readings it trusted most had half the error of those picked by the old agreement rule (0.68 against 1.47 breaths/min). It does not carry over to simulated phone-camera signals.
+- A small convolutional network estimates the rate from the three breathing signals directly. Its accuracy depends on how the patient breathes. Median per-patient error, network against hybrid: 0.18 against 1.28 for 149 patients on a ventilator and 1.65 against 2.76 for 292 patients breathing on their own (second held-out test). It was more accurate for 143 of 149 and 216 of 292. The first test's 0.19 against 1.60 (93 patients) was almost all ventilated patients.
 
 ## Try it
 
-**With your phone's camera.** [Open kushrishi.com/breathe](https://kushrishi.com/breathe) on a phone, rest a fingertip on the back camera and light for about a minute, and get a breathing rate with a 90% range. It runs on the phone and nothing is uploaded. A breathing guide lets you check it against a known rate. How it was built and tested, including where the range falls short: [docs/camera.md](docs/camera.md). A real-phone test is planned: [docs/camera_self_test.md](docs/camera_self_test.md).
+### With your phone's camera
 
-**On your own recording, in the browser.** [Open BreathLens](https://kushrishi.com/examples/breathlens/), choose a CSV of fingertip pulse (PPG) samples and get the breathing rate for each minute, with the lab below for every minute. Or press **Try a public recording** to run it on a BIDMC hospital recording next to its reference. The file is read in the browser and not uploaded ([source](web/)).
+[Open kushrishi.com/breathe](https://kushrishi.com/breathe) on a phone, rest a fingertip on the back camera and light for about a minute, and get a breathing rate with a 90% range. It runs on the phone and nothing is uploaded. A breathing guide lets you check it against a known rate. How it was built and tested, including where the range falls short: [docs/camera.md](docs/camera.md). A real-phone test is planned: [docs/camera_self_test.md](docs/camera_self_test.md).
 
-**The lab on a worked example.** Open the [example](https://kushrishi.com/examples/breathlens/modulation-lab.html) (or [examples/Modulation_Lab.html](examples/Modulation_Lab.html) from a download, which works offline). Select **Next exception** to jump to the minute ending at 04:00: two signals say 20 breaths/min and one says 40, so the agreement estimate is held back. Click a trace to compare all three at one instant, add a note and **Export investigation**.
+### On your own recording, in the browser
 
-**On your own recording.** Python 3.11 or newer:
+[Open BreathLens](https://kushrishi.com/examples/breathlens/), choose a CSV of fingertip pulse (PPG) samples and get the breathing rate for each minute, with the lab below for every minute. Or press **Try a public recording** to run it on a BIDMC hospital recording next to its reference. The file is read in the browser and not uploaded ([source](web/)).
+
+### The lab on a worked example
+
+Open the [example](https://kushrishi.com/examples/breathlens/modulation-lab.html) (or [examples/Modulation_Lab.html](examples/Modulation_Lab.html) from a download, which works offline). Select **Next exception** to jump to the minute ending at 04:00: two signals say 20 breaths/min and one says 40, so the agreement estimate is held back. Click a trace to compare all three at one instant, add a note and **Export investigation**.
+
+### From the command line
+
+Python 3.11 or newer:
 
 ```sh
 python -m venv .venv
@@ -61,11 +69,11 @@ Open `index.html` in the output folder. With `--estimator hybrid` each minute al
 
 ## How it works
 
-1. **Find each pulse** in the raw PPG and measure its floor, height and the time since the previous pulse.
-2. **Resample** the three series to a common 4 Hz clock and band-pass them to 4 to 60 breaths/min.
-3. **Estimate a rate per signal** each minute by counting breaths (Count Advanced, adapted from Charlton's RRest), and with `--estimator hybrid` also from an autoregressive spectrum.
-4. **Combine.** Report the median, and an agreement estimate only when the rates' standard deviation is at most 4 breaths/min. Otherwise the estimate is held back and the lab shows why.
-5. **Learned checks** (`--estimator hybrid`). A tree model turns 30 signal-quality measures into a 90% range for the reading, and a small neural network gives its own estimate from the three signals. Both ship as data files and run with NumPy ([how they were trained and tested](docs/learned.md)).
+1. Find each pulse in the raw PPG and measure its floor, height and the time since the previous pulse.
+2. Resample the three series to a common 4 Hz clock and band-pass them to 4 to 60 breaths/min.
+3. Estimate a rate per signal each minute by counting breaths (Count Advanced, adapted from Charlton's RRest), and with `--estimator hybrid` also from an autoregressive spectrum.
+4. Report the median, and an agreement estimate only when the rates' standard deviation is at most 4 breaths/min. Otherwise the estimate is held back and the lab shows why.
+5. With `--estimator hybrid`, a tree model turns 30 signal-quality measures into a 90% range for the reading, and a small neural network gives its own estimate from the three signals. Both ship as data files and run with NumPy ([how they were trained and tested](docs/learned.md)).
 
 The counting method is checked against RRest's own code: run in GNU Octave on 237 fixed windows, every rate agrees within 1e-9 breaths/min ([details](tests/fixtures/rrest_v3/README.md)). Signals with repeated equal samples, such as whole-millisecond pulse intervals, can make the counter miss breaths; `inspect` warns about this and `--merge-plateaus` handles it ([known limitation](docs/input-format.md#known-limitation)).
 
