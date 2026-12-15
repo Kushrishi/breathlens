@@ -173,7 +173,7 @@ a:focus-visible {
 }
 .chart text {
   fill: #c3dad3;
-  font: 10px monospace;
+  font: 11px monospace;
 }
 .chart line {
   stroke: #3c575b;

@@ -11,16 +11,16 @@ in [benchmark/learned/PROTOCOL.md](../benchmark/learned/PROTOCOL.md).
 
 ## How it works
 
-1. **Measure the signal quality of the minute.** 30 numbers: how far the six
+1. Measure the signal quality of the minute. 30 numbers: how far the six
    rates (three counting, three spectral) agree; heart rate, beat-to-beat
    regularity and the share of implausible beats; how alike the pulse shapes
    are; clipping and skew of the raw signal; how sharp each channel's
    breathing peak is; how the three channels correlate.
-2. **Predict the likely size of the error.** A small gradient-boosted tree model
+2. Predict the likely size of the error. A small gradient-boosted tree model
    (300 trees, 15 leaves each) reads those 30 numbers and returns a scale. It
    was trained on 486 recordings from three public datasets: CapnoBase,
    BIDMC and 150 VitalDB surgical cases.
-3. **Calibrate.** On a quarter of the training recordings that the model was not
+3. Calibrate. On a quarter of the training recordings that the model was not
    fitted on, the scale is multiplied by the factor that made 90% of ranges
    contain the reference rate (split conformal prediction). The range is the
    reading plus or minus that amount.
@@ -37,9 +37,9 @@ calibration. Intervals are 95% bootstrap intervals over patients.
 
 | Pre-set test | Target | Result | Passed |
 | --- | --- | --- | --- |
-| Share of 90% ranges that contained the reference | at least 85% | **87.2%** (82.6 to 91.2) | yes |
-| Width against a fixed-width range calibrated the same way | whole interval below 1 | **0.57** (0.52 to 0.62) | yes |
-| Error in the half of readings the model trusts most, minus the same for the agreement rule | whole interval below 0 | **0.68 vs 1.47** breaths/min, difference −1.10 to −0.53 | yes |
+| Share of 90% ranges that contained the reference | at least 85% | 87.2% (82.6 to 91.2) | yes |
+| Width against a fixed-width range calibrated the same way | whole interval below 1 | 0.57 (0.52 to 0.62) | yes |
+| Error in the half of readings the model trusts most, minus the same for the agreement rule | whole interval below 0 | 0.68 vs 1.47 breaths/min, difference −1.10 to −0.53 | yes |
 
 In plain terms: the ranges held about as often as promised, they were 43%
 narrower on average than a one-size range (±3.3 against ±5.8 breaths/min), and
@@ -92,27 +92,27 @@ Middle of each recording (pre-set tests; 95% intervals over patients):
 
 | Pre-set test | Breathing on their own (292) | General anaesthesia (149) |
 | --- | --- | --- |
-| 90% range contained the reference (target at least 85%) | **73.3%** (69.5 to 76.8): failed | **88.7%** (85.5 to 91.4): passed |
+| 90% range contained the reference (target at least 85%) | 73.3% (69.5 to 76.8): failed | 88.7% (85.5 to 91.4): passed |
 | Width against a fixed-width range (whole interval below 1) | 0.66 (0.63 to 0.70): passed | 0.56: passed |
 | Most-trusted half more accurate than the agreement rule | 1.90 vs 2.50: passed | 0.47 vs 1.36: passed |
 | Network minus hybrid, per-patient error (whole interval below 0) | −0.66 (−0.85 to −0.46): passed | −0.87 (−1.09 to −0.78): passed |
 
 In plain terms:
 
-- **The range does not keep its promise for people breathing on their own.** It
+- The range does not keep its promise for people breathing on their own. It
   contained the true rate 73% of the time, not 90%. A fixed-width range missed
   too (81%), so these patients are harder overall, but the learned range is
   narrower and misses more. The end of each recording was worse (67.8%).
-- **The ranking still works.** The readings the model trusts most were more
+- The ranking still works: The readings the model trusts most were more
   accurate than those the old agreement rule picked, in every group.
-- **The network is still more accurate than the hybrid,** for 216 of 292
+- The network is still more accurate than the hybrid, for 216 of 292
   spontaneously breathing patients (median error 1.65 against 2.76) and 143 of
   149 ventilated ones (0.18 against 1.28).
 - In the form device makers state accuracy, the network's root-mean-square error
   on spontaneous breathing was 3.77 breaths/min (3.28 to 4.24), above the 3
   breaths/min a cleared pulse oximeter states.
 
-**This failed a pre-set target.** As the protocol fixed in advance, the range is
+This failed a pre-set target. As the protocol fixed in advance, the range is
 not refitted on these patients. The next step is range v2
 ([PROTOCOL_RANGE_V2.md](../benchmark/learned/PROTOCOL_RANGE_V2.md)): the same
 scale with multipliers calibrated separately for each breathing mode, fitted on
@@ -139,9 +139,9 @@ ventilated, so both ranges used their `spontaneous` settings.
 
 | 90% level, 95% intervals over people | Range v2 (hybrid centre) | Range v3 (network centre) |
 | --- | --- | --- |
-| Contained the reference (target at least 85%) | **93.9%** (90.8 to 96.5): passed | **87.6%** (83.6 to 90.9): passed |
+| Contained the reference (target at least 85%) | 93.9% (90.8 to 96.5): passed | 87.6% (83.6 to 90.9): passed |
 | Interval reaches 90% | passed | passed |
-| Width test | wider than a fixed-width range (ratio 1.59): **failed** | narrower than v2 (ratio 0.45, 0.41 to 0.50): passed |
+| Width test | wider than a fixed-width range (ratio 1.59): failed | narrower than v2 (ratio 0.45, 0.41 to 0.50): passed |
 | Mean half-width | ±13.5 breaths/min | ±6.1 breaths/min |
 
 Per-person error (median over people): network 1.93, hybrid 4.52 breaths/min.
@@ -181,23 +181,23 @@ The hybrid estimate is a median of six hand-built methods. BreathLens now also
 runs a small convolutional network on the same three breathing signals of each
 minute and shows its estimate beside the others.
 
-- **Design.** Ten convolution layers and two dense layers (about 800,000
+- Design: Ten convolution layers and two dense layers (about 800,000
   weights). It outputs a probability for every rate from 4 to 60 breaths/min in
   half-breath steps, and the estimate is the average of that distribution. Three
   copies trained with different seeds are averaged.
-- **Training.** The same 486 recordings as the range model. Half of each batch
+- Training: The same 486 recordings as the range model. Half of each batch
   is slowed down by a random factor of 1 to 1.5, with the rate label divided to
   match, so the network sees many more breathing rates than the data contains.
-- **Shipped** as 4.4 MB of half-precision weights run with NumPy (about 80 ms per
+- Shipped as 4.4 MB of half-precision weights run with NumPy (about 80 ms per
   minute of signal). Its estimates differ from the trained PyTorch model by at
   most 0.007 breaths/min.
 
-**Result on the 93 unseen patients** (pre-set test: the paired difference in
+Result on the 93 unseen patients (pre-set test: the paired difference in
 per-patient error, with its whole 95% interval below zero):
 
 | | Network | Hybrid median |
 | --- | ---: | ---: |
-| Median per-patient error (breaths/min), first test, nearly all ventilated | **0.19** | 1.60 |
+| Median per-patient error (breaths/min), first test, nearly all ventilated | 0.19 | 1.60 |
 | Second test, 149 ventilated | 0.18 | 1.28 |
 | Second test, 292 breathing on their own | 1.65 | 2.76 |
 | Patients where it was more accurate | 90 of 93 | 3 of 93 |
