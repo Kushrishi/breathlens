@@ -137,7 +137,7 @@ async function openEnvelope(wrapper, version) {
     (data.source.estimator === "count-advanced-plateau-merge-v1"
       ? " · plateau-merging estimator (not RRest)"
       : hybrid
-        ? " · hybrid estimator: Count Advanced and AR spectra (not RRest)"
+        ? " · hybrid: RRest's Count Advanced plus AR spectra"
         : "");
   byId("name").textContent = data.name;
   byId("metadata").textContent =
@@ -267,7 +267,9 @@ function selectInterval(index, position = 120) {
       ? [[Math.round(c.range.level * 100) + "% range", c.range]]
       : []),
     ...(c.neural !== undefined ? [["Neural network", c.neural]] : []),
-    ["Reference", c.ref],
+    // Show the reference only when the record carries one, so a recording
+    // without a reference does not read as one that failed a check.
+    ...(record.intervals.some((r) => finite(r.ref)) ? [["Reference", c.ref]] : []),
     ...channels.map((n, i) => [n, c.rates[i]]),
     ...(c.spectral || []).map((v, i) => [channels[i] + " (AR spectrum)", v]),
   ]) {
@@ -281,7 +283,7 @@ function selectInterval(index, position = 120) {
         : finite(val)
           ? number(val) + " /min"
           : name === "Reference"
-            ? "Unassessed"
+            ? "Excluded"
             : "Withheld";
     row.append(label, v);
     byId("outputs").append(row);
@@ -373,3 +375,12 @@ BreathLensOverview.applyTheme(byId("theme"));
 openEnvelope(JSON.parse(byId("data").textContent), importVersion).catch((e) =>
   error(e.message),
 );
+// When embedded (the browser page), report the content height so the frame shows
+// the whole review instead of clipping it.
+if (window.parent !== window && typeof ResizeObserver === "function")
+  new ResizeObserver(() =>
+    window.parent.postMessage(
+      { breathlensHeight: document.documentElement.scrollHeight },
+      "*",
+    ),
+  ).observe(document.body);

@@ -97,11 +97,11 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt
 const TIME = /^(time|seconds|t|time \[s\]|time_s|timestamp)$/i;
 
 const GLUE = `
-import contextlib, io, json, re, shutil
+import contextlib, hashlib, io, json, re, shutil
 from pathlib import Path
-from breathlens_modulation.cli import main
+from breathlens_modulation.cli import main, render
 
-def run(fs, column, estimator, name):
+def run(fs, column, estimator, name, refs_json):
     out = Path("/work/out")
     shutil.rmtree(out, ignore_errors=True)
     stem = re.sub(r"[^A-Za-z0-9_.-]+", "_", Path(name).stem)[:60] or "recording"
@@ -120,10 +120,19 @@ def run(fs, column, estimator, name):
         if stop.code:
             raise ValueError(err.getvalue().strip().removeprefix("Could not build view. ") or "failed")
     body = json.loads(json.loads((out / "recording.json").read_text())["body"])
+    html = (out / "index.html").read_text(encoding="utf-8")
+    refs = json.loads(refs_json)
+    if isinstance(refs, list) and len(refs) >= len(body["intervals"]):
+        # The public example ships its reference: put it in the review view too.
+        for block, ref in zip(body["intervals"], refs):
+            block["ref"] = ref
+        text = json.dumps(body, ensure_ascii=True, allow_nan=False, separators=(",", ":"))
+        html = render({"body": text, "sha256": hashlib.sha256(text.encode()).hexdigest()})
     minutes = [{"start": b["start"], "rates": b["rates"], "range": b.get("range"), "neural": b.get("neural")}
                for b in body["intervals"]]
     return json.dumps({
-        "html": (out / "index.html").read_text(encoding="utf-8"),
+        "html": html,
+        "hybrid": estimator == "hybrid",
         "channels": (out / "channels.csv").read_text(encoding="utf-8"),
         "beats": body["source"]["beats"],
         "minutes": minutes,
@@ -177,7 +186,7 @@ async function estimate() {
   await new Promise((r) => setTimeout(r, 30));
   try {
     pyodide.FS.writeFile("/work/input.csv", bytes);
-    show(JSON.parse(pyodide.globals.get("run")(fs, $("column").value, $("estimator").value, fileName)));
+    show(JSON.parse(pyodide.globals.get("run")(fs, $("column").value, $("estimator").value, fileName, JSON.stringify(reference))));
     status("Done. Nothing left this browser.");
   } catch (error) {
     const lines = String(error.message || error).trim().split("\n");
@@ -191,7 +200,9 @@ const rate = (v) => v === null || v === undefined ? "withheld" : v.toFixed(1);
 function show(r) {
   const withRef = Array.isArray(reference);
   const learned = r.minutes.some((m) => m.neural !== undefined && m.neural !== null);
-  $("thead").innerHTML = "<tr><th>Minute</th><th>Baseline</th><th>Height</th><th>Timing</th><th>Median</th><th>Agreement estimate</th>" +
+  // Same names as the review view below, so one number has one name.
+  const [medName, agreeName] = r.hybrid ? ["Six-rate median", "Agreement median"] : ["Three-channel median", "Agreement mean"];
+  $("thead").innerHTML = `<tr><th>Minute</th><th>Baseline</th><th>Height</th><th>Timing</th><th>${medName}</th><th>${agreeName}</th>` +
     (learned ? "<th>Likely range (90%)</th><th>Neural network</th>" : "") + (withRef ? "<th>Reference</th>" : "") + "</tr>";
   $("rates").innerHTML = r.minutes.map((m, i) => {
     const [a, b, c, med, agree] = m.rates;
@@ -202,7 +213,11 @@ function show(r) {
       (withRef ? `<td class="num">${ref === null || ref === undefined ? "excluded" : ref.toFixed(1)}</td>` : "") + "</tr>";
   }).join("");
   const given = r.minutes.filter((m) => m.rates[4] !== null).length;
-  $("summary").textContent = `${r.minutes.length} full minutes, ${r.beats} pulses found. Breaths per minute from each signal, their median, and an agreement estimate that is given only when the three signals agree within 4 breaths/min (given in ${given} of ${r.minutes.length} minutes).` +
+  $("summary").textContent = `${r.minutes.length} full minutes, ${r.beats} pulses found. Breaths per minute from each signal, then ` +
+    (r.hybrid
+      ? "the median of six rates (these three plus an autoregressive-spectrum rate from each signal) and the agreement median, which is given only when the six rates have a standard deviation of at most 4 breaths/min"
+      : "their median and the agreement mean, which is given only when the three rates have a standard deviation of at most 4 breaths/min") +
+    ` (given in ${given} of ${r.minutes.length} minutes).` +
     (learned ? " The likely range comes from a model that reads the signal quality of each minute; a wide range means check that minute. The neural network reads the three signals directly and was the most accurate method on unseen patients." : "") +
     (withRef ? " The reference is the mean of two people's breath counts from a separate breathing sensor." : "");
   $("lab").srcdoc = r.html;
@@ -214,6 +229,12 @@ function show(r) {
   $("results").hidden = false;
   $("results").scrollIntoView({behavior: "smooth", block: "start"});
 }
+
+// The review frame reports its height; grow the frame to fit (bounded).
+window.addEventListener("message", (e) => {
+  const h = e.data && e.data.breathlensHeight;
+  if (e.source === $("lab").contentWindow && Number.isFinite(h)) $("lab").style.height = Math.min(Math.max(h + 2, 400), 6000) + "px";
+});
 
 $("file").addEventListener("change", async () => {
   const f = $("file").files[0];
