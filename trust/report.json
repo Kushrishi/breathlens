@@ -2,7 +2,7 @@
   "format": "trust-report/1",
   "project": "BreathLens",
   "question": "Can a fingertip pulse sensor measure breathing rate and show its work?",
-  "next_check": "Retrain the range with spontaneous-breathing data and test it on new patients; test on phone-camera recordings with a breathing reference.",
+  "next_check": "Range v2 (calibrated per breathing mode) on new MIMIC-III-Ext-PPG patients, and a 40-session real-phone test of the camera page.",
   "claims": [
     {
       "id": "held-out-error",
@@ -242,7 +242,7 @@
       "id": "range-spontaneous",
       "question": "Does the 90% range hold for patients breathing on their own?",
       "status": "not shown",
-      "answer": "No. On 292 unseen patients under spinal anaesthesia or sedation it contained the true rate 73% of the time, short of the 85% the test required.",
+      "answer": "No. On 292 unseen patients under spinal anaesthesia or sedation it contained the true rate 73% of the time. That failed the pre-set target of 85%.",
       "measure": "share of one-minute windows whose learned 90% range contained the capnography reference, middle segment",
       "unit": "%",
       "value": {
@@ -275,7 +275,8 @@
       },
       "limits": [
         "A fixed-width range also under-covered here (81%)",
-        "Not refitted: a fix needs new training data and new patients"
+        "Not refitted on these patients",
+        "Next test: range v2, calibrated per breathing mode, on new MIMIC-III-Ext-PPG patients"
       ],
       "details": "docs/learned.md"
     },

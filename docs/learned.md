@@ -112,9 +112,11 @@ In plain terms:
   on spontaneous breathing was 3.77 breaths/min (3.28 to 4.24), above the 3
   breaths/min a cleared pulse oximeter states.
 
-As the protocol fixed in advance, the range is not refitted on these patients.
-A range that holds for spontaneous breathing needs new training data and a new
-test on other patients. Full numbers:
+**This failed a pre-set target.** As the protocol fixed in advance, the range is
+not refitted on these patients. The next step is range v2
+([PROTOCOL_RANGE_V2.md](../benchmark/learned/PROTOCOL_RANGE_V2.md)): the same
+scale with multipliers calibrated separately for each breathing mode, fitted on
+these windows and tested on patients nobody has used, from MIMIC-III-Ext-PPG. Full numbers:
 [test2_summary.json](../benchmark/results/learned/test2_summary.json), case
 list [test2_selection.json](../benchmark/results/learned/test2_selection.json).
 

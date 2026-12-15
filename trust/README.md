@@ -15,7 +15,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does the 90% range hold for patients breathing on their own?](#range-spontaneous) | Not shown | Level 3, held-out data |
 | [Is the network still more accurate for patients breathing on their own?](#neural-spontaneous) | Shown | Level 3, held-out data |
 
-**Next check:** Retrain the range with spontaneous-breathing data and test it on new patients; test on phone-camera recordings with a breathing reference.
+**Next check:** Range v2 (calibrated per breathing mode) on new MIMIC-III-Ext-PPG patients, and a 40-session real-phone test of the camera page.
 
 <a id="held-out-error"></a>
 
@@ -105,14 +105,14 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does the 90% range hold for patients breathing on their own?
 
-**Not shown.** No. On 292 unseen patients under spinal anaesthesia or sedation it contained the true rate 73% of the time, short of the 85% the test required.
+**Not shown.** No. On 292 unseen patients under spinal anaesthesia or sedation it contained the true rate 73% of the time. That failed the pre-set target of 85%.
 
 | | |
 | --- | --- |
 | Number | 73.3 %: share of one-minute windows whose learned 90% range contained the capnography reference, middle segment |
 | Uncertainty | 95% interval: 69.5 to 76.8 % (percentile bootstrap over patients, 2,000 draws) |
 | Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): VitalDB, 292 spinal or sedation cases never used before (second held-out test, IDs outside 1 to 201 and 3001 to 3106). Plan fixed before the result was seen. |
-| Does not show | A fixed-width range also under-covered here (81%). Not refitted: a fix needs new training data and new patients. |
+| Does not show | A fixed-width range also under-covered here (81%). Not refitted on these patients. Next test: range v2, calibrated per breathing mode, on new MIMIC-III-Ext-PPG patients. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
 <a id="neural-spontaneous"></a>
