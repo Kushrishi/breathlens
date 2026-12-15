@@ -45,3 +45,9 @@ since, so the network is what MIMIC tests.
 
 A maker's figure comes from its own subjects and reference; this compares
 numbers, not devices.
+
+## Overlap with the AF test
+
+MIMIC PERform AF (`PROTOCOL_AF.md`) also comes from MIMIC-III waveforms. Before
+MIMIC-III-Ext-PPG is scored, records that match an AF-test record by subject ID
+or by 10-second PPG segment hash (`af_records.json`) are removed and counted.
