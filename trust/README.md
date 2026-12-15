@@ -16,7 +16,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does a range centred on the network hold for adults breathing on their own?](#range-v3-fresh) | Shown | Level 3, held-out data |
 | [Is the network still more accurate for patients breathing on their own?](#neural-spontaneous) | Shown | Level 3, held-out data |
 
-**Next check:** Range v3 on new MIMIC-III-Ext-PPG patients, and a 40-session real-phone test of the camera page.
+**Next check:** Range v3 and v4 and device-form accuracy on new MIMIC-III-Ext-PPG patients (benchmark/learned/PROTOCOL_MIMIC.md), and a 40-session real-phone test of the camera page.
 
 <a id="held-out-error"></a>
 
@@ -43,7 +43,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 2.74 breaths/min: root-mean-square error over all 64-second windows with a reference of 4 to 70 breaths/min (hybrid estimator), the form used in device clearances such as Masimo RRp (FDA K193242) |
 | Uncertainty | 95% interval: 2.22 to 3.31 breaths/min (bootstrap over recordings, 4,000 resamples) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): VitalDB, 35 surgical recordings with a capnography reference, opened after the method was fixed. Plan not fixed in advance. |
-| Does not show | The device figure comes from the maker's own testing on its own subjects; this compares numbers, not devices. This way of scoring was chosen after the held-out errors were known. 35 recordings; more would narrow the interval. |
+| Does not show | The device figure comes from the maker's own testing on its own subjects; this compares numbers, not devices. This way of scoring was chosen after the held-out errors were known. 35 recordings; more would narrow the interval. A pre-set retest on MIMIC-III-Ext-PPG, for the network and the hybrid, is frozen in benchmark/learned/PROTOCOL_MIMIC.md. |
 | Details | [docs/benchmark.md](../docs/benchmark.md) |
 
 <a id="bidmc-error"></a>
@@ -71,7 +71,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | −0.11 breaths/min: median per-recording difference in error, hybrid minus default |
 | Uncertainty | 95% interval: −0.99 to 0.08 breaths/min (percentile bootstrap over recordings, 5,000 resamples) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): VitalDB, the same 35 surgical recordings. Plan fixed before the result was seen. |
-| Does not show | 35 recordings cannot rule out a difference of up to about 1 breath per minute. |
+| Does not show | 35 recordings cannot rule out a difference of up to about 1 breath per minute. Not retested: the network estimate had a lower error than both on every test since, so the network replaces this comparison. |
 | Details | [docs/benchmark.md](../docs/benchmark.md) |
 
 <a id="reading-range-coverage"></a>
