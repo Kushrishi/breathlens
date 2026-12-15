@@ -203,7 +203,7 @@
       "id": "neural-error",
       "question": "Is the neural network's estimate more accurate than the hybrid on unseen patients?",
       "status": "shown",
-      "answer": "Yes, on these patients: a typical error of 0.19 breaths per minute against 1.60, better for 90 of 93.",
+      "answer": "Yes, on these mostly ventilated patients: a typical error of 0.19 breaths per minute against 1.60, better for 90 of 93. For patients breathing on their own the gap is smaller: 1.65 against 2.76 (second test).",
       "measure": "median over patients of (network minus hybrid) mean absolute error, 60-second windows",
       "unit": "breaths/min",
       "value": {
