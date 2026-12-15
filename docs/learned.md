@@ -127,15 +127,53 @@ real test is still the fresh one. Full numbers:
 [test2_summary.json](../benchmark/results/learned/test2_summary.json), case
 list [test2_selection.json](../benchmark/results/learned/test2_selection.json).
 
+## Fresh test on Auricle: 67 adults at rest
+
+An interim fresh test ([PROTOCOL_AURICLE.md](../benchmark/learned/PROTOCOL_AURICLE.md)),
+fixed before any of its data was downloaded: Auricle 1.0.1 (PhysioNet, open
+access), finger PPG and a breathing belt, rest periods only. 103 of 107 sessions
+were usable (4 lacked a signal): 67 people, 8,081 one-minute windows. The
+reference is the belt, counted by two breath detectors that had to agree within
+2 breaths/min; it is automatic, not annotated by people. Nobody here was
+ventilated, so both ranges used their `spontaneous` settings.
+
+| 90% level, 95% intervals over people | Range v2 (hybrid centre) | Range v3 (network centre) |
+| --- | --- | --- |
+| Contained the reference (target at least 85%) | **93.9%** (90.8 to 96.5): passed | **87.6%** (83.6 to 90.9): passed |
+| Interval reaches 90% | passed | passed |
+| Width test | wider than a fixed-width range (ratio 1.59): **failed** | narrower than v2 (ratio 0.45, 0.41 to 0.50): passed |
+| Mean half-width | ±13.5 breaths/min | ±6.1 breaths/min |
+
+Per-person error (median over people): network 1.93, hybrid 4.52 breaths/min.
+
+In plain terms: v2 kept its promise but by being so wide that a one-size range
+would have done better, so it fails the test fixed in advance. v3, centred on the
+network, passed all three tests with ranges less than half as wide. This is one
+open dataset of healthy and heart-failure adults at rest with an automatic belt
+reference; the MIMIC-III-Ext-PPG test stays the main fresh test
+([PROTOCOL_RANGE_V3.md](../benchmark/learned/PROTOCOL_RANGE_V3.md)), and
+nothing was refitted. Full numbers:
+[auricle_summary.json](../benchmark/results/learned/auricle_summary.json).
+
 ## Limits
 
-- Coverage is on average over windows, not for every patient: some patients'
-  ranges miss more often than 10%.
+- Coverage is an average over windows, not a promise for each patient. On the
+  second test (post hoc, [test2_posthoc.json](../benchmark/results/learned/test2_posthoc.json)),
+  the shipped 90% range covered a median ventilated patient 94% of the time, but
+  22% of ventilated and 57% of spontaneously breathing patients were covered
+  less than 80% of the time.
 - The 90% range covered only 73% for patients breathing on their own (second
   test above).
 - Training and test data are adults in hospital, mostly anaesthetised. Moving,
   awake people, children and wearables are untested.
 - A research output, not a clinical alarm limit.
+- Against an established quality index (withhold a reading when the modulation
+  estimates disagree by an SD above 4 breaths/min, after Karlen et al. 2013),
+  withholding the same share of windows by the learned scale kept readings with
+  a lower error (ventilated 1.75 vs 2.25, spontaneous 3.27 vs 3.40 breaths/min;
+  post hoc, second test). Bland-Altman limits of the network against
+  capnography were −4.3 to +3.8 (ventilated) and −9.0 to +7.0 (spontaneous)
+  breaths/min over windows.
 
 ## A neural network that reads the signals directly
 
