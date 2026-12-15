@@ -26,7 +26,7 @@ On three public datasets with an independent breathing reference, the hybrid est
 
 It gave an estimate in every window. For context, Pimentel et al. (IEEE TBME 2017) report 1.9 and 2.7 breaths/min on CapnoBase and BIDMC for their own autoregressive method with a quality index. They processed the reference differently, so this is a rough comparison, not a head-to-head one. On BIDMC the hybrid was not better than BreathLens's default estimator.
 
-In the form cleared pulse oximeters state accuracy, the held-out root-mean-square error was 2.74 breaths/min (95% CI 2.22 to 3.31), with a mean error of −0.25. A cleared hospital device states 3 and 1, so meeting that figure is not yet shown ([details](docs/benchmark.md#against-a-cleared-devices-accuracy-figures)).
+In the form cleared pulse oximeters state accuracy, the held-out root-mean-square error was 2.74 breaths/min (95% interval 2.22 to 3.31), with a mean error of −0.25. A cleared hospital device states 3 and 1, so meeting that figure is not yet shown ([details](docs/benchmark.md#against-a-cleared-devices-accuracy-figures)).
 
 Paired comparisons, all methods, and limits: [docs/benchmark.md](docs/benchmark.md). This is a research benchmark, not a clinical validation.
 
