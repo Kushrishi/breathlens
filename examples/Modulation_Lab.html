@@ -114,7 +114,7 @@
   cursor: crosshair;
 }
 .map-tick {
-  font: 10px monospace;
+  font: 11px monospace;
   fill: var(--map-muted);
 }
 .map-grid {
@@ -172,7 +172,7 @@
   margin-left: auto;
   color: var(--map-muted);
   font:
-    10px ui-monospace,
+    11px ui-monospace,
     monospace;
 }
 .map-point-b {
@@ -365,7 +365,7 @@ a:focus-visible {
 }
 .chart text {
   fill: #c3dad3;
-  font: 10px monospace;
+  font: 11px monospace;
 }
 .chart line {
   stroke: #3c575b;
@@ -544,7 +544,10 @@ textarea {
               three finite channel rates. Agreement mean uses their arithmetic
               mean only when their sample standard deviation is at most 4
               breaths/min. A missing channel estimate withholds both fused
-              outputs.
+              outputs. With the opt-in hybrid estimator, each channel also
+              gets an autoregressive spectral rate; the median then uses all
+              six rates, and the agreement median is withheld when their
+              sample standard deviation exceeds 4 breaths/min.
             </p>
           </details>
           <label for="note">Investigator note</label
@@ -819,7 +822,8 @@ const BreathLensOverview = (() => {
 "use strict";
 const byId = (id) => document.getElementById(id);
 const finite = Number.isFinite;
-const names = ["Three-channel median", "Agreement mean"];
+const HYBRID = "hybrid-median6-v1";
+let names = ["Three-channel median", "Agreement mean"];
 const channels = ["Pulse floor", "Pulse amplitude", "Pulse interval"];
 const tones = ["#89e5c4", "#f1bd88", "#bccaf9"];
 const number = BreathLensOverview.rate;
@@ -869,6 +873,31 @@ function validate(data) {
     )
       throw Error("A rate or reference is invalid.");
     if (
+      row.spectral !== undefined &&
+      (data.source.estimator !== HYBRID ||
+        !Array.isArray(row.spectral) ||
+        row.spectral.length !== 3 ||
+        !row.spectral.every((v) => v === null || (finite(v) && v >= 0)))
+    )
+      throw Error("A spectral rate is invalid.");
+    if (
+      row.range !== undefined &&
+      (!row.range ||
+        !finite(row.range.low) ||
+        !finite(row.range.high) ||
+        !finite(row.range.level) ||
+        row.range.low > row.range.high)
+    )
+      throw Error("A reading range is invalid.");
+    if (
+      row.neural !== undefined &&
+      row.neural !== null &&
+      !(finite(row.neural) && row.neural >= 0)
+    )
+      throw Error("A network rate is invalid.");
+    if (data.source.estimator === HYBRID && row.spectral === undefined)
+      throw Error("The hybrid estimator requires spectral rates.");
+    if (
       !Array.isArray(row.traces) ||
       row.traces.length !== 3 ||
       row.traces.some(
@@ -883,7 +912,13 @@ function validate(data) {
   }
 }
 function asRow(c) {
-  return { start: c.start, end: c.end, a: c.rates[3], b: c.rates[4], ref: c.ref };
+  return {
+    start: c.start,
+    end: c.end,
+    a: c.rates[3],
+    b: c.rates[4],
+    ref: c.ref,
+  };
 }
 async function openEnvelope(wrapper, version) {
   if (
@@ -913,7 +948,17 @@ async function openEnvelope(wrapper, version) {
   recordDigest = wrapper.sha256;
   sourceDigest = excerpt ? item.originDigest : recordDigest;
   notes = new Map(excerpt ? [[0, item.note]] : []);
-  byId("origin").textContent = data.source.type;
+  const hybrid = data.source.estimator === HYBRID;
+  names = hybrid
+    ? ["Six-rate median", "Agreement median"]
+    : ["Three-channel median", "Agreement mean"];
+  byId("origin").textContent =
+    data.source.type +
+    (data.source.estimator === "count-advanced-plateau-merge-v1"
+      ? " · plateau-merging estimator (not RRest)"
+      : hybrid
+        ? " · hybrid: RRest's Count Advanced plus AR spectra"
+        : "");
   byId("name").textContent = data.name;
   byId("metadata").textContent =
     data.intervals.length +
@@ -1005,35 +1050,61 @@ function selectInterval(index, position = 120) {
   byId("note").value = notes.get(index) || "";
   byId("window").textContent = timeLabel(c.start) + " – " + timeLabel(c.end);
   let explanation = BreathLensOverview.assessment(asRow(c), names).text;
-  if (c.rates.slice(0, 3).every(finite) && c.rates[4] === null) {
-    const values = c.rates.slice(0, 3),
-      mean = values.reduce((s, v) => s + v, 0) / 3;
-    const sd = Math.sqrt(values.reduce((s, v) => s + (v - mean) ** 2, 0) / 2);
+  const values = c.rates.slice(0, 3).concat(c.spectral || []);
+  if (values.every(finite) && c.rates[4] === null) {
+    const mean = values.reduce((s, v) => s + v, 0) / values.length;
+    const sd = Math.sqrt(
+      values.reduce((s, v) => s + (v - mean) ** 2, 0) / (values.length - 1),
+    );
     explanation =
-      "Channel rates span " +
+      (c.spectral ? "Six rates span " : "Channel rates span ") +
       number(Math.min(...values)) +
       "–" +
       number(Math.max(...values)) +
       "/min. Their sample SD is " +
       number(sd) +
-      "/min. The agreement mean withholds above 4/min.";
+      "/min. The " +
+      names[1].toLowerCase() +
+      " withholds above 4/min.";
+  }
+  if (c.range) {
+    const half = (c.range.high - c.range.low) / 2;
+    explanation +=
+      " Learned check: likely " +
+      number(c.range.low) +
+      "–" +
+      number(c.range.high) +
+      "/min (" +
+      Math.round(c.range.level * 100) +
+      "% range)" +
+      (half > 3 ? ", wide, so check this minute." : ".");
   }
   byId("verdict").textContent = explanation;
   byId("outputs").replaceChildren();
   for (const [name, val] of [
     ...names.map((n, i) => [n, c.rates[i + 3]]),
-    ["Reference", c.ref],
+    ...(c.range
+      ? [[Math.round(c.range.level * 100) + "% range", c.range]]
+      : []),
+    ...(c.neural !== undefined ? [["Neural network", c.neural]] : []),
+    // Show the reference only when the record carries one, so a recording
+    // without a reference does not read as one that failed a check.
+    ...(record.intervals.some((r) => finite(r.ref)) ? [["Reference", c.ref]] : []),
     ...channels.map((n, i) => [n, c.rates[i]]),
+    ...(c.spectral || []).map((v, i) => [channels[i] + " (AR spectrum)", v]),
   ]) {
     const row = document.createElement("div"),
       label = document.createElement("dt"),
       v = document.createElement("dd");
     label.textContent = name;
-    v.textContent = finite(val)
-      ? number(val) + " /min"
-      : name === "Reference"
-        ? "Unassessed"
-        : "Withheld";
+    v.textContent =
+      val && typeof val === "object"
+        ? number(val.low) + "–" + number(val.high) + " /min"
+        : finite(val)
+          ? number(val) + " /min"
+          : name === "Reference"
+            ? "Excluded"
+            : "Withheld";
     row.append(label, v);
     byId("outputs").append(row);
   }
@@ -1124,6 +1195,15 @@ BreathLensOverview.applyTheme(byId("theme"));
 openEnvelope(JSON.parse(byId("data").textContent), importVersion).catch((e) =>
   error(e.message),
 );
+// When embedded (the browser page), report the content height so the frame shows
+// the whole review instead of clipping it.
+if (window.parent !== window && typeof ResizeObserver === "function")
+  new ResizeObserver(() =>
+    window.parent.postMessage(
+      { breathlensHeight: document.documentElement.scrollHeight },
+      "*",
+    ),
+  ).observe(document.body);
 
     </script>
   </body>

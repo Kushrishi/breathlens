@@ -107,7 +107,7 @@
   cursor: crosshair;
 }
 .map-tick {
-  font: 10px monospace;
+  font: 11px monospace;
   fill: var(--map-muted);
 }
 .map-grid {
@@ -165,7 +165,7 @@
   margin-left: auto;
   color: var(--map-muted);
   font:
-    10px ui-monospace,
+    11px ui-monospace,
     monospace;
 }
 .map-point-b {

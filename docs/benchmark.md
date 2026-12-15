@@ -8,7 +8,7 @@ before each dataset was opened, is in [benchmark/PROTOCOL.md](../benchmark/PROTO
 
 ## What the results show
 
-- **No single family wins everywhere; the hybrid tracks the better one.** The
+- No single family wins everywhere; the hybrid tracks the better one. The
   opt-in hybrid estimator (`--estimator hybrid`, method D) takes the median of
   six rates: the three Count Advanced channel rates and an autoregressive (AR)
   spectral rate for each channel. Count Advanced (A) was weaker on CapnoBase;
@@ -18,22 +18,22 @@ before each dataset was opened, is in [benchmark/PROTOCOL.md](../benchmark/PROTO
   weaker family with intervals excluding zero on CapnoBase (vs A) and BIDMC
   (vs B); on VitalDB the intervals against B end at −0.002 (32 s) and include
   zero (64 s). Intervals are not adjusted for the 18 comparisons.
-- **On the held-out set (VitalDB, 35 surgical cases, opened after D was
-  fixed)** D had the lowest per-record MAE median of the methods that estimate
+- On the held-out set (VitalDB, 35 surgical cases, opened after D was
+  fixed) D had the lowest per-record MAE median of the methods that estimate
   (nearly) every window: 1.88 (IQR 1.20–2.63) breaths/min at 64 s with an
   estimate in every window, and 2.10 (1.45–2.68) at 32 s with an estimate in
   99.7% of windows. Paired by record, D was lower than A at 32 s (median
   difference −0.34, 95% CI −1.09 to −0.05); at 64 s the interval included zero.
-- **On BIDMC, D is no better than the existing default.** BIDMC is a validation
+- On BIDMC, D is no better than the existing default. BIDMC is a validation
   set, not a clean held-out set: A and B had been scored on it before D was
   defined. There D did not beat the three-channel median (A) when paired by
   record, and method C (screened, not selected) was better than D at 64 s
   (D minus C +0.24, CI +0.03 to +0.38). D's advantage on BIDMC is over B
   (−1.01, CI −1.50 to −0.64 at 64 s).
-- **On CapnoBase, D ties the AR spectrum (B).** Both have a per-record median of
+- On CapnoBase, D ties the AR spectrum (B). Both have a per-record median of
   0.51 at 64 s (paired difference +0.01, 95% CI −0.12 to +0.09). The hybrid does
   not beat this reimplementation of Pimentel et al.'s method there.
-- **Withholding trades coverage for error.** D's agreement output, withheld
+- Withholding trades coverage for error. D's agreement output, withheld
   when the six rates have SD above 4/min, had the lowest errors on every dataset
   on the 37–69% of windows where it reported. Those windows are self-selected,
   so this is not a like-for-like comparison with the full-coverage rows.
@@ -269,7 +269,7 @@ be used in, which these three datasets cannot stand in for.
 
 ## Limits
 
-- **Data access.** physionet.org and borealisdata.ca were not reachable from
+- Data access: physionet.org and borealisdata.ca were not reachable from
   the environment that ran this benchmark. BIDMC was taken from a public GitHub
   mirror; every file used matched PhysioNet's `SHA256SUMS.txt`, and three
   independent mirrors carried byte-identical copies of that checksum file.
@@ -278,26 +278,26 @@ be used in, which these three datasets cannot stand in for.
   the Borealis CSV edition and could not be checked against a published
   checksum; its Smart Fusion columns were empty, so Karlen's method appears only
   as a cited result.
-- **Development, validation and held-out sets.** D was chosen on CapnoBase, so
+- Development, validation and held-out sets: D was chosen on CapnoBase, so
   its CapnoBase numbers are in-sample. A and B had been scored on BIDMC before
   D was defined, and D combines them, so BIDMC is a validation set rather than a
   clean held-out set. Only VitalDB was opened after D was fixed. The front end
   was not tuned, but the repository history cannot confirm that order.
-- **References.** CapnoBase and BIDMC references are counted from annotated
+- References: CapnoBase and BIDMC references are counted from annotated
   breaths; BIDMC windows where the two annotators differ by more than 2/min are
   excluded. VitalDB's reference is the anaesthesia machine's capnography rate,
   and most of those patients were mechanically ventilated at a steady rate.
   Some VitalDB references fall below 4/min while the PPG continues: 35 of the
   37 windows of case 0009 at 64 s (values 0–2/min), and at 32 s 40 windows from
   cases 0009 and 0018. A post hoc table excludes them at 64 s.
-- **Reimplementations.** Methods B, D's AR step and the PPG front end are
+- Reimplementations: methods B, D's AR step and the PPG front end are
   reimplemented from published descriptions, not the authors' code.
-- **Beat gaps.** When a detected pulse has no valid onset it is dropped, and the
+- Beat gaps: when a detected pulse has no valid onset it is dropped, and the
   interval channel then spans two beats. How often this happened was not
   measured; it was left unchanged because the method was fixed before scoring.
-- **Edge transients.** Band-pass filtering and interpolation can distort the
+- Edge transients: band-pass filtering and interpolation can distort the
   first seconds of each channel. Windows at the start of a record include them.
-- **Scope.** Adults and children at rest or under anaesthesia, finger PPG. No
+- Scope: adults and children at rest or under anaesthesia, finger PPG. No
   motion, wearable or neonatal data were tested. Nothing here establishes
   clinical accuracy.
 
