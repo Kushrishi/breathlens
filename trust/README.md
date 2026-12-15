@@ -13,7 +13,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does each reading's 90% range contain the true rate about 90% of the time on unseen patients?](#reading-range-coverage) | Shown | Level 3, held-out data |
 | [Is the neural network's estimate more accurate than the hybrid on unseen patients?](#neural-error) | Shown | Level 3, held-out data |
 | [Does the 90% range hold for patients breathing on their own?](#range-spontaneous) | Not shown | Level 3, held-out data |
-| [Does a range centred on the network hold for adults breathing on their own?](#range-v3-fresh) | Shown | Level 3, held-out data |
+| [Does a range centred on the network hold for adults breathing on their own?](#range-v3-fresh) | Shown | Level 4, independent data |
 | [Is the network still more accurate for patients breathing on their own?](#neural-spontaneous) | Shown | Level 3, held-out data |
 
 **Next check:** Range v3 and v4 and device-form accuracy on new MIMIC-III-Ext-PPG patients, tests fixed in advance in the MIMIC protocol, and a 40-session real-phone test of the camera page.
@@ -126,7 +126,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | --- | --- |
 | Number | 87.6 %: share of one-minute rest windows whose range v3 90% range contained the respiratory-belt reference |
 | Uncertainty | 95% interval: 83.6 to 90.9 % (percentile bootstrap over people, 2,000 draws) |
-| Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): Auricle 1.0.1 (PhysioNet, open access): 67 adults, healthy or with heart failure, rest periods, finger PPG. Plan fixed before the result was seen. |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Auricle 1.0.1 (PhysioNet, open access): 67 adults, healthy or with heart failure, rest periods, finger PPG. Plan fixed before the result was seen. |
 | Does not show | Reference counted automatically from a breathing belt, not annotated by people. Adults sitting at rest in a lab; not moving, children or phone cameras. Interim test; the planned main test is MIMIC-III-Ext-PPG. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
