@@ -1,0 +1,211 @@
+{
+ "protocol": "benchmark/learned/PROTOCOL_AURICLE.md",
+ "interim": true,
+ "range_v2": {
+  "protocol": "benchmark/learned/PROTOCOL_RANGE_V2.md",
+  "mode": "spontaneous",
+  "windows_file": "out/auricle/w60_auricle_rest.npz",
+  "calibration_sha256": "ceff015d41eb6976671f9a244d31f3887db317dfdb3b8aa4e7f19e5c0f392ab4",
+  "windows": 8081,
+  "records": 67,
+  "level_0.8": {
+   "hybrid": {
+    "coverage": 0.8625170152208885,
+    "mean_half_width": 9.313717588825208,
+    "coverage_ci": [
+     0.8125514524896228,
+     0.9057848040023835
+    ]
+   },
+   "constant": {
+    "coverage": 0.6285113228560821,
+    "mean_half_width": 5.994373734090173
+   },
+   "width_ratio": 1.5537432268958862,
+   "width_ratio_ci": [
+    1.4213452639249382,
+    1.6773169135995185
+   ],
+   "neural": {
+    "coverage": 0.8962999628758817,
+    "mean_half_width": 7.5966976931873464
+   }
+  },
+  "level_0.9": {
+   "hybrid": {
+    "coverage": 0.9391164459844079,
+    "mean_half_width": 13.512214102979474,
+    "coverage_ci": [
+     0.9079762385715305,
+     0.9652963123641328
+    ]
+   },
+   "constant": {
+    "coverage": 0.7897537433485955,
+    "mean_half_width": 8.498186528497373
+   },
+   "width_ratio": 1.590011475703472,
+   "width_ratio_ci": [
+    1.4545230134920275,
+    1.7164696809928373
+   ],
+   "neural": {
+    "coverage": 0.965474569978963,
+    "mean_half_width": 12.551772059715299
+   }
+  },
+  "level_0.95": {
+   "hybrid": {
+    "coverage": 0.969558222992204,
+    "mean_half_width": 17.898422948837574,
+    "coverage_ci": [
+     0.9515884732976366,
+     0.984625671481158
+    ]
+   },
+   "constant": {
+    "coverage": 0.8972899393639401,
+    "mean_half_width": 10.561722488038289
+   },
+   "width_ratio": 1.6946499937967967,
+   "width_ratio_ci": [
+    1.5502450475717533,
+    1.829430402670489
+   ],
+   "neural": {
+    "coverage": 0.9835416408860289,
+    "mean_half_width": 17.737300836803282
+   }
+  },
+  "checks": {
+   "coverage_at_least_85": true,
+   "coverage_ci_reaches_90": true,
+   "width_ratio_below_1": false
+  }
+ },
+ "range_v3": {
+  "protocol": "benchmark/learned/PROTOCOL_RANGE_V3.md",
+  "mode": "spontaneous",
+  "windows_file": "out/auricle/w60_auricle_rest.npz",
+  "model_sha256": "532ddb72c7be68c3b8dba456f4ae67bdc314b4e0bd5c06cfb5e09f8793f1eeed",
+  "windows": 8081,
+  "records": 67,
+  "excluded_no_neural": 0,
+  "level_0.8": {
+   "v3": {
+    "coverage": 0.7678505135503032,
+    "mean_half_width": 3.728762654368869,
+    "coverage_ci": [
+     0.7134173210812551,
+     0.8168222664573773
+    ]
+   },
+   "v2_same_windows": {
+    "coverage": 0.8625170152208885,
+    "mean_half_width": 9.313717588825208
+   },
+   "width_ratio_v3_over_v2": 0.40035169832105666,
+   "width_ratio_ci": [
+    0.363207648928255,
+    0.4455318538276141
+   ]
+  },
+  "level_0.9": {
+   "v3": {
+    "coverage": 0.8758816978096771,
+    "mean_half_width": 6.092140141933509,
+    "coverage_ci": [
+     0.8362712602729071,
+     0.9089512991186507
+    ]
+   },
+   "v2_same_windows": {
+    "coverage": 0.9391164459844079,
+    "mean_half_width": 13.512214102979474
+   },
+   "width_ratio_v3_over_v2": 0.4508617237340976,
+   "width_ratio_ci": [
+    0.4090314275072208,
+    0.50174199444529
+   ]
+  },
+  "level_0.95": {
+   "v3": {
+    "coverage": 0.9429526048756341,
+    "mean_half_width": 9.043738375280123,
+    "coverage_ci": [
+     0.9209791643469555,
+     0.9625503004841998
+    ]
+   },
+   "v2_same_windows": {
+    "coverage": 0.969558222992204,
+    "mean_half_width": 17.898422948837574
+   },
+   "width_ratio_v3_over_v2": 0.5052812977507315,
+   "width_ratio_ci": [
+    0.45840203244570144,
+    0.5623028807805253
+   ]
+  },
+  "checks": {
+   "coverage_at_least_85": true,
+   "coverage_ci_reaches_90": true,
+   "narrower_than_v2": true
+  }
+ },
+ "by_cohort_level_0_9": {
+  "HFC": {
+   "hybrid": {
+    "coverage": 0.9426470588235294,
+    "mean_half_width": 10.53407637617382,
+    "coverage_ci": [
+     0.8901202356517901,
+     0.9795733613779775
+    ]
+   },
+   "constant": {
+    "coverage": 0.8705882352941177,
+    "mean_half_width": 8.49818652849737
+   },
+   "width_ratio": 1.2395675643090915,
+   "width_ratio_ci": [
+    0.9713660141777248,
+    1.5456734954464897
+   ],
+   "neural": {
+    "coverage": 0.9294117647058824,
+    "mean_half_width": 9.785319010317517
+   }
+  },
+  "NCC": {
+   "hybrid": {
+    "coverage": 0.9379241847376262,
+    "mean_half_width": 14.517908683791182,
+    "coverage_ci": [
+     0.9020751555296663,
+     0.969829504581883
+    ]
+   },
+   "constant": {
+    "coverage": 0.7624565469293163,
+    "mean_half_width": 8.498186528497373
+   },
+   "width_ratio": 1.7083537334827366,
+   "width_ratio_ci": [
+    1.5745630399109032,
+    1.8389251944636997
+   ],
+   "neural": {
+    "coverage": 0.9776527065055455,
+    "mean_half_width": 13.48598232635517
+   }
+  }
+ },
+ "mae": {
+  "hybrid_per_record_median": 4.51743704047595,
+  "neural_per_record_median": 1.9284454652512013
+ },
+ "windows": 8081,
+ "records": 67
+}
