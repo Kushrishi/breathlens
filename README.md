@@ -10,9 +10,9 @@ A pulse oximeter records the pulse at the fingertip (a photoplethysmogram, or PP
 
 [Try it on your recording](https://kushrishi.com/examples/breathlens/) · [How far to trust this](trust/README.md) · [Worked example](https://kushrishi.com/examples/breathlens/modulation-lab.html) · [Write-up](https://kushrishi.com/research/breathlens) · [Benchmark](docs/benchmark.md) · [Learned range and network](docs/learned.md) · [Input format](docs/input-format.md)
 
-![Dot chart of three held-out tests. The learned 90% range held the true rate 87.2% of the time in the first test (93 patients, mostly ventilated) and 88.7% in a second test of 149 ventilated patients, both above a dashed 85% target. For 292 patients breathing on their own it held 73.3%, below the target. A fixed-width range held 90.6%, 91.5% and 81.2%.](docs/assets/overview.png)
+![Dot chart of three held-out tests. The learned 90% range held the true rate 87.2% of the time in the first test (93 patients, mostly ventilated) and 88.7% in a second test of 149 ventilated patients, both above a dashed 85% target. For 292 patients breathing on their own it held 73.3%, below the target. A fixed-width range, 1.5 to 1.8 times as wide, held 90.6%, 91.5% and 81.2%.](docs/assets/overview.png)
 
-*Share of one-minute readings whose 90% range contained the reference breathing rate, for VitalDB patients no model had seen. Lines are 95% intervals over patients. Open circles are a fixed-width range of the same nominal level. Both tests and the 85% target were set before the data were opened, and nothing was retrained between them.*
+*Share of one-minute readings whose 90% range contained the reference breathing rate, for VitalDB patients no model had seen. Lines are 95% intervals over patients. Open circles are a fixed-width range of the same nominal level. The learned range was much narrower (±3.2 to ±3.8 against ±5.8 breaths/min on average), a second pre-set target it met in every test, so it trades some coverage for precision. Both tests and their targets were set before the data were opened, and nothing was retrained between them.*
 
 ## Result
 
