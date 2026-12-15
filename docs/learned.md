@@ -79,10 +79,51 @@ pulse oximeter recordings only.
 [Typical](../benchmark/results/learned/confidence_vitaldb_test_camera_typical_w60.json),
 [hard](../benchmark/results/learned/confidence_vitaldb_test_camera_hard_w60.json).
 
+## Second test: 441 more patients, half breathing on their own
+
+The first test was mostly ventilated patients with a steady rate. A second
+held-out test was set before any of it was run
+([PROTOCOL_TEST2.md](../benchmark/learned/PROTOCOL_TEST2.md)): every VitalDB
+case under spinal anaesthesia or sedation (patients breathing on their own) and
+150 random general-anaesthesia cases, none used before. 292 and 149 patients had
+usable data. Nothing was retrained or recalibrated.
+
+Middle of each recording (pre-set tests; 95% intervals over patients):
+
+| Pre-set test | Breathing on their own (292) | General anaesthesia (149) |
+| --- | --- | --- |
+| 90% range contained the reference (target at least 85%) | **73.3%** (69.5 to 76.8): failed | **88.7%** (85.5 to 91.4): passed |
+| Width against a fixed-width range (whole interval below 1) | 0.66 (0.63 to 0.70): passed | 0.56: passed |
+| Most-trusted half more accurate than the agreement rule | 1.90 vs 2.50: passed | 0.47 vs 1.36: passed |
+| Network minus hybrid, per-patient error (whole interval below 0) | −0.66 (−0.85 to −0.46): passed | −0.87 (−1.09 to −0.78): passed |
+
+In plain terms:
+
+- **The range does not keep its promise for people breathing on their own.** It
+  contained the true rate 73% of the time, not 90%. A fixed-width range missed
+  too (81%), so these patients are harder overall, but the learned range is
+  narrower and misses more. The end of each recording was worse (67.8%).
+- **The ranking still works.** The readings the model trusts most were more
+  accurate than those the old agreement rule picked, in every group.
+- **The network is still more accurate than the hybrid,** for 216 of 292
+  spontaneously breathing patients (median error 1.65 against 2.76) and 143 of
+  149 ventilated ones (0.18 against 1.28).
+- In the form device makers state accuracy, the network's root-mean-square error
+  on spontaneous breathing was 3.77 breaths/min (3.28 to 4.24), above the 3
+  breaths/min a cleared pulse oximeter states.
+
+As the protocol fixed in advance, the range is not refitted on these patients.
+A range that holds for spontaneous breathing needs new training data and a new
+test on other patients. Full numbers:
+[test2_summary.json](../benchmark/results/learned/test2_summary.json), case
+list [test2_selection.json](../benchmark/results/learned/test2_selection.json).
+
 ## Limits
 
 - Coverage is on average over windows, not for every patient: some patients'
   ranges miss more often than 10%.
+- The 90% range covered only 73% for patients breathing on their own (second
+  test above).
 - Training and test data are adults in hospital, mostly anaesthetised. Moving,
   awake people, children and wearables are untested.
 - A research output, not a clinical alarm limit.

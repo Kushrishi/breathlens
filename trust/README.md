@@ -12,8 +12,10 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Is the hybrid estimator better than the default one?](#hybrid-vs-default) | Unclear | Level 4, independent data |
 | [Does each reading's 90% range contain the true rate about 90% of the time on unseen patients?](#reading-range-coverage) | Shown | Level 3, held-out data |
 | [Is the neural network's estimate more accurate than the hybrid on unseen patients?](#neural-error) | Shown | Level 3, held-out data |
+| [Does the 90% range hold for patients breathing on their own?](#range-spontaneous) | Not shown | Level 3, held-out data |
+| [Is the network still more accurate for patients breathing on their own?](#neural-spontaneous) | Shown | Level 3, held-out data |
 
-**Next check:** Test the range and the neural network on phone-camera recordings with a breathing reference, and on people breathing on their own.
+**Next check:** Retrain the range with spontaneous-breathing data and test it on new patients; test on phone-camera recordings with a breathing reference.
 
 <a id="held-out-error"></a>
 
@@ -75,14 +77,14 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does each reading's 90% range contain the true rate about 90% of the time on unseen patients?
 
-**Shown.** Close to it: 87.2% on 93 surgical patients no model had seen, and the ranges were 43% narrower than a fixed-width range.
+**Shown.** Close to it on ventilated surgical patients: 87.2% on 93 patients no model had seen (88.7% on 149 more), with ranges 43% narrower than a fixed-width range. Not for patients breathing on their own (73%).
 
 | | |
 | --- | --- |
 | Number | 87.2 %: share of one-minute windows whose learned 90% range contained the capnography reference |
 | Uncertainty | 95% interval: 82.6 to 91.2 % (percentile bootstrap over patients, 2,000 draws) |
 | Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): VitalDB, 93 surgical patients (IDs 3001 to 3106) kept aside until the model and protocol were committed; other VitalDB patients were used in development. Plan fixed before the result was seen. |
-| Does not show | Average over windows; some patients' ranges miss more often. Does not hold on simulated phone-camera signals (81% and 72%). Anaesthetized adults in hospital. |
+| Does not show | Average over windows; some patients' ranges miss more often. Only 73% for patients breathing on their own (second test). Does not hold on simulated phone-camera signals (81% and 72%). Anaesthetized adults in hospital. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
 <a id="neural-error"></a>
@@ -96,7 +98,35 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | −1.13 breaths/min: median over patients of (network minus hybrid) mean absolute error, 60-second windows |
 | Uncertainty | 95% interval: −1.40 to −0.89 breaths/min (percentile bootstrap over patients, 5,000 draws) |
 | Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): the same 93 VitalDB patients, opened once after the network design was committed; other VitalDB patients were used in development. Plan fixed before the result was seen. |
-| Does not show | Most test patients were on a ventilator with a steady rate. Spontaneous breathing only checked on BIDMC with that dataset held out (0.50 against 1.91). No range is calibrated for the network's estimate yet. |
+| Does not show | Most test patients were on a ventilator with a steady rate. Smaller gain for patients breathing on their own (1.65 against 2.76). No range is calibrated for the network's estimate yet. |
+| Details | [docs/learned.md](../docs/learned.md) |
+
+<a id="range-spontaneous"></a>
+
+## Does the 90% range hold for patients breathing on their own?
+
+**Not shown.** No. On 292 unseen patients under spinal anaesthesia or sedation it contained the true rate 73% of the time, short of the 85% the test required.
+
+| | |
+| --- | --- |
+| Number | 73.3 %: share of one-minute windows whose learned 90% range contained the capnography reference, middle segment |
+| Uncertainty | 95% interval: 69.5 to 76.8 % (percentile bootstrap over patients, 2,000 draws) |
+| Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): VitalDB, 292 spinal or sedation cases never used before (second held-out test, IDs outside 1 to 201 and 3001 to 3106). Plan fixed before the result was seen. |
+| Does not show | A fixed-width range also under-covered here (81%). Not refitted: a fix needs new training data and new patients. |
+| Details | [docs/learned.md](../docs/learned.md) |
+
+<a id="neural-spontaneous"></a>
+
+## Is the network still more accurate for patients breathing on their own?
+
+**Shown.** Yes: a typical error of 1.65 breaths per minute against 2.76 for the hybrid, better for 216 of 292 unseen patients.
+
+| | |
+| --- | --- |
+| Number | −0.66 breaths/min: median over patients of (network minus hybrid) mean absolute error, 60-second windows, middle segment |
+| Uncertainty | 95% interval: −0.85 to −0.46 breaths/min (percentile bootstrap over patients, 5,000 draws) |
+| Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): VitalDB, 292 spinal or sedation cases never used before (second held-out test). Plan fixed before the result was seen. |
+| Does not show | Root-mean-square error 3.77 breaths/min, above the 3 a cleared device states. Patients in hospital, not awake people at home. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
 ## Evidence levels
