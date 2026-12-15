@@ -164,6 +164,38 @@ range, v3 was narrower (±6.1) and held more often (87.6%). v3 sits a little
 under its nominal level at every level checked: 76.8% at 80% (interval 71.3 to
 81.7), 87.6% at 90% and 94.3% at 95%.
 
+## Atrial fibrillation: the range does not hold
+
+A test fixed before any data was downloaded
+([PROTOCOL_AF.md](../benchmark/learned/PROTOCOL_AF.md)): MIMIC PERform AF
+(Charlton et al., open), 20 minutes of bedside-monitor PPG and impedance
+breathing for critically ill adults, 19 in atrial fibrillation and 16 not.
+5 and 4 of them had no breathing signal, leaving 14 people in AF (3,461 windows)
+and 12 not (2,287). Nothing was fitted. Ventilation is not recorded, so the
+spontaneous-breathing range is primary.
+
+| Range v3, 90% level, 95% intervals over people | In AF | Not in AF |
+| --- | --- | --- |
+| Contained the reference (target at least 85%) | 73.1% (56.8 to 88.2): failed | 91.5% (85.2 to 97.8) |
+| Mean half-width | ±16.3 breaths/min | ±5.9 breaths/min |
+| People covered at least 80% of the time (v3 / v4) | 57% / 64% | 83% / 92% |
+| Per-person error, network / hybrid | 5.94 / 5.31 | 1.29 / 2.66 |
+
+AF minus non-AF coverage: −18.4 points (−36.4 to −1.7), so the second test
+(no worse by more than 10 points) also failed, and the whole interval is below
+zero. The ranges did widen in AF, nearly threefold, but not enough. The
+network's error was more than four times larger in AF, and in AF it lost its
+edge over the hybrid.
+
+In plain terms: when the heartbeat is irregular, BreathLens's breathing-rate
+estimate gets much worse and its range does not widen enough to stay honest.
+The groups also differ in more than heart rhythm (all are ICU patients, chosen
+by the source study), and with 14 and 12 people the intervals are wide. A first
+run kept no windows because the files write signal names with a trailing comma;
+that reader fix ([#46](https://github.com/Kushrishi/breathlens/pull/46)) changed
+no scoring. Full numbers:
+[af_summary.json](../benchmark/results/learned/af_summary.json).
+
 ## Limits
 
 - Coverage is an average over windows, not a promise for each patient. On the
@@ -173,6 +205,9 @@ under its nominal level at every level checked: 76.8% at 80% (interval 71.3 to
   less than 80% of the time.
 - The 90% range covered only 73% for patients breathing on their own (second
   test above).
+- The range does not hold in atrial fibrillation: 73.1% coverage in AF against
+  91.5% without (section above). Do not use it for people with an irregular
+  heart rhythm.
 - Training and test data are adults in hospital, mostly anaesthetised. Moving,
   awake people, children and wearables are untested.
 - A research output, not a clinical alarm limit.
