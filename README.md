@@ -24,7 +24,7 @@ On three public datasets with an independent breathing reference, the hybrid est
 | BIDMC | 53 | 1.83 | Seen before the method was fixed |
 | VitalDB (surgical) | 35 | 1.88 | Held out, opened after the method was fixed |
 
-It gave an estimate in every window. For context, Pimentel et al. (IEEE TBME 2017) report 1.9 and 2.7 breaths/min on CapnoBase and BIDMC for their own autoregressive method with a quality index. They processed the reference differently, so this is a rough comparison, not a head-to-head one. On BIDMC the hybrid was not better than BreathLens's default estimator.
+It gave an estimate in every window. For context, Pimentel et al. (IEEE TBME 2017) report 1.9 and 2.7 breaths/min on CapnoBase and BIDMC for their own autoregressive method with a quality index. They processed the reference differently, so this is a rough comparison, not a head-to-head one. On BIDMC the hybrid was not better than BreathLens's default estimator, and on CapnoBase it tied a reimplementation of Pimentel et al.'s autoregressive method (0.51 each), so it does not beat that method there.
 
 In the form cleared pulse oximeters state accuracy, the held-out root-mean-square error was 2.74 breaths/min (95% interval 2.22 to 3.31), with a mean error of −0.25. A cleared hospital device states 3 and 1, so meeting that figure is not yet shown ([details](docs/benchmark.md#against-a-cleared-devices-accuracy-figures)).
 
@@ -35,7 +35,7 @@ Paired comparisons, all methods, and limits: [docs/benchmark.md](docs/benchmark.
 Two learned parts were tested once, on 93 VitalDB surgical patients that no model had seen. The protocol was committed before the data was downloaded ([details](docs/learned.md)).
 
 - **A range for every reading.** A small tree model reads 30 signal-quality measures of each minute and gives the hybrid reading a 90% range. The ranges contained the reference 87.2% of the time (95% interval 82.6 to 91.2) and were 43% narrower than a fixed-width range. On a second test of 292 patients breathing on their own they held only 73.3% of the time. That failed the pre-set target of 85%, so the range is not reliable for spontaneous breathing yet. Next: a range calibrated separately for each breathing mode ([plan](benchmark/learned/PROTOCOL_RANGE_V2.md)), to be tested on new patients from MIMIC-III-Ext-PPG. The half of readings it trusted most had half the error of those picked by the old agreement rule (0.68 against 1.47 breaths/min). It does not carry over to simulated phone-camera signals.
-- **A neural network estimate.** A small convolutional network reads the three breathing signals directly. Its median per-patient error was 0.19 breaths/min against 1.60 for the hybrid, better for 90 of 93 patients (paired difference −1.13, 95% interval −1.40 to −0.89). Most of these patients were on a ventilator. On a second test of 292 patients breathing on their own it was still better (1.65 against 2.76, for 216 of 292).
+- **A neural network estimate.** A small convolutional network reads the three breathing signals directly. Its accuracy depends on how the patient breathes. Median per-patient error, network against hybrid: **0.18 against 1.28** for 149 patients on a ventilator and **1.65 against 2.76** for 292 patients breathing on their own (second held-out test). It was more accurate for 143 of 149 and 216 of 292. The first test's 0.19 against 1.60 (93 patients) was almost all ventilated patients.
 
 ## Try it
 

@@ -30,9 +30,14 @@ The result is stated that way.
 3. Rest your hand on the table and place your fingertip lightly over the back
    camera and light. Do not press hard. Keep the hand still.
 4. Press **Start**. Breathe in and out with the guide circle.
-5. After **2 minutes** (the reading needs about a minute to settle), press
+5. **Reference count.** Start a stopwatch (or a separate metronome app set to
+   the same rate) when the guide starts. During the second minute, count the
+   breaths you complete in exactly 60 seconds. Write the count down with the
+   session number. If it differs from the guide rate by more than 1, the session
+   is excluded (decided now), because you did not follow the guide.
+6. After **2 minutes** (the reading needs about a minute to settle), press
    **Stop**. The page saves the check by itself. Do not press Stop early.
-6. If your finger feels hot, lift it and stop. That session does not count.
+7. If your finger feels hot, lift it and stop. That session does not count.
    Rest at least 2 minutes between sessions.
 
 Do no more than 10 sessions in one day.
@@ -56,7 +61,7 @@ measured share within about ±11 percentage points. Fewer sessions would not tel
 ## When you are done
 
 On the page, under your checks, press **Download my checks**. Send that file in
-the project. Nothing is uploaded by the page itself.
+the project, with your list of session counts (a photo of the paper is fine). Nothing is uploaded by the page itself.
 
 The file holds the time of each session, the guided rate, the reading, the range
 and your phone's browser name. Only summary numbers are published
@@ -65,14 +70,16 @@ stays out of the repository unless you decide otherwise.
 
 ## Pre-set results (decided now)
 
-Scored with `python benchmark/camera/self_test.py checks.json --out summary.json`:
+Scored with `python benchmark/camera/self_test.py checks.json --out summary.json
+--exclude N ...` (the excluded session numbers):
 
 1. **Range:** the 90% range contains the guided rate in at least 80% of sessions.
    80%, not 90%, because on simulated camera signals the range held 84%
    ([camera.md](camera.md)); this checks that a real phone is not worse.
 2. **Error:** the median absolute error over sessions is at most 2 breaths per
    minute.
-3. At least 40 sessions; with fewer, the result is reported as incomplete.
+3. At least 40 included sessions; with fewer, the result is reported as
+   incomplete. Excluded sessions are counted and reported.
 
 The per-rate numbers are reported too. 6 and 20 breaths per minute are the
 hardest. Whatever the result, it is reported on the camera page's evidence and in

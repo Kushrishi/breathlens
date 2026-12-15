@@ -152,7 +152,9 @@ per-patient error, with its whole 95% interval below zero):
 
 | | Network | Hybrid median |
 | --- | ---: | ---: |
-| Median per-patient error (breaths/min) | **0.19** | 1.60 |
+| Median per-patient error (breaths/min), first test, nearly all ventilated | **0.19** | 1.60 |
+| Second test, 149 ventilated | 0.18 | 1.28 |
+| Second test, 292 breathing on their own | 1.65 | 2.76 |
 | Patients where it was more accurate | 90 of 93 | 3 of 93 |
 
 Paired difference −1.13 breaths/min (95% CI −1.40 to −0.89): passed. Before the

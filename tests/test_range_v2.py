@@ -58,5 +58,6 @@ def test_self_test_scoring():
     assert out['sessions'] == 41 and out['enough_sessions']
     assert out['coverage'] == round(40/41, 4) and out['checks']['coverage_at_least_80']
     assert out['median_abs_error'] == 1
+    assert st.score(checks, exclude=[41])['coverage'] == 1.0
     bad = st.score([dict(guided=6, value=12, low=10, high=14)]*40)
     assert not bad['checks']['coverage_at_least_80'] and not bad['checks']['median_error_at_most_2']

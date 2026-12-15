@@ -30,6 +30,9 @@ before each dataset was opened, is in [benchmark/PROTOCOL.md](../benchmark/PROTO
   record, and method C (screened, not selected) was better than D at 64 s
   (D minus C +0.24, CI +0.03 to +0.38). D's advantage on BIDMC is over B
   (−1.01, CI −1.50 to −0.64 at 64 s).
+- **On CapnoBase, D ties the AR spectrum (B).** Both have a per-record median of
+  0.51 at 64 s (paired difference +0.01, 95% CI −0.12 to +0.09). The hybrid does
+  not beat this reimplementation of Pimentel et al.'s method there.
 - **Withholding trades coverage for error.** D's agreement output, withheld
   when the six rates have SD above 4/min, had the lowest errors on every dataset
   on the 37–69% of windows where it reported. Those windows are self-selected,
