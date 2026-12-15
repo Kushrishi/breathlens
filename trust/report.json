@@ -2,7 +2,7 @@
   "format": "trust-report/1",
   "project": "BreathLens",
   "question": "Can a fingertip pulse sensor measure breathing rate and show its work?",
-  "next_check": "Range v3 and v4 and device-form accuracy on new MIMIC-III-Ext-PPG patients (benchmark/learned/PROTOCOL_MIMIC.md), and a 40-session real-phone test of the camera page.",
+  "next_check": "Range v3 and v4 and device-form accuracy on new MIMIC-III-Ext-PPG patients, tests fixed in advance in the MIMIC protocol, and a 40-session real-phone test of the camera page.",
   "claims": [
     {
       "id": "held-out-error",
@@ -79,7 +79,7 @@
         "The device figure comes from the maker's own testing on its own subjects; this compares numbers, not devices",
         "This way of scoring was chosen after the held-out errors were known",
         "35 recordings; more would narrow the interval",
-        "A pre-set retest on MIMIC-III-Ext-PPG, for the network and the hybrid, is frozen in benchmark/learned/PROTOCOL_MIMIC.md"
+        "A retest on MIMIC-III-Ext-PPG, for the network and the hybrid, is fixed in advance in the MIMIC protocol"
       ],
       "details": "docs/benchmark.md"
     },
