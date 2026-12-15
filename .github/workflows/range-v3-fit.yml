@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [range-v3]
-    paths: [benchmark/learned/range_v3.py]
+    paths: [benchmark/learned/range_v3.py, .github/workflows/range-v3-fit.yml]
 
 permissions:
   contents: write
@@ -40,4 +40,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add benchmark/results/learned/range_v3_*.json
           git diff --cached --quiet || git commit -m "Range v3 models from run ${{ github.run_id }}"
+          git pull --rebase origin "$GITHUB_REF_NAME"
           git push

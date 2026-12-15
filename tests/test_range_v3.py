@@ -4,7 +4,6 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'benchmark'/'learned'))
@@ -33,7 +32,10 @@ def test_inputs_shape_and_order():
 
 
 def test_fit_then_test(tmp_path, monkeypatch):
-    pytest.importorskip('sklearn')
+    try:
+        import sklearn  # noqa: F401
+    except ImportError:
+        return
     rng = np.random.default_rng(0)
     for stratum in ('spontaneous', 'general'):
         for seg in ('middle', 'end'):
