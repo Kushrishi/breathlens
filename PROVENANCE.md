@@ -1,6 +1,6 @@
 # Source and build provenance
 
-BreathLens Modulation Lab 0.2.0rc1 is a research prerelease. It is self-contained and has no dependency on other BreathLens code.
+BreathLens 0.2.0rc1 is a research prerelease. It is self-contained.
 
 | Incorporated material | Origin and terms |
 | --- | --- |
