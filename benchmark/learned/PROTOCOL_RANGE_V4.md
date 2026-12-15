@@ -44,8 +44,27 @@ Files: `range_v4.py`, `tests/test_range_v4.py`,
 ## Development (seen data only)
 
 Five-fold cross-fit over the calibration people: each fold's people are scored
-with multipliers calibrated on the other four. Filled in from the fit run below
-before this protocol is merged.
+with multipliers calibrated on the other four (run 49597192925,
+`range_v4_dev.json`).
+
+| Mode (people) | Share of people at 80% or more, v4 [95% CI] | Same, v3 | Window coverage v4 / v3 | Mean half-width v4 / v3 |
+|---|---|---|---|---|
+| spontaneous (117) | 78.6% [70.9, 86.3] | 75.2% | 90.7% / 90.1% | ±7.84 / ±7.45 (1.05×) |
+| ventilated (60) | 85.0% [75.0, 93.3] | 83.3% | 88.4% / 90.0% | ±2.09 / ±2.04 (1.03×) |
+
+What this shows: most of the per-person problem was range v1's, not v3's. With
+the neural centre and its own scale model, v3 already has 75% of spontaneous
+and 83% of ventilated people at 80% or more on these people. v4 adds about 2
+to 3 points for 3 to 5% more width. The gain is small and the intervals
+overlap; v4 is frozen so that MIMIC can say whether the person-level guarantee
+holds on fresh people, not because development shows a large gain.
+
+Fitted multipliers (whole calibration set, run 49597192925), low to high
+signal-quality bin: spontaneous 3.00, 5.17, 3.32 (73, 108, 94 people);
+ventilated 0.36, 2.52, 2.63 (50, 55, 54 people).
+
+Auricle, post hoc (seen before this protocol, 67 people): 77.6% of people at
+80% or more for both v4 and v3; v4 is 1.10× as wide. No gain there.
 
 ## Pre-set tests on MIMIC-III-Ext-PPG
 
@@ -57,7 +76,10 @@ People with at least 10 windows, per breathing mode present in the data.
 3. Width: the upper end of the person-bootstrap 95% interval of mean half-width,
    v4 over v3 on the same windows, is at most 1.6.
 
-v4 is reported next to v3 on the same windows. Nothing is refitted on MIMIC.
+v4 is reported next to v3 on the same windows, and the same three checks are
+reported for v3, so MIMIC can also show whether v3 alone is enough. v4
+replaces v3 only if it passes all three and v3 fails test 1. Nothing is
+refitted on MIMIC.
 MIMIC-III-Ext-PPG needs credentialed PhysioNet access, so this test waits for
 it. Auricle was seen before this protocol, so its v4 score is post hoc and
 labelled as such.
