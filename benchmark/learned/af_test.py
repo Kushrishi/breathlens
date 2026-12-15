@@ -142,6 +142,7 @@ def run(out):
             r = [] if rec is None else extract.process(rec, WINDOW, STEP)
             for w in r:
                 w['neural'] = neural.rate(w['channels'])
+                w['session'] = rid  # one recording per person
             # 10-second PPG segment hashes (int16 after per-record scaling) for the
             # overlap rule in PROTOCOL_MIMIC.md.
             x = np.nan_to_num(ppg)
