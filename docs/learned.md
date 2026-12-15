@@ -116,7 +116,14 @@ In plain terms:
 not refitted on these patients. The next step is range v2
 ([PROTOCOL_RANGE_V2.md](../benchmark/learned/PROTOCOL_RANGE_V2.md)): the same
 scale with multipliers calibrated separately for each breathing mode, fitted on
-these windows and tested on patients nobody has used, from MIMIC-III-Ext-PPG. Full numbers:
+these windows and tested on patients nobody has used, from MIMIC-III-Ext-PPG.
+
+The v2 multipliers are fitted ([range_v2_calibration.json](../benchmark/results/learned/range_v2_calibration.json)).
+For patients breathing on their own the 90% multiplier is 2.75, against 1.50 in
+v1 and 1.65 for ventilated patients, so their ranges are about 80% wider. A
+split-half check inside these same windows (development evidence, not a test)
+gave 93.3% coverage for spontaneous breathing and 89.8% for ventilated. The
+real test is still the fresh one. Full numbers:
 [test2_summary.json](../benchmark/results/learned/test2_summary.json), case
 list [test2_selection.json](../benchmark/results/learned/test2_selection.json).
 
