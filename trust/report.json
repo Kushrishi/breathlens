@@ -313,7 +313,7 @@
         "method": "percentile bootstrap over people, 2,000 draws"
       },
       "evidence": {
-        "level": 3,
+        "level": 4,
         "data": "Auricle 1.0.1 (PhysioNet, open access): 67 adults, healthy or with heart failure, rest periods, finger PPG",
         "plan_fixed_first": true
       },
