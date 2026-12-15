@@ -15,6 +15,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does the 90% range hold for patients breathing on their own?](#range-spontaneous) | Not shown | Level 3, held-out data |
 | [Does a range centred on the network hold for adults breathing on their own?](#range-v3-fresh) | Shown | Level 4, independent data |
 | [Is the network still more accurate for patients breathing on their own?](#neural-spontaneous) | Shown | Level 3, held-out data |
+| [Does the range still hold when the heart rhythm is irregular (atrial fibrillation)?](#range-af) | Not shown | Level 4, independent data |
 
 **Next check:** Range v3 and v4 and device-form accuracy on new MIMIC-III-Ext-PPG patients, tests fixed in advance in the MIMIC protocol, and a 40-session real-phone test of the camera page.
 
@@ -127,7 +128,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 87.6 %: share of one-minute rest windows whose range v3 90% range contained the respiratory-belt reference |
 | Uncertainty | 95% interval: 83.6 to 90.9 % (percentile bootstrap over people, 2,000 draws) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Auricle 1.0.1 (PhysioNet, open access): 67 adults, healthy or with heart failure, rest periods, finger PPG. Plan fixed before the result was seen. |
-| Does not show | Reference counted automatically from a breathing belt, not annotated by people. Adults sitting at rest in a lab; not moving, children or phone cameras. Interim test; the planned main test is MIMIC-III-Ext-PPG. |
+| Does not show | Reference counted automatically from a breathing belt, not annotated by people. Adults sitting at rest in a lab; not moving, children or phone cameras. Interim test; the planned main test is MIMIC-III-Ext-PPG. Does not hold in atrial fibrillation (see range-af). |
 | Details | [docs/learned.md](../docs/learned.md) |
 
 <a id="neural-spontaneous"></a>
@@ -142,6 +143,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Uncertainty | 95% interval: −0.85 to −0.46 breaths/min (percentile bootstrap over patients, 5,000 draws) |
 | Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): VitalDB, 292 spinal or sedation cases never used before (second held-out test). Plan fixed before the result was seen. |
 | Does not show | Root-mean-square error 3.77 breaths/min, above the 3 a cleared device states. Patients in hospital, not awake people at home. |
+| Details | [docs/learned.md](../docs/learned.md) |
+
+<a id="range-af"></a>
+
+## Does the range still hold when the heart rhythm is irregular (atrial fibrillation)?
+
+**Not shown.** No. Range v3 contained the reference 73.1% of the time for 14 ICU patients in atrial fibrillation, below the pre-set 85%, against 91.5% for 12 patients without it.
+
+| | |
+| --- | --- |
+| Number | 73.1 %: share of one-minute windows whose range v3 90% range contained the impedance-counted rate, patients in AF |
+| Uncertainty | 95% interval: 56.8 to 88.2 % (percentile bootstrap over patients, 4,000 draws) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): MIMIC PERform AF (open): 14 ICU patients in AF and 12 not, bedside-monitor PPG and impedance breathing. Plan fixed before the result was seen. |
+| Does not show | Groups differ in more than heart rhythm; all are ICU patients. Reference counted automatically from impedance breathing. 14 and 12 patients; wide intervals. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
 ## Evidence levels
