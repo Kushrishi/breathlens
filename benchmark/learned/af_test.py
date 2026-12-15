@@ -56,7 +56,7 @@ def _fetch(url, attempts=4):
 
 def pick(names, wanted):
     """Index of the first signal whose lower-case name is in wanted, else None."""
-    low = [n.strip().lower() for n in names]
+    low = [n.strip().strip(',;').lower() for n in names]  # headers write 'PPG,'
     for w in wanted:
         if w in low:
             return low.index(w)
