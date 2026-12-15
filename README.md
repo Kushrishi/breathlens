@@ -81,6 +81,10 @@ The counting method is checked against RRest's own code: run in GNU Octave on 23
 | `tools/` | Browser and release checks |
 | `docs/` | Benchmark report and input format |
 
+## How I work
+
+I set the question for each project, fix the test plan and the held-out data in the repository before the main results are run, and decide what the results show, including when a method fails. I use AI coding assistants to help write and fix code, improve the documentation and suggest ideas; the commit history shows where, I decide which changes are kept, and I am responsible for every result. Reporting each measurement with its uncertainty is a habit from my training in geomatics.
+
 ## Reproduce, cite and license
 
 Run `python -m unittest discover -s tests -v` after installing. The benchmark is reproducible with the scripts in [benchmark/](benchmark/README.md). Browser and release checks are in [CONTRIBUTING.md](CONTRIBUTING.md).
