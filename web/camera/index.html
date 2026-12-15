@@ -6,6 +6,9 @@
 <title>BreathLens: breathing rate from your fingertip</title>
 <meta name="description" content="Hold a fingertip over your phone's camera for about a minute and get your breathing rate with a 90% range. Runs on your phone; no video leaves it.">
 <meta name="theme-color" content="#16201d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--paper:#f7f6f2;--panel:#edeee8;--ink:#16201d;--muted:#55605b;--accent:#1f5c4f;--mark:#c0702a;--line:#d6d8d0;--band:rgba(31,92,79,.16)}
 *{box-sizing:border-box}
@@ -41,7 +44,13 @@ select{font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);
 .chip[data-level=weak]{background:#7a4a1f}
 .pulse{font:400 2rem/1 "Instrument Serif",Georgia,serif}
 #guide{font-size:1.02rem;margin:12px 0 0;min-height:3.1em}
-#video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.preview{display:flex;align-items:center;gap:12px;margin-top:12px}
+#video{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#000;border:2px solid #4b5a55;flex:none}
+.meter{flex:1;font-size:.8rem;color:#b9c2bd}
+.meter .bar{height:6px;border-radius:3px;background:#2f3b38;margin:3px 0 6px;overflow:hidden}
+.meter .bar span{display:block;height:100%;width:0;background:#8a3b2a}
+#meter[data-ok=yes] .bar span{background:#3d8a72}
+.band button.secondary{color:#f3f1ea;border-color:#6d7c76;min-height:40px;padding:8px 14px}
 .pacer{display:flex;align-items:center;gap:16px;margin-top:14px}
 .pacer-ring{width:72px;height:72px;border-radius:50%;border:2px solid #4b5a55;display:grid;place-items:center;flex:none}
 #pacer-dot{width:64px;height:64px;border-radius:50%;background:var(--mark);transform:scale(.45);transition:none}
@@ -74,8 +83,8 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem}
 <section id="intro">
 <ol class="steps">
 <li>Sit down. Rest your hand and the phone on a table or your knee.</li>
-<li>Cover the back camera and the light next to it with one fingertip. Press lightly; pressing hard squeezes the blood out.</li>
-<li>Breathe normally and keep still for about 70 seconds.</li>
+<li>Cover the back camera with one fingertip, and the light too if it is close by. On phones with several lenses, use the one whose preview turns evenly red (usually the largest). Press lightly; pressing hard squeezes the blood out.</li>
+<li>Breathe normally and keep still for about 70 seconds. It will not work in a moving car or while walking.</li>
 </ol>
 <div class="row">
 <button id="start" type="button">Start</button>
@@ -88,6 +97,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem}
 <option value="20">20 breaths/min</option>
 </select>
 </div>
+<p class="note" style="margin-top:8px"><b>The light gets warm.</b> Lift your finger if it feels hot. The page turns the light off after 3 minutes, or after 30 seconds without a finger.</p>
 <p id="pace-help" class="note" style="margin-top:8px">The guide lets you check the reading yourself: breathe with it for a minute and see whether its rate falls inside the range.</p>
 <p id="no-camera" class="note" hidden>This browser cannot use a camera here. Open the page on a phone, or try the stored example.</p>
 <p id="intro-error" class="error" role="alert" hidden></p>
@@ -112,6 +122,14 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem}
 <text id="ring-text" x="42" y="42">0 s</text>
 </svg>
 </div>
+<div id="preview" class="preview">
+<video id="video" playsinline muted aria-label="Camera preview: it should be evenly red when your finger covers the lens"></video>
+<div id="meter" class="meter" data-ok="no">
+<div>Light through the finger</div><div class="bar"><span id="meter-red"></span></div>
+<div>Lens evenly covered</div><div class="bar"><span id="meter-even"></span></div>
+</div>
+<button id="switch" type="button" class="secondary" hidden>Switch camera</button>
+</div>
 <canvas id="trace" aria-label="Live pulse trace from the camera"></canvas>
 <p id="guide"></p>
 <div id="pacer" class="pacer" hidden>
@@ -121,7 +139,6 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem}
 <p id="live-source" class="note" style="color:#b9c2bd;margin:10px 0 0"></p>
 </div>
 <div class="row" style="margin-top:12px"><button id="stop" type="button" class="secondary">Stop</button></div>
-<video id="video" playsinline muted></video>
 
 <section id="result" class="panel" hidden>
 <div id="value" class="value"></div>
@@ -149,8 +166,9 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem}
 <dt>Light</dt><dd id="detail-torch">-</dd>
 <dt>Exposure</dt><dd id="detail-exposure">-</dd>
 <dt>Colour used</dt><dd id="detail-channel">-</dd>
+<dt>Motion sensor</dt><dd id="detail-motion">not available</dd>
 </dl>
-<p class="note">Readings use the last 64 seconds and update every 3 seconds. A reading is withheld when the pulse signal was weak for much of that minute, by a quality check learned from 3,888 phone-camera recordings rated by experts (BUT PPG).</p>
+<p class="note">Readings use the last 64 seconds and update every 3 seconds. A reading is withheld when the phone's motion sensor shows it moving for more than a fifth of that minute, or when the pulse signal was weak for much of it, by a quality check learned from 3,888 phone-camera recordings rated by experts (BUT PPG).</p>
 </details>
 </section>
 </section>
