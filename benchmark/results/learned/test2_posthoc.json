@@ -1,0 +1,112 @@
+{
+ "note": "Post hoc analysis of seen data (second held-out test windows); not a test.",
+ "source": "artifact test2-windows of run 49427772061",
+ "spontaneous": {
+  "people": 295,
+  "windows": 38410,
+  "per_person_coverage_90": {
+   "median": 0.759656652360515,
+   "p10": 0.14285714285714285,
+   "share_under_80": 0.5728813559322034,
+   "window_average": 0.7080708148919552
+  },
+  "bland_altman": {
+   "hybrid": {
+    "windows": {
+     "bias": -1.5727080228103187,
+     "loa": [
+      -10.822356591422222,
+      7.6769405458015845
+     ]
+    },
+    "person_means": {
+     "people": 295,
+     "bias": -1.7987897109418423,
+     "loa": [
+      -10.781069689565658,
+      7.183490267681974
+     ]
+    }
+   },
+   "neural": {
+    "windows": {
+     "bias": -0.9919809693142135,
+     "loa": [
+      -9.012939953833024,
+      7.028978015204598
+     ]
+    },
+    "person_means": {
+     "people": 295,
+     "bias": -1.2706108800582772,
+     "loa": [
+      -9.620382541128734,
+      7.07916078101218
+     ]
+    }
+   }
+  },
+  "quality_index": {
+   "karlen_kept_share": 0.9251497005988024,
+   "mae_all": 3.5013838260891847,
+   "mae_kept_karlen": 3.3977986171444186,
+   "mae_kept_learned_same_share": 3.268106838344539,
+   "mae_withheld_karlen": 4.781697008646513,
+   "mae_withheld_learned": 6.384687394613014
+  }
+ },
+ "general": {
+  "people": 150,
+  "windows": 30300,
+  "per_person_coverage_90": {
+   "median": 0.9366414570149715,
+   "p10": 0.6565525747764416,
+   "share_under_80": 0.22,
+   "window_average": 0.8727392739273927
+  },
+  "bland_altman": {
+   "hybrid": {
+    "windows": {
+     "bias": -0.4410164065202367,
+     "loa": [
+      -7.1484428884917985,
+      6.266410075451326
+     ]
+    },
+    "person_means": {
+     "people": 150,
+     "bias": -0.36850672186733974,
+     "loa": [
+      -4.8576943060162945,
+      4.120680862281614
+     ]
+    }
+   },
+   "neural": {
+    "windows": {
+     "bias": -0.2702340493969708,
+     "loa": [
+      -4.299761404087352,
+      3.759293305293411
+     ]
+    },
+    "person_means": {
+     "people": 150,
+     "bias": -0.2618252730306909,
+     "loa": [
+      -2.4150047218487765,
+      1.8913541757873946
+     ]
+    }
+   }
+  },
+  "quality_index": {
+   "karlen_kept_share": 0.8524752475247525,
+   "mae_all": 2.3071455719595915,
+   "mae_kept_karlen": 2.2475947531204947,
+   "mae_kept_learned_same_share": 1.7524015911771795,
+   "mae_withheld_karlen": 2.6512613774660503,
+   "mae_withheld_learned": 5.512746695809636
+  }
+ }
+}
