@@ -1,0 +1,38 @@
+{
+ "protocol": "benchmark/learned/PROTOCOL_RANGE_V4.md",
+ "mode": "spontaneous",
+ "windows_file": "auricle/w60_auricle_rest.npz",
+ "model_sha256": "976bf04c416c548ba9e8df8497cd2a0e6746a82e42421ac4c147c67c54029586",
+ "people": 67,
+ "windows": 8081,
+ "share_people_at_least_80": {
+  "v4": 0.7761194029850746,
+  "v3": 0.7761194029850746,
+  "v4_ci": [
+   0.6716417910447762,
+   0.8660447761194009
+  ]
+ },
+ "median_person_coverage": {
+  "v4": 0.9540229885057471,
+  "v3": 0.9358974358974359
+ },
+ "window_coverage": {
+  "v4": 0.892340056923648,
+  "v3": 0.8758816978096771
+ },
+ "mean_half_width": {
+  "v4": 6.689882734924935,
+  "v3": 6.092140141933509
+ },
+ "width_ratio_v4_over_v3": 1.0981170129158775,
+ "width_ratio_ci": [
+  1.0777213555295921,
+  1.1199685894165965
+ ],
+ "checks": {
+  "share_at_least_75": true,
+  "share_ci_reaches_80": true,
+  "width_at_most_1_6x_v3": true
+ }
+}

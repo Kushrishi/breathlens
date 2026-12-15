@@ -1,0 +1,25 @@
+{
+ "edges": [
+  1.198669848516568,
+  2.1132126248932823
+ ],
+ "multipliers": [
+  2.9956374714833878,
+  5.171687427644117,
+  3.3159310816255796
+ ],
+ "people_per_bin": [
+  73,
+  108,
+  94
+ ],
+ "whole_person_multiplier": 4.084201909584963,
+ "mode": "spontaneous",
+ "protocol": "benchmark/learned/PROTOCOL_RANGE_V4.md",
+ "scale_model": "range_v3_spontaneous.json",
+ "scale_model_sha256": "532ddb72c7be68c3b8dba456f4ae67bdc314b4e0bd5c06cfb5e09f8793f1eeed",
+ "calibration_people": 118,
+ "calibration_windows": 15983,
+ "person_coverage": 0.8,
+ "people_level": 0.8
+}
