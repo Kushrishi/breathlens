@@ -171,6 +171,8 @@ def group_scores(path, mode):
     import range_v4
     from breathlens_modulation.confidence import TreeEnsemble
     d = range_v3.load_windows(path)
+    if len(d['X']) == 0:
+        raise SystemExit(f'no usable windows in {path.name}: see records.json')
     ens = TreeEnsemble(json.loads(range_v3.model_path(mode).read_text()))
     scale = ens.scale(d['X'])
     w3 = ens.quantiles['0.9']*scale
