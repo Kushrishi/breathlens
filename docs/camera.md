@@ -10,7 +10,8 @@ Hold a fingertip over the phone's back camera and light for about a minute. The 
 2. **Finger and quality.** A finger is assumed when red dominates the frame. Every second, the last 10 s go through a quality check learned from real phone recordings (below). The page uses whichever of red or green scores better in the first 10 s.
 3. **Reading.** Every 3 s after the first 64 s, BreathLens's hybrid estimator runs on the last 64 s: three breathing signals from the pulse (baseline, pulse height, beat timing), a counted rate and a spectral rate for each, and their median. This is the same code as the Python package, ported to JavaScript so the page needs no 30 MB Python download; the port matches Python within 2e-13 breaths/min on 8,956 test windows.
 4. **Range.** A 90% range from split conformal calibration: the more the six rates disagree, the wider the range. A reading is withheld when the rates cannot be computed or the pulse quality was poor for most of the minute.
-5. **Self-check.** An optional breathing guide (6, 10, 15 or 20 breaths/min) lets anyone check the reading against a known rate, as Lázaro et al. (2015) did with a metronome. Results are kept only in the browser and can be downloaded.
+5. **Finding the lens, heat and movement.** Phones with several back lenses often put the light beside a lens the browser does not use. The page shows a small live preview and two meters (light through the finger, how evenly the lens is covered), opens a camera that can control the light when the first one cannot, and offers a Switch camera button. The light gets warm, so the camera and light turn off after 3 minutes, or after 30 s without a finger. The phone's motion sensor is read once a second: while the acceleration varies by more than 0.15 m/s² (SD within a second), the page asks the user to hold still, and a reading is withheld if that was true for more than a fifth of its minute. These thresholds are design choices, not fitted to data. They come from the first real-phone tests (December 2026): on a Galaxy S26 Ultra the light sat next to a small lens while the main lens did the measuring, and a reading in a moving car did not work.
+6. **Self-check.** An optional breathing guide (6, 10, 15 or 20 breaths/min) lets anyone check the reading against a known rate, as Lázaro et al. (2015) did with a metronome. Results are kept only in the browser and can be downloaded.
 
 The reading is reported the same way as the other projects: the value, "90% range LOW to HIGH", a "Checked on" line with its evidence level, and a "Not checked" line.
 
@@ -26,6 +27,7 @@ The order of decisions is in [benchmark/camera/PROTOCOL.md](../benchmark/camera/
 | Range, simulated camera, hard | adds drift, a brightness step, more noise and dropped frames | 80% coverage; per-case error median 2.4 (IQR 1.9 to 5.9) |
 | As the page computes it (typical) | 120 s buffer, window ending at the newest sample | 85% coverage; per-case error median 2.3 |
 | Whole page in Chrome | fake camera playing a video made from the stored example | reading 18, range 10 to 25; reference about 21 to 23 |
+| Movement in Chrome | same fake camera plus simulated shaking (about 0.9 m/s² SD) | "hold still" shown; reading withheld |
 
 So the range is honest on the pulse oximeter signals it was calibrated for, and **too narrow on camera-like signals**: it held the true rate 84% of the time, not 90%. The page says so next to every reading.
 
@@ -67,3 +69,7 @@ python tools/check_camera.py web/camera --camera
 ```
 
 Data: BUT PPG 2.0.0 (Nemcova et al., PhysioNet, CC BY 4.0, doi:10.13026/tn53-8153); VitalDB 1.0.0 (PhysioNet open-data bucket); BIDMC record 01 for the stored example (ODC-BY 1.0).
+
+## Installing it
+
+The page can be added to the home screen from the browser menu ("Install app" or "Add to Home Screen"). It then opens full screen and works offline. There is no app-store version: that should wait until the camera has been tested against a known breathing rate on real phones.

@@ -6,6 +6,8 @@ import { modulationChannels, estimatesHybrid, windowChannels, median, FS_OUT } f
 import { qualityFeatures, qualityProbability } from "./quality.js";
 
 const WINDOW = 64, SETTLE = 2, KEEP = 130, PROCESS = 120, STEP = 3;
+const MAX_LIGHT = 180, NO_FINGER_LIMIT = 30;   // seconds: the phone's light gets hot
+const MOTION_LIMIT = 0.15, MOTION_SHARE = 0.2; // m/s^2 SD within a second; share of a window
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const SPEED = Math.max(1, Number(params.get("speed")) || 1); // tests play the example faster
@@ -26,6 +28,8 @@ function freshState(paced) {
     fingerSince: null, collectFrom: null, channel: null, lockedExposure: false,
     perSecond: [], lastSecond: -1, lastReading: -Infinity, readings: [],
     paced, latest: null, done: false,
+    startedAt: performance.now(), noFingerSince: performance.now(),
+    motion: { samples: [], seconds: [], available: false },
   };
 }
 
@@ -46,11 +50,13 @@ async function start(kind) {
     } else {
       source = new Camera($("video"));
       $("live-source").textContent = "";
+      await startMotion();
     }
     source.onFrame(onFrame);
     const info = await source.start();
     $("detail-camera").textContent = info.label || "camera";
-    $("detail-torch").textContent = kind === "example" ? "not used" : info.torch ? "on" : "not available in this browser";
+    showCamera(info, kind);
+    if (kind !== "example") source.backCameras().then((cams) => { $("switch").hidden = cams.length < 2; }).catch(() => {});
     if (paced) startPacer(paced);
     setGuide(kind === "example" ? "Playing the example." : "Cover the back camera and the light with one fingertip.");
   } catch (error) {
@@ -67,6 +73,58 @@ function stop() {
   if (source) source.stop();
   source = null;
   stopPacer();
+  stopMotion();
+  $("switch").hidden = true;
+}
+
+function showCamera(info, kind) {
+  $("detail-camera").textContent = info.label || "camera";
+  $("detail-torch").textContent = kind === "example" ? "not used" : info.torch ? "on" : "not available for this camera in this browser";
+  $("preview").hidden = kind === "example";
+}
+
+async function switchCamera() {
+  if (!(source instanceof Camera)) return;
+  $("switch").disabled = true;
+  try {
+    const info = await source.next();
+    showCamera(info, "camera");
+    const paced = state.paced;
+    state = freshState(paced);
+    setGuide("Switched camera. Cover the lens whose preview turns evenly red.");
+  } catch (error) {
+    setGuide("Could not switch camera: " + (error.message || error));
+  } finally { $("switch").disabled = false; }
+}
+
+// ---------- motion (cars, walking, a hand that is not rested) ----------
+function onMotion(e) {
+  const a = e.accelerationIncludingGravity || e.acceleration;
+  if (!a || a.x === null) return;
+  state.motion.available = true;
+  state.motion.samples.push(Math.hypot(a.x, a.y, a.z));
+}
+async function startMotion() {
+  try {
+    if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+      await DeviceMotionEvent.requestPermission(); // iPhone asks once; must follow a tap
+    }
+  } catch { /* declined: readings go ahead without the motion check */ }
+  window.addEventListener("devicemotion", onMotion);
+}
+function stopMotion() { window.removeEventListener("devicemotion", onMotion); }
+
+/** SD of acceleration over the last second, or null without a motion sensor. */
+function motionThisSecond(now) {
+  const m = state.motion, x = m.samples;
+  m.samples = [];
+  if (x.length < 5) return null;
+  const mu = x.reduce((a, b) => a + b, 0) / x.length;
+  const sd = Math.sqrt(x.reduce((a, b) => a + (b - mu) ** 2, 0) / x.length);
+  m.seconds.push({ t: now, sd });
+  while (m.seconds.length && m.seconds[0].t < now - KEEP) m.seconds.shift();
+  $("detail-motion").textContent = "on";
+  return sd;
 }
 
 // ---------- per-frame work ----------
@@ -76,10 +134,19 @@ function onFrame(frame) {
   const f = state.frames;
   f.t.push(frame.t); f.r.push(frame.r); f.g.push(frame.g); f.b.push(frame.b);
   while (f.t.length && f.t[f.t.length - 1] - f.t[0] > KEEP) { f.t.shift(); f.r.shift(); f.g.shift(); f.b.shift(); }
+  const wall = (performance.now() - state.startedAt) / 1000;
+  if (source instanceof Camera && wall > MAX_LIGHT) {
+    finish("Stopped after 3 minutes so the light does not get too warm. Start again for another reading."); return;
+  }
   const finger = frame.r > 30 && frame.r / (frame.r + frame.g + frame.b + 1e-9) > 0.5;
+  setMeter(frame, finger);
+  if (finger) state.noFingerSince = performance.now();
+  else if (source instanceof Camera && (performance.now() - state.noFingerSince) / 1000 > NO_FINGER_LIMIT) {
+    finish("No fingertip for 30 seconds, so the camera and light were turned off. Press Start over to try again."); return;
+  }
   if (!finger) {
     if (state.collectFrom !== null) setGuide("Finger lifted. Cover the camera and the light again to restart the minute.");
-    else setGuide("Cover the back camera and the light with one fingertip.");
+    else setGuide("Find the lens: cover the back camera until the small preview turns evenly red. On phones with several lenses this is usually the largest one, and the light may be a little to the side. If the light is near another lens, try Switch camera.");
     state.fingerSince = null; state.collectFrom = null; state.channel = null; state.perSecond = [];
     setProgress(0); setQuality(null); return;
   }
@@ -92,6 +159,7 @@ function onFrame(frame) {
       source.lockExposure().then((ok) => { $("detail-exposure").textContent = ok ? "held" : "automatic (this browser cannot hold it)"; });
     }
   }
+  if (frame.rSpread !== undefined && frame.rSpread / frame.r > 0.25) setGuide("Partly covered. Slide your fingertip so it covers the whole lens.");
   drawTrace();
   const second = Math.floor(frame.t);
   if (second !== state.lastSecond) { state.lastSecond = second; everySecond(frame.t); }
@@ -109,8 +177,10 @@ function collected(channel, seconds) {
 
 function everySecond(now) {
   const have = now - state.collectFrom;
+  const moving = (motionThisSecond(now) ?? 0) > MOTION_LIMIT;
+  const still = "The phone is moving. Rest your hand and phone on something steady. Readings pause while it moves (in a car or while walking they will not work).";
   setProgress(Math.min(have / WINDOW, 1));
-  if (have < 10) { setGuide(`Hold still. Checking the signal (${Math.ceil(10 - have)} s)...`); return; }
+  if (have < 10) { setGuide(moving ? still : `Hold still. Checking the signal (${Math.ceil(10 - have)} s)...`); return; }
   const check = (ch) => {
     const x = collected(ch, 10);
     if (!x || x.length < 300) return null;
@@ -131,10 +201,10 @@ function everySecond(now) {
   setQuality(q);
   const weak = "Weak pulse. Press lightly (not hard), keep the hand still and rested.";
   if (have < WINDOW) {
-    setGuide(q.p >= model.threshold ? `Good signal. Keep still, about ${Math.ceil(WINDOW - have)} s to the first reading.` : weak);
+    setGuide(moving ? still : q.p >= model.threshold ? `Good signal. Keep still, about ${Math.ceil(WINDOW - have)} s to the first reading.` : weak);
     return;
   }
-  setGuide(q.p >= model.threshold ? "Good signal. The reading updates every 3 s; stop whenever you like." : weak);
+  setGuide(moving ? still : q.p >= model.threshold ? "Good signal. The reading updates every 3 s; stop whenever you like." : weak);
   if (now - state.lastReading >= STEP - 0.01) { state.lastReading = now; reading(now); }
 }
 
@@ -160,7 +230,11 @@ function reading(now) {
   const window = state.perSecond.filter((s) => s.t > now - WINDOW);
   const quality = window.length ? median(window.map((s) => s.p)) : 0;
   let r = { t: now, value: res.rate, sd: res.sd, quality, cta: res.cta, ar: res.ar, seg: res.seg };
-  if (!Number.isFinite(res.rate)) r.withheld = "the breathing signals were too irregular to count";
+  const shaken = state.motion.seconds.filter((m) => m.t > now - WINDOW);
+  const movingShare = shaken.length ? shaken.filter((m) => m.sd > MOTION_LIMIT).length / shaken.length : 0;
+  r.moving = movingShare;
+  if (movingShare > MOTION_SHARE) r.withheld = `the phone was moving for ${Math.round(100 * movingShare)}% of the last minute`;
+  else if (!Number.isFinite(res.rate)) r.withheld = "the breathing signals were too irregular to count";
   else if (quality < model.threshold) r.withheld = "the pulse signal was weak for much of the last minute";
   else r.range = rangeFor(res.rate, res.sd);
   state.latest = r;
@@ -173,6 +247,12 @@ function show(view) {
   for (const v of ["intro", "live"]) $(v).hidden = v !== view;
 }
 function setGuide(text) { $("guide").textContent = text; }
+function setMeter(frame, finger) {
+  const even = frame.rSpread === undefined ? 1 : Math.max(0, 1 - frame.rSpread / Math.max(frame.r, 1) / 0.5);
+  $("meter-red").style.width = `${Math.min(100, frame.r / 2.55).toFixed(0)}%`;
+  $("meter-even").style.width = `${(100 * even).toFixed(0)}%`;
+  $("meter").dataset.ok = finger && even > 0.5 ? "yes" : "no";
+}
 function setProgress(f) {
   const ring = $("ring-arc"), c = 2 * Math.PI * 34;
   ring.setAttribute("stroke-dasharray", `${(c * f).toFixed(1)} ${c.toFixed(1)}`);
@@ -345,6 +425,7 @@ async function main() {
   if (!canCamera) $("no-camera").hidden = false;
   $("start").addEventListener("click", () => start("camera"));
   $("example").addEventListener("click", () => start("example"));
+  $("switch").addEventListener("click", switchCamera);
   $("stop").addEventListener("click", () => {
     if (source) { finish("Stopped. The last reading stays below."); $("stop").textContent = "Start over"; }
     else { show("intro"); $("result").hidden = true; $("stop").textContent = "Stop"; }
@@ -357,6 +438,9 @@ async function main() {
   });
   document.addEventListener("visibilitychange", () => { if (document.hidden && source instanceof Camera) { finish("Paused because the page went to the background."); show("intro"); } });
   renderChecks();
+  if ("serviceWorker" in navigator && window.isSecureContext) {
+    navigator.serviceWorker.register(new URL("sw.js", import.meta.url)).catch(() => {});
+  }
   document.body.dataset.ready = "true";
 }
 main();

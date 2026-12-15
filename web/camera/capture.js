@@ -38,21 +38,70 @@ export class Camera {
 
   onFrame(fn) { this.listeners.push(fn); }
 
-  async start() {
-    this.stream = await navigator.mediaDevices.getUserMedia({
-      audio: false,
-      video: { facingMode: { ideal: "environment" }, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 } },
-    });
+  async open(deviceId) {
+    const video = deviceId
+      ? { deviceId: { exact: deviceId }, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 } }
+      : { facingMode: { ideal: "environment" }, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 } };
+    this.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video });
     this.track = this.stream.getVideoTracks()[0];
     this.video.srcObject = this.stream;
     this.video.muted = true;
     this.video.setAttribute("playsinline", "");
     await this.video.play();
     const s = this.track.getSettings ? this.track.getSettings() : {};
+    this.info.deviceId = s.deviceId || deviceId || "";
     this.info.label = this.track.label || "";
     this.info.width = s.width || this.video.videoWidth;
     this.info.height = s.height || this.video.videoHeight;
     this.info.torch = await this.setTorch(true);
+  }
+
+  close() {
+    if (this.track) this.setTorch(false).catch(() => {});
+    if (this.stream) for (const t of this.stream.getTracks()) t.stop();
+    this.stream = null; this.track = null;
+  }
+
+  /** Back cameras the browser lists (labels appear only after permission is granted). */
+  async backCameras() {
+    const all = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
+    const back = all.filter((d) => /back|rear|environment|camera2 [0-9]+, facing back/i.test(d.label));
+    return back.length ? back : all;
+  }
+
+  /**
+   * Phones with several back lenses often open one that is not next to the light.
+   * If the first camera has no light control, try the other back cameras for one that does.
+   */
+  async start(deviceId) {
+    await this.open(deviceId);
+    if (!deviceId && !this.info.torch) {
+      try {
+        const cams = (await this.backCameras()).filter((d) => d.deviceId && d.deviceId !== this.info.deviceId).slice(0, 4);
+        for (const cam of cams) {
+          this.close();
+          await this.open(cam.deviceId);
+          if (this.info.torch) break;
+        }
+      } catch { /* keep whichever camera is open */ }
+      if (!this.track) await this.open();
+    }
+    this.lightOnAt = performance.now();
+    this.running = true;
+    this.loop();
+    return this.info;
+  }
+
+  /** Switch to the next back camera; returns its info. */
+  async next() {
+    const cams = await this.backCameras();
+    if (cams.length < 2) return this.info;
+    const i = cams.findIndex((d) => d.deviceId === this.info.deviceId);
+    const cam = cams[(i + 1) % cams.length];
+    this.running = false;
+    this.close();
+    await this.open(cam.deviceId);
+    this.lightOnAt = performance.now();
     this.running = true;
     this.loop();
     return this.info;
@@ -105,9 +154,11 @@ export class Camera {
 
   loop() {
     const v = this.video;
+    const gen = this.gen = (this.gen || 0) + 1; // a camera switch starts a new loop; old ones stop
+    this.lastTime = -1;
     if (typeof v.requestVideoFrameCallback === "function") {
       const step = (now, meta) => {
-        if (!this.running) return;
+        if (!this.running || gen !== this.gen) return;
         const t = Number.isFinite(meta.mediaTime) && meta.mediaTime > 0 ? meta.mediaTime
           : Number.isFinite(meta.captureTime) ? meta.captureTime / 1000 : now / 1000;
         if (t > this.lastTime) { this.lastTime = t; this.sample(t); }
@@ -117,7 +168,7 @@ export class Camera {
     } else {
       let last = -1;
       const step = (now) => {
-        if (!this.running) return;
+        if (!this.running || gen !== this.gen) return;
         if (v.currentTime !== last) { last = v.currentTime; this.sample(now / 1000); }
         requestAnimationFrame(step);
       };
@@ -127,8 +178,7 @@ export class Camera {
 
   stop() {
     this.running = false;
-    if (this.track) { this.setTorch(false).catch(() => {}); }
-    if (this.stream) for (const t of this.stream.getTracks()) t.stop();
+    this.close();
     this.video.srcObject = null;
   }
 }
@@ -157,5 +207,6 @@ export class Playback {
     return this.info;
   }
   async lockExposure() { return false; }
+  async backCameras() { return []; }
   stop() { this.running = false; }
 }

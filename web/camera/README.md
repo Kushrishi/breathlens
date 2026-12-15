@@ -11,7 +11,8 @@ Serve this folder over HTTPS (phones only allow the camera on secure pages).
 | `range-model.json` | 90% range bins from `benchmark/camera/conformal.py` |
 | `evidence.json` | "Checked on" and "Not checked" text, written from saved results by `benchmark/camera/write_evidence.py` |
 | `example-signal.json` | stored example: BIDMC record 01 (ODC-BY 1.0) made to look like a camera (`benchmark/camera/make_example.py`) |
-| `capture.js`, `app.js` | camera, torch, exposure lock, frame averaging, page logic |
+| `capture.js`, `app.js` | camera choice and switching, torch, exposure lock, frame averaging, motion check, page logic |
+| `manifest.webmanifest`, `sw.js`, `icon-*.png` | install to the home screen and work offline |
 
 Write-up and test results: [docs/camera.md](../../docs/camera.md). Browser check:
 `python tools/check_camera.py web/camera --camera`.

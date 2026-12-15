@@ -3,7 +3,8 @@
     python tools/check_camera.py web/camera            # example only (fast)
     python tools/check_camera.py web/camera --camera   # also a fake camera fed from a video file
 
-The fake camera plays a small Y4M video whose colour follows the stored example signal
+A second page on the same fake camera receives simulated shaking (motion events);
+its readings must be withheld because the phone was moving. The fake camera plays a small Y4M video whose colour follows the stored example signal
 (with per-pixel noise so the frame mean is not stuck on whole 8-bit steps). Both runs
 must give a reading near the example's reference (about 21 to 23 breaths/min) with a
 90% range, and the page must make no request other than GET.
@@ -21,6 +22,15 @@ from pathlib import Path
 
 import numpy as np
 from playwright.sync_api import sync_playwright
+
+
+SHAKE = """
+setInterval(() => {
+  const j = () => (Math.random() - 0.5) * 3;  // about 0.9 m/s^2 SD, like a car on a road
+  window.dispatchEvent(new DeviceMotionEvent("devicemotion",
+    {accelerationIncludingGravity: {x: j(), y: 9.81 + j(), z: j()}, interval: 16}));
+}, 16);
+"""
 
 
 def write_y4m(path, values, w=160, h=120, seed=0):
@@ -88,6 +98,8 @@ def main(argv=None):
         page.wait_for_function("document.getElementById('value').textContent.includes('breaths/min')", timeout=90000)
         page.wait_for_timeout(4000)
         check_reading(page, "example", f)
+        if page.is_visible("#video"):
+            f.append("example: camera preview shown for the stored example")
         page.screenshot(path=str(args.folder.parent/"camera-check-example.png"), full_page=True)
         failures += f + ([f"example: non-GET requests {posts}"] if posts else [])
         browser.close()
@@ -104,13 +116,32 @@ def main(argv=None):
                 ctx.grant_permissions(["camera"], origin=base.rstrip("/"))
                 page = ctx.new_page()
                 f, posts = run(page, base, "index.html", 30000)
+                # A second page on the same fake camera, shaken through simulated motion events.
+                ctx2 = browser.new_context(viewport={"width": 390, "height": 844})
+                ctx2.grant_permissions(["camera"], origin=base.rstrip("/"))
+                shaken = ctx2.new_page()  # own window, so neither page is in a background tab
+                shaken.add_init_script(SHAKE)
+                f2, posts2 = run(shaken, base, "index.html", 30000)
                 page.click("#start")
+                shaken.click("#start")
+                shaken.wait_for_function("document.getElementById('guide').textContent.includes('phone is moving')",
+                                         timeout=30000)
+                if not page.is_visible("#video"):
+                    f.append("camera: preview not visible")
+                if page.is_visible("#switch"):
+                    f.append("camera: switch button shown with one camera")
                 page.wait_for_function("document.getElementById('value').textContent.includes('breaths/min')",
                                        timeout=150000)
                 page.wait_for_timeout(1000)
                 check_reading(page, "fake camera", f)
                 page.screenshot(path=str(args.folder.parent/"camera-check-live.png"), full_page=True)
-                failures += f + ([f"camera: non-GET requests {posts}"] if posts else [])
+                shaken.wait_for_function("document.getElementById('value').textContent.length > 0", timeout=60000)
+                moved = shaken.evaluate("window.__breathlens.result()")
+                if not moved or not moved["withheld"] or "moving" not in moved["withheld"]:
+                    f2.append(f"shaken camera: reading not withheld for motion: {moved}")
+                else:
+                    print("shaken camera", json.dumps(moved["withheld"]))
+                failures += f + f2 + ([f"camera: non-GET requests {posts + posts2}"] if posts or posts2 else [])
                 browser.close()
     server.shutdown()
     if failures:
