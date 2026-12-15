@@ -41,6 +41,13 @@ closer to the reference. Ranges for spontaneous breathing stay wide.
   are written by `.github/workflows/range-v3-fit.yml` and merged with this
   protocol.
 
+## Fitted models (run 49488583258)
+
+| Mode | Fit people / windows | Calibration people / windows | 90% multiplier |
+|---|---|---|---|
+| spontaneous | 177 / 22,427 | 118 / 15,983 | 3.576 |
+| ventilated | 90 / 18,327 | 60 / 11,973 | 2.358 |
+
 ## Pre-set tests on a fresh test (90% level)
 
 1. Coverage at least 85%.
