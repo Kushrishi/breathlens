@@ -1,0 +1,88 @@
+{
+ "protocol": "benchmark/learned/PROTOCOL_AF.md",
+ "modes": {
+  "spontaneous": {
+   "af": {
+    "people": 14,
+    "windows": 3461,
+    "excluded_no_neural": 0,
+    "v3_coverage": 0.7312915342386593,
+    "v3_coverage_ci": [
+     0.5683080999159009,
+     0.8823410950391717
+    ],
+    "v3_mean_half_width": 16.304925508532836,
+    "v3_share_people_at_least_80": 0.5714285714285714,
+    "v4_share_people_at_least_80": 0.6428571428571429,
+    "network_mae_person_median": 5.938642095457502,
+    "hybrid_mae_person_median": 5.314916258851371
+   },
+   "non_af": {
+    "people": 12,
+    "windows": 2287,
+    "excluded_no_neural": 0,
+    "v3_coverage": 0.915172715347617,
+    "v3_coverage_ci": [
+     0.8520720825710667,
+     0.9781545192309892
+    ],
+    "v3_mean_half_width": 5.880826996350329,
+    "v3_share_people_at_least_80": 0.8333333333333334,
+    "v4_share_people_at_least_80": 0.9166666666666666,
+    "network_mae_person_median": 1.2862796915117412,
+    "hybrid_mae_person_median": 2.6628597276833097
+   },
+   "difference": {
+    "af_minus_non_af": -0.18388118110895768,
+    "ci": [
+     -0.36439300914487543,
+     -0.01747321239108194
+    ]
+   }
+  },
+  "ventilated": {
+   "af": {
+    "people": 14,
+    "windows": 3461,
+    "excluded_no_neural": 0,
+    "v3_coverage": 0.33285177694308005,
+    "v3_coverage_ci": [
+     0.17868617770637032,
+     0.5211020465333519
+    ],
+    "v3_mean_half_width": 4.845870111967912,
+    "v3_share_people_at_least_80": 0.14285714285714285,
+    "v4_share_people_at_least_80": 0.21428571428571427,
+    "network_mae_person_median": 5.938642095457502,
+    "hybrid_mae_person_median": 5.314916258851371
+   },
+   "non_af": {
+    "people": 12,
+    "windows": 2287,
+    "excluded_no_neural": 0,
+    "v3_coverage": 0.7380848272846524,
+    "v3_coverage_ci": [
+     0.574348706928609,
+     0.8729755238495067
+    ],
+    "v3_mean_half_width": 2.808652207772596,
+    "v3_share_people_at_least_80": 0.4166666666666667,
+    "v4_share_people_at_least_80": 0.3333333333333333,
+    "network_mae_person_median": 1.2862796915117412,
+    "hybrid_mae_person_median": 2.6628597276833097
+   },
+   "difference": {
+    "af_minus_non_af": -0.40523305034157237,
+    "ci": [
+     -0.6231406806119362,
+     -0.15434333330849237
+    ]
+   }
+  }
+ },
+ "checks": {
+  "af_coverage_at_least_85": false,
+  "af_no_worse_than_non_af_by_10": false
+ },
+ "holds_in_af": false
+}
