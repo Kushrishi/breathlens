@@ -56,7 +56,7 @@ def _fetch(url, attempts=4):
 
 def pick(names, wanted):
     """Index of the first signal whose lower-case name is in wanted, else None."""
-    low = [n.strip().lower() for n in names]
+    low = [n.strip().strip(',;').lower() for n in names]  # headers write 'PPG,'
     for w in wanted:
         if w in low:
             return low.index(w)
@@ -142,6 +142,7 @@ def run(out):
             r = [] if rec is None else extract.process(rec, WINDOW, STEP)
             for w in r:
                 w['neural'] = neural.rate(w['channels'])
+                w['session'] = rid  # one recording per person
             # 10-second PPG segment hashes (int16 after per-record scaling) for the
             # overlap rule in PROTOCOL_MIMIC.md.
             x = np.nan_to_num(ppg)
@@ -171,6 +172,8 @@ def group_scores(path, mode):
     import range_v4
     from breathlens_modulation.confidence import TreeEnsemble
     d = range_v3.load_windows(path)
+    if len(d['X']) == 0:
+        raise SystemExit(f'no usable windows in {path.name}: see records.json')
     ens = TreeEnsemble(json.loads(range_v3.model_path(mode).read_text()))
     scale = ens.scale(d['X'])
     w3 = ens.quantiles['0.9']*scale

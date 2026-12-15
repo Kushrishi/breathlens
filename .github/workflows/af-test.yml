@@ -28,6 +28,19 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python benchmark/learned/af_test.py run out/af
+      - name: Show the record layout (names, rate, reason; no signal values)
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("out/af/records.json")
+          meta = json.loads(p.read_text()) if p.exists() else {"records": []}
+          for r in meta["records"]:
+              print(r["record"], r.get("fs"), r.get("signals"), r.get("usable"),
+                    r.get("reason") or r.get("error"), r.get("windows"))
+          PY
+          for f in $(find out/af/raw -name '*.hea' | sort | head -3); do echo "== $f"; cat "$f"; done
+          find out/af/raw -maxdepth 3 | head -20
       - name: Score
         run: python benchmark/learned/af_test.py score out/af --write
       - uses: actions/upload-artifact@v4

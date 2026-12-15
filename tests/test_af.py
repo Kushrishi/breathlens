@@ -16,6 +16,7 @@ def test_signal_pick():
     assert af.pick(['II', 'PLETH', 'RESP'], af.PPG_NAMES) == 1
     assert af.pick(['ecg', 'ppg', 'imp'], af.RESP_NAMES) == 2
     assert af.pick(['ecg'], af.RESP_NAMES) is None
+    assert af.pick(['PPG,', 'ECG,', 'resp,'], af.RESP_NAMES) == 2  # real MIMIC PERform header
 
 
 def test_difference_detects_a_real_gap():
