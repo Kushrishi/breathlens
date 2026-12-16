@@ -20,7 +20,7 @@ from pathlib import Path
 
 HOST = 'https://borealisdata.ca'
 DOI = 'doi:10.5683/SP2/NLB8IT'
-WANTED = re.compile(r'(^|/)\d{4}_8min_(param|signal|labels)\.csv$')
+WANTED = re.compile(r'(^|/)\d{4}_8min_(param|signal|labels)\.(csv|tab)$')
 
 
 def get(url):
@@ -44,9 +44,11 @@ def main(argv=None):
     for fid, folder, label in files:
         name = f'{folder}/{label}' if folder else label
         if WANTED.search(name):
+            # Dataverse ingests CSV as .tab; format=original returns the uploaded CSV.
             blob = get(f'{HOST}/api/access/datafile/{fid}?format=original')
-            (out/label).write_bytes(blob)
-            saved[label] = hashlib.sha256(blob).hexdigest()
+            name = re.sub(r'\.tab$', '.csv', label)
+            (out/name).write_bytes(blob)
+            saved[name] = hashlib.sha256(blob).hexdigest()
         elif label.lower().endswith('.zip'):
             blob = get(f'{HOST}/api/access/datafile/{fid}')
             with zipfile.ZipFile(io.BytesIO(blob)) as z:

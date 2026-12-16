@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [bidmc-network-rank]
-    paths: [benchmark/learned/neural.py, .github/workflows/bidmc-network-rank.yml]
+    paths: [benchmark/learned/neural.py, benchmark/learned/fetch_capnobase.py, .github/workflows/bidmc-network-rank.yml]
 
 permissions:
   contents: write
@@ -30,8 +30,10 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/bidmc"
           cd "$RUNNER_TEMP/bidmc"
-          wget -q -r -np -nH --cut-dirs=3 -R "index.html*" https://physionet.org/files/bidmc/1.0.0/bidmc_csv/
           wget -q https://physionet.org/files/bidmc/1.0.0/SHA256SUMS.txt
+          mkdir -p bidmc_csv
+          awk '{print $2}' SHA256SUMS.txt | grep -E '^bidmc_csv/bidmc_[0-9]+_(Signals|Breaths)\.csv$' \
+            | xargs -P 8 -I{} wget -q -O {} https://physionet.org/files/bidmc/1.0.0/{}
           ls bidmc_csv | wc -l
       - name: CapnoBase from Borealis
         run: python benchmark/learned/fetch_capnobase.py "$RUNNER_TEMP/capnobase"
