@@ -4,10 +4,12 @@
 import { Camera, Playback, resampleUniform, FS } from "./capture.js";
 import { modulationChannels, estimatesHybrid, windowChannels, median, FS_OUT } from "./core.js";
 import { qualityFeatures, qualityProbability } from "./quality.js";
+import { drawQr } from "./qr.js";
 
 const WINDOW = 64, SETTLE = 2, KEEP = 130, PROCESS = 120, STEP = 3;
 const MAX_LIGHT = 180, NO_FINGER_LIMIT = 30;   // seconds: the phone's light gets hot
 const MOTION_LIMIT = 0.15, MOTION_SHARE = 0.2; // m/s^2 SD within a second; share of a window
+const DONE_AFTER = 30; // seconds of readings after the first one; then the page shows a final result
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const SPEED = Math.max(1, Number(params.get("speed")) || 1); // tests play the example faster
@@ -15,7 +17,24 @@ const fmt = (v) => (Math.round(v * 10) / 10).toFixed(1);
 const whole = (v) => String(Math.round(v));
 
 let model = null, ranges = null, evidence = null;
-let source = null, state = null, pacer = null;
+let source = null, state = null, pacer = null, wakeLock = null;
+
+const ua = navigator.userAgent;
+const IOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const ANDROID = /Android/i.test(ua);
+const DESKTOP = !IOS && !ANDROID && !matchMedia("(pointer: coarse)").matches && !(navigator.maxTouchPoints > 0);
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const scrollToEl = (el) => el.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
+
+/** Write text only when it changes, so the page does not churn the DOM every frame. */
+function setText(el, text) { if (el.textContent !== text) el.textContent = text; }
+/** The one status line screen readers hear. It changes only when the state changes. */
+function announce(text) { setText($("status"), text); }
+/** A quality or motion state is announced once it has held for two seconds in a row. */
+function announceSteady(key, text) {
+  if (state.pendingKey === key) { if (state.saidKey !== key) { state.saidKey = key; announce(text); } }
+  else state.pendingKey = key;
+}
 
 async function loadModels() {
   const get = (name) => fetch(new URL(name, import.meta.url)).then((r) => { if (!r.ok) throw new Error(name); return r.json(); });
@@ -30,6 +49,7 @@ function freshState(paced) {
     paced, latest: null, done: false,
     startedAt: performance.now(), noFingerSince: performance.now(),
     motion: { samples: [], seconds: [], available: false },
+    pendingKey: null, saidKey: null, firstGiven: null, saidValue: null, saidAt: -Infinity, finished: false,
   };
 }
 
@@ -38,8 +58,10 @@ async function start(kind) {
   stop();
   const paced = kind !== "example" && $("pace").value !== "off" ? Number($("pace").value) : null;
   state = freshState(paced);
+  clearError();
   show("live");
-  $("result").hidden = true; $("paced-result").hidden = true; $("stop").textContent = "Stop";
+  resetLive();
+  scrollToEl($("live"));
   setGuide("Starting the camera...");
   try {
     if (kind === "example") {
@@ -50,6 +72,7 @@ async function start(kind) {
     } else {
       source = new Camera($("video"));
       $("live-source").textContent = "";
+      holdScreen();
       await startMotion();
     }
     source.onFrame(onFrame);
@@ -58,14 +81,14 @@ async function start(kind) {
     showCamera(info, kind);
     if (kind !== "example") source.backCameras().then((cams) => { $("switch-row").hidden = cams.length < 2; }).catch(() => {});
     if (paced) startPacer(paced);
-    setGuide(kind === "example" ? "Playing the example." : "Cover the back camera and the light with one fingertip.");
+    const first = kind === "example" ? "Playing the example."
+      : DESKTOP ? "Cover this computer's camera with one fingertip." : "Cover the back camera and the light with one fingertip.";
+    setGuide(first);
+    announce(kind === "example" ? "Playing the stored example." : "Camera on. " + first);
   } catch (error) {
+    stop();
     show("intro");
-    const msg = error && error.name === "NotAllowedError" ? "Camera permission was declined. Allow the camera for this page and try again."
-      : error && error.name === "NotFoundError" ? "No camera was found. Try the stored example instead."
-      : "The camera could not start: " + (error.message || error);
-    $("intro-error").textContent = msg;
-    $("intro-error").hidden = false;
+    showError(error);
   }
 }
 
@@ -74,13 +97,70 @@ function stop() {
   source = null;
   stopPacer();
   stopMotion();
+  releaseScreen();
   $("switch-row").hidden = true;
 }
+
+// ---------- keep the screen on while measuring ----------
+async function holdScreen() {
+  if (!("wakeLock" in navigator)) return;
+  try {
+    const lock = await navigator.wakeLock.request("screen");
+    if (source instanceof Camera) wakeLock = lock; else lock.release().catch(() => {});
+  } catch { /* not allowed here (battery saver, no user gesture): the run goes on */ }
+}
+function releaseScreen() {
+  if (wakeLock) wakeLock.release().catch(() => {});
+  wakeLock = null;
+}
+
+// ---------- camera errors, with steps to fix them ----------
+function errorAdvice(error) {
+  const name = (error && error.name) || "";
+  if (name === "NotAllowedError" || name === "SecurityError" || name === "PermissionDeniedError") {
+    return ["Camera access is blocked for this page.",
+      IOS ? "On iPhone: tap the aA button in the address bar, then Website Settings, and set Camera to Allow. If that does not help, open the Settings app, then Safari (or your browser), then Camera, and choose Allow or Ask. Then press Start again."
+        : ANDROID ? "On Android: tap the icon to the left of the address, then Permissions, and turn Camera on. If the browser itself has no camera access, open the Settings app, then Apps, your browser, Permissions, Camera. Then press Start again."
+        : "Allow the camera in this browser's site settings (usually the icon to the left of the address), then press Start again."];
+  }
+  if (name === "NotReadableError" || name === "TrackStartError" || name === "AbortError") {
+    return ["The camera is busy or could not be opened.",
+      "Close other apps or tabs that use the camera (video calls, the Camera app), then press Start again." +
+      (ANDROID ? " If it still fails, close and reopen the browser." : IOS ? " If it still fails, close and reopen Safari." : "")];
+  }
+  if (name === "NotFoundError" || name === "OverconstrainedError" || name === "DevicesNotFoundError") {
+    return ["No suitable camera was found.", "Open this page on a phone with a back camera, or try the stored example."];
+  }
+  if (name === "NotSupportedError" || name === "TypeError") {
+    return ["This browser cannot use the camera on this page.",
+      (IOS ? "Open it in Safari" : ANDROID ? "Open it in Chrome" : "Open it on a phone, in Safari on iPhone or Chrome on Android") +
+      ", and check that the address starts with https. You can also try the stored example."];
+  }
+  return ["The camera could not start" + (error && error.message ? ": " + error.message : "."),
+    "Press Start to try again, or try the stored example."];
+}
+function showError(error) {
+  const [what, fix] = errorAdvice(error);
+  const box = $("intro-error");
+  box.replaceChildren();
+  for (const [text, cls] of [[what, "error"], [fix, ""]]) {
+    const p = document.createElement("p");
+    p.textContent = text; if (cls) p.className = cls;
+    box.append(p);
+  }
+  box.hidden = false;
+}
+function clearError() { $("intro-error").hidden = true; $("intro-error").replaceChildren(); }
 
 function showCamera(info, kind) {
   $("detail-camera").textContent = info.label || "camera";
   $("detail-torch").textContent = kind === "example" ? "not used" : info.torch ? "on" : "not available for this camera in this browser";
   $("preview").hidden = kind === "example";
+  const note = $("torch-note");
+  note.hidden = kind === "example" || info.torch;
+  note.textContent = DESKTOP ? "This camera has no light. Hold your fingertip over it with a bright lamp behind your finger. A phone with its light works much better."
+    : IOS ? "The browser could not turn on the light (on iPhone it needs iOS 17.4 or later). Sit facing a bright lamp or window so light shines through your fingertip."
+    : "This browser could not turn on the light for this camera. Sit facing a bright lamp or window so light shines through your fingertip.";
 }
 
 async function switchCamera() {
@@ -92,6 +172,7 @@ async function switchCamera() {
     const paced = state.paced;
     state = freshState(paced);
     setGuide("Switched camera. Cover the lens whose preview turns evenly red.");
+    announce("Switched camera.");
   } catch (error) {
     setGuide("Could not switch camera: " + (error.message || error));
   } finally { $("switch").disabled = false; }
@@ -145,12 +226,17 @@ function onFrame(frame) {
     finish("No fingertip for 30 seconds, so the camera and light were turned off. Press Start over to try again."); return;
   }
   if (!finger) {
-    if (state.collectFrom !== null) setGuide("Finger lifted. Cover the camera and the light again to restart the minute.");
-    else setGuide("Find the lens: cover the back camera until the small preview turns evenly red. Use the main lens beside the flash and cover both. If the preview stays dark, press Switch camera below it.");
+    if (state.collectFrom !== null) {
+      setGuide("Finger lifted. Cover the camera and the light again to restart the minute.");
+      announce("Finger lifted. Cover the camera again to restart the minute.");
+      state.pendingKey = state.saidKey = null;
+    } else if (DESKTOP) setGuide("Find the lens: cover the camera until the small preview turns evenly red, with a bright lamp behind your finger.");
+    else setGuide("Find the lens: cover the back camera until the small preview turns evenly red. Use the main lens beside the flash and cover both." +
+      ($("switch-row").hidden ? "" : " If the preview stays dark, press Switch camera below it."));
     state.fingerSince = null; state.collectFrom = null; state.channel = null; state.perSecond = [];
     setProgress(0); setQuality(null); return;
   }
-  if (state.fingerSince === null) state.fingerSince = frame.t;
+  if (state.fingerSince === null) { state.fingerSince = frame.t; announce("Finger found. Hold still."); }
   if (state.collectFrom === null) {
     if (frame.t - state.fingerSince < SETTLE) { setGuide("Finger found. Hold still..."); return; }
     state.collectFrom = frame.t;
@@ -180,6 +266,7 @@ function everySecond(now) {
   const moving = (motionThisSecond(now) ?? 0) > MOTION_LIMIT;
   const still = "The phone is moving. Rest your hand and phone on something steady. Readings pause while it moves (in a car or while walking they will not work).";
   setProgress(Math.min(have / WINDOW, 1));
+  if (moving) announceSteady("moving", "The phone is moving. Rest it on something steady.");
   if (have < 10) { setGuide(moving ? still : `Hold still. Checking the signal (${Math.ceil(10 - have)} s)...`); return; }
   const check = (ch) => {
     const x = collected(ch, 10);
@@ -200,11 +287,14 @@ function everySecond(now) {
   state.perSecond.push({ t: now, p: q.p });
   setQuality(q);
   const weak = "Weak pulse. Press lightly (not hard), keep the hand still and rested.";
+  if (!moving) announceSteady(q.p >= model.threshold ? "good" : "weak", q.p >= model.threshold
+    ? (have < WINDOW ? "Good signal. Keep still." : "Good signal.") : "Weak pulse. Press lightly and keep the hand still.");
   if (have < WINDOW) {
+    if (have >= WINDOW - 30 && have < WINDOW - 29) announce("30 seconds to the first reading.");
     setGuide(moving ? still : q.p >= model.threshold ? `Good signal. Keep still, about ${Math.ceil(WINDOW - have)} s to the first reading.` : weak);
     return;
   }
-  setGuide(moving ? still : q.p >= model.threshold ? "Good signal. The reading updates every 3 s; stop whenever you like." : weak);
+  setGuide(moving ? still : q.p >= model.threshold ? "Good signal. The reading updates every 3 s. The page finishes on its own about 30 s after the first reading, or you can stop now." : weak);
   if (now - state.lastReading >= STEP - 0.01) { state.lastReading = now; reading(now); }
 }
 
@@ -240,13 +330,16 @@ function reading(now) {
   state.latest = r;
   state.readings.push(r);
   renderReading(r);
+  if (!r.withheld && state.firstGiven !== null && now - state.firstGiven >= DONE_AFTER) {
+    finish("Finished: the readings have had 30 seconds to settle. Start over for another reading.");
+  }
 }
 
 // ---------- output ----------
 function show(view) {
   for (const v of ["intro", "live"]) $(v).hidden = v !== view;
 }
-function setGuide(text) { $("guide").textContent = text; }
+function setGuide(text) { setText($("guide"), text); }
 function setMeter(frame, finger) {
   const even = frame.rSpread === undefined ? 1 : Math.max(0, 1 - frame.rSpread / Math.max(frame.r, 1) / 0.5);
   $("meter-red").style.width = `${Math.min(100, frame.r / 2.55).toFixed(0)}%`;
@@ -255,16 +348,17 @@ function setMeter(frame, finger) {
 }
 function setProgress(f) {
   const ring = $("ring-arc"), c = 2 * Math.PI * 34;
-  ring.setAttribute("stroke-dasharray", `${(c * f).toFixed(1)} ${c.toFixed(1)}`);
-  $("ring-text").textContent = f >= 1 ? "live" : `${Math.round(f * WINDOW)} s`;
+  const dash = `${(c * f).toFixed(1)} ${c.toFixed(1)}`;
+  if (ring.getAttribute("stroke-dasharray") !== dash) ring.setAttribute("stroke-dasharray", dash);
+  setText($("ring-text"), f >= 1 ? "live" : `${Math.round(f * WINDOW)} s`);
 }
 function setQuality(q) {
   const el = $("quality");
-  if (!q) { el.textContent = "Pulse: looking"; el.dataset.level = "none"; $("pulse").textContent = "--"; return; }
+  if (!q) { setText(el, "Pulse: looking"); el.dataset.level = "none"; setText($("pulse"), "--"); return; }
   const good = q.p >= model.threshold;
-  el.textContent = good ? "Pulse signal: good" : "Pulse signal: weak";
+  setText(el, good ? "Pulse signal: good" : "Pulse signal: weak");
   el.dataset.level = good ? "good" : "weak";
-  $("pulse").textContent = Number.isFinite(q.hr) ? whole(q.hr) : "--";
+  setText($("pulse"), Number.isFinite(q.hr) ? whole(q.hr) : "--");
 }
 
 function renderReading(r) {
@@ -287,6 +381,24 @@ function renderReading(r) {
       (inside ? "That is inside the range." : "That is outside the range.") +
       ` Error ${fmt(Math.abs(r.value - state.paced))} breaths/min.`;
   }
+  // Pin the latest reading in the dark panel, where the eyes already are.
+  $("band-reading").hidden = false;
+  setText($("band-value"), r.withheld ? "No reading" : `${whole(r.value)} breaths/min`);
+  setText($("band-range"), r.withheld ? `Withheld: ${r.withheld}.` : r.range ? `90% range ${whole(r.range[0])} to ${whole(r.range[1])}` : "no range");
+  if (!r.withheld) {
+    const said = whole(r.value);
+    if (state.firstGiven === null) {
+      state.firstGiven = r.t;
+      if (navigator.vibrate && !state.example) try { navigator.vibrate(60); } catch { /* not allowed */ }
+      announce(`First reading: ${said} breaths per minute` + (r.range ? `, 90% range ${whole(r.range[0])} to ${whole(r.range[1])}.` : "."));
+      state.saidValue = said; state.saidAt = r.t;
+    } else if (said !== state.saidValue && r.t - state.saidAt >= 15) {
+      announce(`Reading: ${said} breaths per minute.`);
+      state.saidValue = said; state.saidAt = r.t;
+    }
+  } else {
+    announce(`Reading withheld: ${r.withheld}.`);
+  }
   drawRates(r);
   drawChannels(r);
   drawHistory();
@@ -296,7 +408,63 @@ function finish(text) {
   stop();
   $("stop").textContent = "Start over";
   setGuide(text);
-  if (state && state.paced && state.latest && !state.latest.withheld) saveCheck(state.latest, state.paced);
+  if (!state || state.finished) return;
+  state.finished = true;
+  if (state.paced && state.latest && !state.latest.withheld) saveCheck(state.latest, state.paced);
+  if (state.latest) showFinal(state.latest, text);
+  else announce(text);
+}
+
+/** The end state: the last reading on its own, with a range bar, Share and Start over. */
+function showFinal(r, text) {
+  $("band").hidden = true; $("stop-row").hidden = true;
+  $("final").hidden = false; $("final-extra").hidden = false;
+  $("done-note").textContent = text;
+  const scale = (v) => `${(100 * Math.min(Math.max(v, 0), 40) / 40).toFixed(1)}%`;
+  $("rangebar").hidden = !r.range;
+  $("rangebar").nextElementSibling.hidden = !r.range;
+  if (r.range) {
+    $("rangebar-fill").style.left = scale(r.range[0]);
+    $("rangebar-fill").style.width = `calc(${scale(r.range[1])} - ${scale(r.range[0])})`;
+    $("rangebar-tick").style.left = scale(r.value);
+  }
+  $("share").hidden = !!r.withheld;
+  $("share-note").textContent = "";
+  scrollToEl($("result"));
+  $("final-title").focus({ preventScroll: true });
+  announce(text + " " + (r.withheld ? "No reading: " + r.withheld + "." :
+    `Your reading: ${whole(r.value)} breaths per minute` + (r.range ? `, 90% range ${whole(r.range[0])} to ${whole(r.range[1])}.` : ".")));
+}
+
+function resetLive() {
+  $("band").hidden = false; $("stop-row").hidden = false;
+  $("final").hidden = true; $("final-extra").hidden = true;
+  $("result").hidden = true; $("paced-result").hidden = true; $("band-reading").hidden = true; $("torch-note").hidden = true;
+  $("copy-out").hidden = true;
+  $("stop").textContent = "Stop";
+}
+
+function backToStart() {
+  stop();
+  show("intro");
+  resetLive();
+  announce("");
+  window.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" });
+  $("start").focus({ preventScroll: true });
+}
+
+async function share() {
+  const r = state && state.latest;
+  if (!r || r.withheld) return;
+  const text = `My breathing rate: ${whole(r.value)} breaths/min` + (r.range ? ` (90% range ${whole(r.range[0])} to ${whole(r.range[1])})` : "") +
+    ", measured from my fingertip with BreathLens. Research software, not a medical device.";
+  const url = location.origin + location.pathname;
+  if (navigator.share) {
+    try { await navigator.share({ title: "BreathLens reading", text, url }); return; }
+    catch (error) { if (error && error.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(`${text} ${url}`); $("share-note").textContent = "Copied to the clipboard."; }
+  catch { $("share-note").textContent = `${text} ${url}`; }
 }
 
 // ---------- paced-breathing check ----------
@@ -307,7 +475,7 @@ function startPacer(rate) {
   const tick = () => {
     const phase = (((performance.now() - t0) / 1000) % period) / period;
     const inhale = phase < 0.4; // breathe in for 40% of each cycle
-    $("pacer-word").textContent = inhale ? "Breathe in" : "Breathe out";
+    setText($("pacer-word"), inhale ? "Breathe in" : "Breathe out");
     const s = inhale ? phase / 0.4 : 1 - (phase - 0.4) / 0.6;
     if (!reduce) $("pacer-dot").style.transform = `scale(${(0.45 + 0.55 * (0.5 - 0.5 * Math.cos(Math.PI * s))).toFixed(3)})`;
     pacer = requestAnimationFrame(tick);
@@ -385,6 +553,9 @@ function drawRates(r) {
     ctx.fillStyle = k ? css("--accent") : css("--mark"); ctx.fill();
   }));
   if (Number.isFinite(r.value)) { ctx.fillStyle = css("--ink"); ctx.fillRect(X(r.value) - 1, 6, 2, h - 30); }
+  const list = (vals) => (vals || []).filter(Number.isFinite).map(whole).join(", ") || "none";
+  $("rates").setAttribute("aria-label", `The six estimates, in breaths/min. Counted: ${list(r.cta)}. Spectrum peak: ${list(r.ar)}.` +
+    (Number.isFinite(r.value) ? ` Their median: ${whole(r.value)}.` : "") + (r.range ? ` 90% range ${whole(r.range[0])} to ${whole(r.range[1])}.` : ""));
 }
 
 function drawChannels(r) {
@@ -406,13 +577,28 @@ function drawHistory() {
   $("history-block").hidden = rs.length < 2;
   if (rs.length < 2) return;
   const [ctx, w, h] = canvasCtx("history");
-  const t0 = rs[0].t, t1 = rs[rs.length - 1].t || t0 + 1;
-  const X = (t) => 4 + (w - 8) * (t - t0) / Math.max(t1 - t0, 1), Y = (v) => h - 4 - (h - 8) * Math.min(v, 60) / 60;
+  const t0 = rs[0].t, t1 = rs[rs.length - 1].t || t0 + 1, span = Math.max(t1 - t0, 1);
+  const top = Math.min(60, Math.max(30, 10 * Math.ceil(Math.max(...rs.map((r) => (r.range ? r.range[1] : r.value))) / 10)));
+  const L = 28, R = 40, T = 8, B = 20;
+  const X = (t) => L + (w - L - R) * (t - t0) / span, Y = (v) => h - B - (h - B - T) * Math.min(v, top) / top;
+  ctx.font = "12px Manrope, system-ui, sans-serif"; ctx.fillStyle = css("--muted");
+  ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  for (let v = 0; v <= top; v += 10) { ctx.fillText(String(v), L - 6, Y(v)); ctx.fillStyle = css("--line"); ctx.fillRect(L, Y(v), w - L - R, 1); ctx.fillStyle = css("--muted"); }
+  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "left"; ctx.fillText("0 s", L, h - 4);
+  ctx.textAlign = "right"; ctx.fillText(`${Math.round(span)} s`, w - R, h - 4);
   ctx.fillStyle = css("--band");
   rs.forEach((r) => { if (r.range) ctx.fillRect(X(r.t) - 2, Y(r.range[1]), 4, Y(r.range[0]) - Y(r.range[1])); });
   ctx.strokeStyle = css("--ink"); ctx.lineWidth = 1.5; ctx.beginPath();
   rs.forEach((r, j) => (j ? ctx.lineTo(X(r.t), Y(r.value)) : ctx.moveTo(X(r.t), Y(r.value))));
   ctx.stroke();
+  const last = rs[rs.length - 1];
+  ctx.fillStyle = css("--ink"); ctx.beginPath(); ctx.arc(X(last.t), Y(last.value), 3, 0, 2 * Math.PI); ctx.fill();
+  ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.font = "600 12px Manrope, system-ui, sans-serif";
+  ctx.fillText(whole(last.value), X(last.t) + 6, Y(last.value));
+  const vals = rs.map((r) => r.value);
+  $("history").setAttribute("aria-label", `${rs.length} readings over ${Math.round(span)} seconds, from ${whole(Math.min(...vals))} to ` +
+    `${whole(Math.max(...vals))} breaths/min. Latest ${whole(last.value)}` + (last.range ? `, 90% range ${whole(last.range[0])} to ${whole(last.range[1])}.` : "."));
 }
 
 // ---------- wiring ----------
@@ -427,16 +613,22 @@ async function main() {
   $("example").addEventListener("click", () => start("example"));
   $("switch").addEventListener("click", switchCamera);
   $("stop").addEventListener("click", () => {
-    if (source) { finish("Stopped. The last reading stays below."); $("stop").textContent = "Start over"; }
-    else { show("intro"); $("result").hidden = true; $("stop").textContent = "Stop"; }
+    if (source) finish("Stopped. This is the last reading before you stopped.");
+    else backToStart();
   });
+  $("again").addEventListener("click", backToStart);
+  $("share").addEventListener("click", share);
   $("copy").addEventListener("click", async () => {
     const m = machineResult(); if (!m) return;
     const text = JSON.stringify(m, null, 1);
     try { await navigator.clipboard.writeText(text); $("copy").textContent = "Copied"; } catch { $("copy-out").hidden = false; $("copy-out").textContent = text; }
     setTimeout(() => { $("copy").textContent = "Copy result as JSON"; }, 2000);
   });
-  document.addEventListener("visibilitychange", () => { if (document.hidden && source instanceof Camera) { finish("Paused because the page went to the background."); show("intro"); } });
+  // Leaving the page turns the camera off, but the reading so far stays on screen.
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && source instanceof Camera) finish("Stopped because the page went to the background. This is the last reading before that.");
+  });
+  if (DESKTOP) showHandoff();
   renderChecks();
   if ("serviceWorker" in navigator && window.isSecureContext) {
     navigator.serviceWorker.register(new URL("sw.js", import.meta.url)).catch(() => {});
@@ -444,6 +636,14 @@ async function main() {
   document.body.dataset.ready = "true";
 }
 main();
+
+function showHandoff() {
+  const here = location.origin + location.pathname.replace(/index\.html$/, "");
+  $("handoff-url").href = here;
+  $("handoff-url").textContent = here.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  if (drawQr($("qr"), here)) { $("qr").hidden = false; $("handoff-qr-hint").hidden = false; }
+  $("handoff").hidden = false;
+}
 
 // Exposed for the browser test.
 window.__breathlens = { state: () => state, result: machineResult };
