@@ -73,24 +73,32 @@ per-record mean: D gives 2.63 ± 2.16 (BIDMC) and 1.65 ± 2.28 (CapnoBase), with
 population SD; RRWaveNet's SD convention is not stated in the rows we read. D needs
 no training data. These rows were read from an HTML rendering of the arXiv paper.
 
-Rank on BIDMC at 64 s (per-subject mean MAE ± SD, breaths/min; the trained
-rows are from RRWaveNet's Table II, read from a PDF copy on 16 December 2026,
-leave-one-subject-out training on BIDMC itself, windows with a signal quality
-index under 0.9 removed):
+Rank on BIDMC (per-subject mean MAE ± SD, breaths/min; 64 s windows except
+the BreathLens network; the trained rows are from RRWaveNet's Table II, read
+from a PDF copy on 16 December 2026, leave-one-subject-out training on BIDMC
+itself, windows with a signal quality index under 0.9 removed):
 
-| Method | BIDMC, 64 s | Trained on BIDMC |
+| Method | BIDMC | Trained on BIDMC |
 | --- | --- | --- |
+| BreathLens network, BIDMC held out (60 s, all windows kept) | 1.23 ± 1.58 | no |
 | RRWaveNet (Osathitporn et al. 2023) | 1.66 ± 1.01 | yes |
 | RespWatch | 1.66 ± 2.80 | yes |
 | RespNet | 2.06 ± 1.25 | yes |
 | Bian et al. 2020 | 2.16 ± 1.23 | yes |
 | BreathLens D, hybrid median (all windows kept) | 2.63 ± 2.16 | no |
 
-D ranks last of these five on BIDMC. It keeps every window and needs no
-training, which narrows but does not close the gap. The BreathLens network
-was trained with BIDMC in its training set, so its BIDMC error is not
-comparable; a run that holds BIDMC out of training and reports this same
-statistic is planned before any network-versus-published claim is made.
+The BreathLens network ranks first of these six by mean and the hybrid D ranks
+last. The network row comes from a run fixed in advance
+([PROTOCOL_BIDMC_NETWORK.md](../benchmark/learned/PROTOCOL_BIDMC_NETWORK.md),
+run 49704195906, [result](../benchmark/results/learned/neural_bidmc_heldout_w60.json)):
+the shipped recipe trained on CapnoBase and the VitalDB development set only,
+scored on all 7,143 BIDMC 60 s windows. Its median per patient is 0.57 against
+1.91 for the hybrid on the same windows, better in 48 of 53 patients. Read it
+with four limits: its SD is wider than RRWaveNet's (a few patients carry large
+errors); it uses 60 s windows against 64 s; the published networks dropped
+windows with a quality index under 0.9 and this run kept all; and it is not a
+fresh test, because a single-seed version of this hold-out fixed the network's
+design.
 
 Other tools checked: NeuroKit2 0.3.0 has no function that estimates respiratory
 rate from PPG (it has ECG-derived respiration); HeartPy 1.2.7's `breathingrate`

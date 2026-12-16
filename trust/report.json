@@ -117,7 +117,7 @@
       },
       "limits": [
         "Other estimators were scored on these recordings before the hybrid was defined, so this is not a clean test",
-        "Ranks last of five on BIDMC against published trained networks (RRWaveNet 1.66 against 2.63, mean per patient, 64-second windows)"
+        "The hybrid ranks last of six on BIDMC against published trained networks and BreathLens's own network (RRWaveNet 1.66, network 1.23, hybrid 2.63, mean per patient)"
       ],
       "details": "docs/benchmark.md"
     },
@@ -405,6 +405,32 @@
         "14 and 12 patients; wide intervals"
       ],
       "details": "docs/learned.md"
+    },
+    {
+      "id": "bidmc-network-rank",
+      "question": "How does the network rank against published networks on intensive-care patients?",
+      "status": "shown",
+      "answer": "First of six on BIDMC by mean per-patient error, without ever training on BIDMC: 1.23 breaths/min against 1.66 for RRWaveNet, the best published network, which was trained on other BIDMC patients and dropped low-quality windows. Not a fresh test: an earlier version of this hold-out shaped the network's design.",
+      "measure": "mean, across patients, of each patient's mean absolute error on 60-second windows, network trained on CapnoBase and VitalDB only",
+      "unit": "breaths/min",
+      "value": {
+        "from": "benchmark/results/learned/neural_bidmc_heldout_w60.json#/result/per_patient_mae/neural/mean",
+        "shown": 1.23,
+        "digits": 2
+      },
+      "no_range_because": "The published rows give a mean and SD per patient, not an interval; the SD here is 1.58 breaths/min.",
+      "evidence": {
+        "level": 2,
+        "data": "BIDMC, 53 intensive-care recordings, 7,143 windows, all kept; BIDMC never used in training",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Development evidence: a single-seed version of this hold-out was used to fix the network design",
+        "60-second windows against the published 64-second rows",
+        "The published networks kept only windows with a quality index of 0.9 or more; this run kept all",
+        "Its SD (1.58) is wider than RRWaveNet's (1.01): a few patients carry large errors"
+      ],
+      "details": "docs/benchmark.md"
     }
   ]
 }
