@@ -146,7 +146,7 @@ function onFrame(frame) {
   }
   if (!finger) {
     if (state.collectFrom !== null) setGuide("Finger lifted. Cover the camera and the light again to restart the minute.");
-    else setGuide("Find the lens: cover the back camera until the small preview turns evenly red. On phones with several lenses this is usually the largest one, and the light may be a little to the side. If the light is near another lens, try Switch camera.");
+    else setGuide("Find the lens: cover the back camera until the small preview turns evenly red. Use the main lens beside the flash and cover both. If the preview stays dark, try Switch camera.");
     state.fingerSince = null; state.collectFrom = null; state.channel = null; state.perSecond = [];
     setProgress(0); setQuality(null); return;
   }
