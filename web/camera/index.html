@@ -21,6 +21,7 @@ p{margin:0 0 12px}
 a{color:var(--accent)}
 .lede{font-size:1.05rem}
 .note{color:var(--muted);font-size:.9rem}
+.lens-step{display:flow-root}.lens-map{float:right;width:56px;height:84px;margin:2px 0 6px 12px}h2.accuracy{font-size:1.2rem;margin:18px 0 4px}
 ol.steps{padding-left:1.2em;margin:14px 0}
 ol.steps li{margin:6px 0}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
@@ -83,9 +84,11 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem}
 <section id="intro">
 <ol class="steps">
 <li>Sit down. Rest your hand and the phone on a table or your knee.</li>
-<li>Cover the back camera with one fingertip, and the light too if it is close by. On phones with several lenses, use the one whose preview turns evenly red (usually the largest). Press lightly; pressing hard squeezes the blood out.</li>
+<li><div class="lens-step"><svg class="lens-map" viewBox="0 0 64 96" role="img" aria-label="Back of a phone: a fingertip covers the main camera and the flash beside it"><rect x="2" y="2" width="60" height="92" rx="10" fill="#edeee8" stroke="#55605b" stroke-width="2"/><rect x="8" y="8" width="30" height="40" rx="8" fill="#d6d8d0"/><circle cx="17" cy="18" r="6.5" fill="#16201d"/><circle cx="17" cy="38" r="5" fill="#55605b"/><circle cx="31" cy="38" r="3.5" fill="#55605b"/><circle cx="31" cy="17" r="3" fill="#f2d27a" stroke="#c0702a"/><ellipse cx="23" cy="18" rx="15" ry="11" fill="#c0702a" fill-opacity=".45" stroke="#c0702a" stroke-width="1.5"/></svg><span>Cover the main back camera, the one beside the flash, with one fingertip, and the flash too. The page picks that camera for you; if the preview is not evenly red, press Switch camera. Press lightly; pressing hard squeezes the blood out.</span></div></li>
 <li>Breathe normally and keep still for about 70 seconds. It will not work in a moving car or while walking.</li>
 </ol>
+<h2 class="accuracy">How accurate is it?</h2>
+<p class="note">With a phone camera, not yet known. No public dataset pairs phone-camera finger video with measured breathing, so the camera has only been tested in simulation. The same method, run on hospital fingertip pulse sensors, was typically within 1.9 breaths per minute for 35 surgical patients it had not seen. A published phone study found camera errors more than twice those of a fingertip sensor on the same people. To check your own reading, choose a breathing guide below and see whether its rate falls inside your range.</p>
 <div class="row">
 <button id="start" type="button">Start</button>
 <label for="pace">Breathing guide</label>

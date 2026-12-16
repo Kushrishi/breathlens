@@ -20,6 +20,23 @@ export function resampleUniform(times, values, fs = FS) {
   return out;
 }
 
+/** Lenses that are not the main camera: ultra-wide, telephoto, depth, macro, infrared. */
+const SECONDARY = /ultra|tele|depth|macro|infra|\bir\b|tof|zoom|periscope|monochrome|mono\b/i;
+export const isSecondaryLens = (label) => SECONDARY.test(label || "");
+
+/**
+ * Order back cameras so the main lens, the one beside the flash, comes first.
+ * Named secondary lenses go last. Android names cameras "camera2 N, facing back",
+ * and the lowest N is the main back camera on almost every phone.
+ */
+export function rankBackCameras(cams) {
+  const index = (d) => { const m = /camera2? ?(\d+)/i.exec(d.label || ""); return m ? Number(m[1]) : 99; };
+  return [...cams]
+    .map((d, i) => ({ d, i }))
+    .sort((a, b) => (isSecondaryLens(a.d.label) - isSecondaryLens(b.d.label)) || (index(a.d) - index(b.d)) || (a.i - b.i))
+    .map((x) => x.d);
+}
+
 export class Camera {
   constructor(video) {
     this.video = video;
@@ -62,27 +79,33 @@ export class Camera {
     this.stream = null; this.track = null;
   }
 
-  /** Back cameras the browser lists (labels appear only after permission is granted). */
+  /** Back cameras the browser lists, main lens first (labels appear only after permission is granted). */
   async backCameras() {
     const all = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
     const back = all.filter((d) => /back|rear|environment|camera2 [0-9]+, facing back/i.test(d.label));
-    return back.length ? back : all;
+    return rankBackCameras(back.length ? back : all);
   }
 
   /**
    * Phones with several back lenses often open one that is not next to the light.
-   * If the first camera has no light control, try the other back cameras for one that does.
+   * Keep the open camera only if it is the main lens with a light; otherwise try the
+   * back cameras in order (main lens first) and keep the first main lens whose light
+   * turns on, else the first camera with a light, else the main lens.
    */
   async start(deviceId) {
     await this.open(deviceId);
-    if (!deviceId && !this.info.torch) {
+    if (!deviceId && !(this.info.torch && !isSecondaryLens(this.info.label))) {
       try {
-        const cams = (await this.backCameras()).filter((d) => d.deviceId && d.deviceId !== this.info.deviceId).slice(0, 4);
+        const cams = (await this.backCameras()).filter((d) => d.deviceId).slice(0, 5);
+        let withLight = this.info.torch ? this.info.deviceId : "";
+        let chosen = "";
         for (const cam of cams) {
-          this.close();
-          await this.open(cam.deviceId);
-          if (this.info.torch) break;
+          if (cam.deviceId !== this.info.deviceId) { this.close(); await this.open(cam.deviceId); }
+          if (this.info.torch && !isSecondaryLens(this.info.label)) { chosen = cam.deviceId; break; }
+          if (this.info.torch && !withLight) withLight = cam.deviceId;
         }
+        const want = chosen || withLight || (cams[0] && cams[0].deviceId) || "";
+        if (want && want !== this.info.deviceId) { this.close(); await this.open(want); }
       } catch { /* keep whichever camera is open */ }
       if (!this.track) await this.open();
     }
