@@ -35,7 +35,14 @@ after the VitalDB errors were known. MIMIC gives a pre-set, larger test.
   `python benchmark/learned/device_rms.py WINDOWS.npz --out device_rms_mimic.json`
   per breathing mode file.
 
-## Secondary: irregular-rhythm guard
+## Secondary: irregular-rhythm guard (withdrawn after development check)
+
+**Withdrawn on 2026-12-16, before any MIMIC-III-Ext-PPG data was opened.** The
+guard failed both pass conditions on development data (below), so it is not
+scored on MIMIC in this form. A redesigned guard (for example a dedicated PPG
+AF classifier score, or a width model fitted for AF) must be built and checked
+on development data and frozen in a new section before MIMIC is opened. The
+text below is kept as the record of what was frozen.
 
 Added on 2026-12-16, still before any MIMIC-III-Ext-PPG data was downloaded,
 after the AF test (`PROTOCOL_AF.md`) showed range v3 covering 73.1% in atrial
@@ -80,9 +87,8 @@ downloaded.
   non-AF 13.2% withheld. AUROC 0.84 in both modes, so the feature does find AF
   windows, but the AF windows it lets through are as badly covered as before.
   The widened arm reaches 76.9% (spontaneous) at a mean half-width of 20.2
-  breaths per minute, too wide to be useful. The guard stays in the MIMIC test
-  as frozen, because that is the fresh check, but the expected result is a
-  failure, and the stated limit "not for irregular heart rhythm" stays in place
+  breaths per minute, too wide to be useful. The guard is therefore withdrawn (see
+  above), and the stated limit "not for irregular heart rhythm" stays in place
   whatever MIMIC shows.
 
 ## Not retested
