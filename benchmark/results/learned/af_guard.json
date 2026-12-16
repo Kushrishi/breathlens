@@ -1,0 +1,110 @@
+{
+ "feature": "ibi_cv",
+ "level": 0.9,
+ "modes": {
+  "spontaneous": {
+   "development_windows": 38410,
+   "flagged_perform_windows": 1506,
+   "multiplier": 1.5969043922692543,
+   "perform": {
+    "af": {
+     "coverage_shown": 0.7167175905718027,
+     "coverage_shown_ci": [
+      0.508792289819946,
+      0.8889409385286264
+     ],
+     "coverage_widened": 0.7694308003467206,
+     "coverage_widened_ci": [
+      0.6036839962795096,
+      0.9108047102502334
+     ],
+     "mean_half_width_widened": 20.236681577082592,
+     "people": 14,
+     "v3_coverage": 0.7312915342386593,
+     "windows": 3461,
+     "withheld_share": 0.3380525859578157,
+     "withheld_share_ci": [
+      0.174258986656152,
+      0.5122880848351359
+     ]
+    },
+    "non_af": {
+     "coverage_shown": 0.9031266017426961,
+     "coverage_shown_ci": [
+      0.8372194742237146,
+      0.9743594720496894
+     ],
+     "coverage_widened": 0.9173589855706166,
+     "coverage_widened_ci": [
+      0.8507743450126263,
+      0.9799216434855914
+     ],
+     "mean_half_width_widened": 6.248749257352937,
+     "people": 12,
+     "v3_coverage": 0.915172715347617,
+     "windows": 2287,
+     "withheld_share": 0.14691735898557062,
+     "withheld_share_ci": [
+      0.004543509303683586,
+      0.38440824379032934
+     ]
+    }
+   },
+   "perform_auroc": 0.8426019357177176,
+   "threshold": 0.2979473935999683
+  },
+  "ventilated": {
+   "development_windows": 30300,
+   "flagged_perform_windows": 1108,
+   "multiplier": 2.8080317708773417,
+   "perform": {
+    "af": {
+     "coverage_shown": 0.31047475508666167,
+     "coverage_shown_ci": [
+      0.1545990540334358,
+      0.5013619305895396
+     ],
+     "coverage_widened": 0.44091303091592027,
+     "coverage_widened_ci": [
+      0.28248146721921497,
+      0.6167018348956125
+     ],
+     "mean_half_width_widened": 7.351529915899844,
+     "people": 14,
+     "v3_coverage": 0.33285177694308005,
+     "windows": 3461,
+     "withheld_share": 0.23316960416064722,
+     "withheld_share_ci": [
+      0.11938844359474847,
+      0.3623497502262663
+     ]
+    },
+    "non_af": {
+     "coverage_shown": 0.703423967774421,
+     "coverage_shown_ci": [
+      0.5425189778667474,
+      0.8370550088545441
+     ],
+     "coverage_widened": 0.7407083515522519,
+     "coverage_widened_ci": [
+      0.5725954805078288,
+      0.872381244424621
+     ],
+     "mean_half_width_widened": 3.534469763329265,
+     "people": 12,
+     "v3_coverage": 0.7380848272846524,
+     "windows": 2287,
+     "withheld_share": 0.13161346742457367,
+     "withheld_share_ci": [
+      0.0044576372516201435,
+      0.34321499124279264
+     ]
+    }
+   },
+   "perform_auroc": 0.8426019357177176,
+   "threshold": 0.3140173953203471
+  }
+ },
+ "percentile": 95,
+ "protocol": "benchmark/learned/PROTOCOL_MIMIC.md"
+}
