@@ -3,6 +3,7 @@
 window and outputs a breathing rate (see PROTOCOL.md for the fixed design).
 
     python benchmark/learned/neural.py lodo  FEATURES_DIR             # leave-one-dataset-out
+    python benchmark/learned/neural.py heldout FEATURES_DIR --test bidmc --out r.json
     python benchmark/learned/neural.py train FEATURES_DIR --out net.pt
     python benchmark/learned/neural.py test  FEATURES_DIR/w60_vdbtest.npz --model net.pt --out r.json
 
@@ -129,6 +130,17 @@ def score(data, pred):
                 hybrid_mae_median=med('hybrid'), paired_neural_minus_hybrid=paired(recs, 'neural', 'hybrid'))
 
 
+def per_patient(data, pred):
+    """Per-patient mean absolute error, summarised as published BIDMC papers report it."""
+    recs = records(data, pred)
+    out = {}
+    for key in ('neural', 'hybrid'):
+        mae = np.array([np.mean([abs(w[key]-w['ref']) for w in ws]) for ws in recs.values()])
+        out[key] = dict(mean=float(mae.mean()), sd=float(mae.std()), median=float(np.median(mae)),
+                        per_record={r: float(m) for r, m in zip(recs, mae)})
+    return out
+
+
 def export(states, out):
     """Fold batch norm into each convolution and save float16 weights for the NumPy runtime."""
     arrays = {}
@@ -155,7 +167,8 @@ def export(states, out):
 def main(argv=None):
     import torch
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('action', choices=('lodo', 'train', 'test', 'export'))
+    p.add_argument('action', choices=('lodo', 'heldout', 'train', 'test', 'export'))
+    p.add_argument('--test', choices=TRAIN_SETS, help='heldout: the dataset left out of training')
     p.add_argument('path', type=Path)
     p.add_argument('--model', type=Path)
     p.add_argument('--out', type=Path)
@@ -174,6 +187,18 @@ def main(argv=None):
             r = result[test]
             print(f"{test}: neural {r['neural_mae_median']:.2f} hybrid {r['hybrid_mae_median']:.2f} "
                   f"paired {r['paired_neural_minus_hybrid']} ({time.time()-t0:.0f}s)", flush=True)
+    elif a.action == 'heldout':
+        parts = {n: load(a.path/f'w60_{n}.npz', n) for n in TRAIN_SETS}
+        tr = [parts[n] for n in TRAIN_SETS if n != a.test]
+        C, y = np.concatenate([d['C'] for d in tr]), np.concatenate([d['ref'] for d in tr])
+        models = [train_one(C, y, s) for s in SEEDS]
+        pred = predict(models, parts[a.test]['C'])
+        result = dict(test=a.test, trained_on=[n for n in TRAIN_SETS if n != a.test],
+                      training_windows=int(len(y)), **score(parts[a.test], pred),
+                      per_patient_mae=per_patient(parts[a.test], pred))
+        pp = result['per_patient_mae']
+        print(f"{a.test}: network {pp['neural']['mean']:.2f} +- {pp['neural']['sd']:.2f}, "
+              f"hybrid {pp['hybrid']['mean']:.2f} +- {pp['hybrid']['sd']:.2f} (mean per patient)")
     elif a.action == 'train':
         parts = [load(a.path/f'w60_{n}.npz', n) for n in TRAIN_SETS]
         C, y = np.concatenate([d['C'] for d in parts]), np.concatenate([d['ref'] for d in parts])

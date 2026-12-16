@@ -1,0 +1,74 @@
+name: BIDMC network rank
+
+# Protocol: benchmark/learned/PROTOCOL_BIDMC_NETWORK.md. Trains the frozen network
+# recipe on CapnoBase and the VitalDB development set only (no BIDMC), scores it on
+# every BIDMC 60 s window, and commits the result file to the branch that ran it.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [bidmc-network-rank]
+    paths: [benchmark/learned/neural.py, .github/workflows/bidmc-network-rank.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  rank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install . vitaldb==1.7.2
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: BIDMC from PhysioNet, checked against its SHA256SUMS
+        run: |
+          mkdir -p "$RUNNER_TEMP/bidmc"
+          cd "$RUNNER_TEMP/bidmc"
+          wget -q -r -np -nH --cut-dirs=3 -R "index.html*" https://physionet.org/files/bidmc/1.0.0/bidmc_csv/
+          wget -q https://physionet.org/files/bidmc/1.0.0/SHA256SUMS.txt
+          ls bidmc_csv | wc -l
+      - name: CapnoBase from Borealis
+        run: python benchmark/learned/fetch_capnobase.py "$RUNNER_TEMP/capnobase"
+      - name: VitalDB development cases from PhysioNet's open bucket
+        run: |
+          python - <<'PY'
+          import json, os, sys, urllib.request
+          from pathlib import Path
+          sys.path.insert(0, "benchmark/learned")
+          import heldout2
+          folder = Path(os.environ["RUNNER_TEMP"]) / "vitaldb"
+          folder.mkdir(parents=True, exist_ok=True)
+          sums_text = urllib.request.urlopen(heldout2.BASE + "SHA256SUMS.txt").read().decode()
+          (folder / "SHA256SUMS.txt").write_text(sums_text)
+          sums = {l.split()[1]: l.split()[0] for l in sums_text.splitlines() if l.strip()}
+          for cid in json.load(open("benchmark/learned/vitaldb_dev_selection.json"))["chosen"]:
+              heldout2._download(cid, folder, sums)
+          PY
+      - name: Extract 60 s windows
+        run: |
+          mkdir -p out
+          python benchmark/learned/extract.py capnobase "$RUNNER_TEMP/capnobase" out/w60_capnobase.npz --window 60
+          python benchmark/learned/extract.py bidmc "$RUNNER_TEMP/bidmc/bidmc_csv" out/w60_bidmc.npz --window 60 \
+            --sums "$RUNNER_TEMP/bidmc/SHA256SUMS.txt"
+          python benchmark/learned/extract.py vitaldb "$RUNNER_TEMP/vitaldb" out/w60_vdbdev.npz --window 60 \
+            --selection benchmark/learned/vitaldb_dev_selection.json --segments 1800,3600,5400 --step 6 \
+            --sums "$RUNNER_TEMP/vitaldb/SHA256SUMS.txt"
+      - name: Train without BIDMC and score on BIDMC
+        run: |
+          python benchmark/learned/neural.py heldout out --test bidmc \
+            --out benchmark/results/learned/neural_bidmc_heldout_w60.json
+          cp "$RUNNER_TEMP/capnobase/SOURCE.json" benchmark/results/learned/capnobase_source.json
+      - name: Commit the result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add benchmark/results/learned/neural_bidmc_heldout_w60.json benchmark/results/learned/capnobase_source.json
+          git commit -m "BIDMC network rank from run ${{ github.run_id }}"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push
