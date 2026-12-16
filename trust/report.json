@@ -116,7 +116,8 @@
         "plan_fixed_first": true
       },
       "limits": [
-        "Other estimators were scored on these recordings before the hybrid was defined, so this is not a clean test"
+        "Other estimators were scored on these recordings before the hybrid was defined, so this is not a clean test",
+        "Ranks last of five on BIDMC against published trained networks (RRWaveNet 1.66 against 2.63, mean per patient, 64-second windows)"
       ],
       "details": "docs/benchmark.md"
     },
