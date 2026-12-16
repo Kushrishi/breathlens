@@ -73,6 +73,17 @@ downloaded.
   give about ±6. With fewer than 100 AF people who have scored windows, the
   result is reported as not established. No cap on people is applied.
 * **Interval:** person bootstrap, 4,000 resamples, seed 20261216.
+* **Development check (seen data, run 49685100622, `af_guard.json`):** the
+  guard fails outcomes 1 and 3 in both modes. Spontaneous: AF coverage of shown
+  readings 71.7% (v3 unguarded 73.1%) with 33.8% of AF windows withheld;
+  non-AF people lose 14.7% of windows. Ventilated: AF 31.0% shown coverage,
+  non-AF 13.2% withheld. AUROC 0.84 in both modes, so the feature does find AF
+  windows, but the AF windows it lets through are as badly covered as before.
+  The widened arm reaches 76.9% (spontaneous) at a mean half-width of 20.2
+  breaths per minute, too wide to be useful. The guard stays in the MIMIC test
+  as frozen, because that is the fresh check, but the expected result is a
+  failure, and the stated limit "not for irregular heart rhythm" stays in place
+  whatever MIMIC shows.
 
 ## Not retested
 
