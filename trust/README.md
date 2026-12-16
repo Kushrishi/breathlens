@@ -16,6 +16,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does a range centred on the network hold for adults breathing on their own?](#range-v3-fresh) | Shown | Level 4, independent data |
 | [Is the network still more accurate for patients breathing on their own?](#neural-spontaneous) | Shown | Level 3, held-out data |
 | [Does the range still hold when the heart rhythm is irregular (atrial fibrillation)?](#range-af) | Not shown | Level 4, independent data |
+| [How does the network rank against published networks on intensive-care patients?](#bidmc-network-rank) | Shown | Level 2, development data |
 
 **Next check:** Range v3 and v4 and device-form accuracy on new MIMIC-III-Ext-PPG patients, tests fixed in advance in the MIMIC protocol, and a 40-session real-phone test of the camera page.
 
@@ -58,7 +59,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 1.83 breaths/min: median, across recordings, of each recording's mean absolute error on 64-second windows (hybrid estimator) |
 | Uncertainty | Middle half of recordings: 1.05 to 3.80 breaths/min (interquartile range of per-recording errors) |
 | Checked on | Level 2 of 5, development data (real data used while building or tuning the method): BIDMC, 53 intensive-care recordings with breaths marked by two annotators. Plan fixed before the result was seen. |
-| Does not show | Other estimators were scored on these recordings before the hybrid was defined, so this is not a clean test. Ranks last of five on BIDMC against published trained networks (RRWaveNet 1.66 against 2.63, mean per patient, 64-second windows). |
+| Does not show | Other estimators were scored on these recordings before the hybrid was defined, so this is not a clean test. The hybrid ranks last of six on BIDMC against published trained networks and BreathLens's own network (RRWaveNet 1.66, network 1.23, hybrid 2.63, mean per patient). |
 | Details | [docs/benchmark.md](../docs/benchmark.md) |
 
 <a id="hybrid-vs-default"></a>
@@ -158,6 +159,20 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): MIMIC PERform AF (open): 14 ICU patients in AF and 12 not, bedside-monitor PPG and impedance breathing. Plan fixed before the result was seen. |
 | Does not show | Groups differ in more than heart rhythm; all are ICU patients. Reference counted automatically from impedance breathing. 14 and 12 patients; wide intervals. |
 | Details | [docs/learned.md](../docs/learned.md) |
+
+<a id="bidmc-network-rank"></a>
+
+## How does the network rank against published networks on intensive-care patients?
+
+**Shown.** First of six on BIDMC by mean per-patient error, without ever training on BIDMC: 1.23 breaths/min against 1.66 for RRWaveNet, the best published network, which was trained on other BIDMC patients and dropped low-quality windows. Not a fresh test: an earlier version of this hold-out shaped the network's design.
+
+| | |
+| --- | --- |
+| Number | 1.23 breaths/min: mean, across patients, of each patient's mean absolute error on 60-second windows, network trained on CapnoBase and VitalDB only |
+| Uncertainty | None given: The published rows give a mean and SD per patient, not an interval; the SD here is 1.58 breaths/min. |
+| Checked on | Level 2 of 5, development data (real data used while building or tuning the method): BIDMC, 53 intensive-care recordings, 7,143 windows, all kept; BIDMC never used in training. Plan fixed before the result was seen. |
+| Does not show | Development evidence: a single-seed version of this hold-out was used to fix the network design. 60-second windows against the published 64-second rows. The published networks kept only windows with a quality index of 0.9 or more; this run kept all. Its SD (1.58) is wider than RRWaveNet's (1.01): a few patients carry large errors. |
+| Details | [docs/benchmark.md](../docs/benchmark.md) |
 
 ## Evidence levels
 
