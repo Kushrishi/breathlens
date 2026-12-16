@@ -73,6 +73,25 @@ per-record mean: D gives 2.63 ± 2.16 (BIDMC) and 1.65 ± 2.28 (CapnoBase), with
 population SD; RRWaveNet's SD convention is not stated in the rows we read. D needs
 no training data. These rows were read from an HTML rendering of the arXiv paper.
 
+Rank on BIDMC at 64 s (per-subject mean MAE ± SD, breaths/min; the trained
+rows are from RRWaveNet's Table II, read from a PDF copy on 16 December 2026,
+leave-one-subject-out training on BIDMC itself, windows with a signal quality
+index under 0.9 removed):
+
+| Method | BIDMC, 64 s | Trained on BIDMC |
+| --- | --- | --- |
+| RRWaveNet (Osathitporn et al. 2023) | 1.66 ± 1.01 | yes |
+| RespWatch | 1.66 ± 2.80 | yes |
+| RespNet | 2.06 ± 1.25 | yes |
+| Bian et al. 2020 | 2.16 ± 1.23 | yes |
+| BreathLens D, hybrid median (all windows kept) | 2.63 ± 2.16 | no |
+
+D ranks last of these five on BIDMC. It keeps every window and needs no
+training, which narrows but does not close the gap. The BreathLens network
+was trained with BIDMC in its training set, so its BIDMC error is not
+comparable; a run that holds BIDMC out of training and reports this same
+statistic is planned before any network-versus-published claim is made.
+
 Other tools checked: NeuroKit2 0.3.0 has no function that estimates respiratory
 rate from PPG (it has ECG-derived respiration); HeartPy 1.2.7's `breathingrate`
 was run on the same windows and is in the tables. RRest (MATLAB) implements
