@@ -196,6 +196,32 @@ that reader fix ([#46](https://github.com/Kushrishi/breathlens/pull/46)) changed
 no scoring. Full numbers:
 [af_summary.json](../benchmark/results/learned/af_summary.json).
 
+## Published comparables: none found for the range
+
+No published method that we found gives a PPG breathing-rate range and reports
+how often it contains the reference rate, so the range has no head-to-head
+ranking. Search on 16 December 2026 (web search; PubMed Central and arXiv pages
+read): "photoplethysmography respiratory rate prediction interval uncertainty
+coverage conformal", "PPG respiratory rate estimation uncertainty
+quantification Bayesian deep learning confidence interval", and "respiratory
+rate estimation uncertainty PPG probabilistic calibration". Closest work found:
+
+* Rathore et al. 2023, Sensors 23(3):1599, doi 10.3390/s23031599: breathing
+  rate with Monte Carlo dropout uncertainty, used to reject windows (3.7%
+  rejected, error 8% lower). Inputs are ECG and accelerometer signals, not
+  PPG, and no coverage is reported.
+* Aaron et al. 2026 preprint, doi 10.20944/preprints202611.1249.v1: a
+  confidence score for PPG breathing rate, scored by ranking, not coverage.
+* Bench et al. 2026, Machine Learning: Health 2(1):015011, doi
+  10.1088/3049-477X/ae4c8e, and Bench et al. arXiv 2505.11412: interval
+  coverage for PPG blood pressure, not breathing rate.
+* arXiv 2612.08719: person-based conformal intervals for wrist-PPG heart rate,
+  the nearest method, on a different quantity.
+
+The accuracy of the centre value is ranked against published methods in
+[benchmark.md](benchmark.md). If a breathing-rate interval with reported
+coverage appears, it is added here and ranked on the same data.
+
 ## Limits
 
 - Coverage is an average over windows, not a promise for each patient. On the
