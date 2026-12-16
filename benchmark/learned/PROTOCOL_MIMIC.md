@@ -107,3 +107,6 @@ numbers, not devices.
 MIMIC PERform AF (`PROTOCOL_AF.md`) also comes from MIMIC-III waveforms. Before
 MIMIC-III-Ext-PPG is scored, records that match an AF-test record by subject ID
 or by 10-second PPG segment hash (`af_records.json`) are removed and counted.
+The same rule applies to the MIMIC PERform training and testing adults
+(`PROTOCOL_PERFORM.md`, `perform_records.json`), added on 2026-12-16 before
+any data of either set was opened.
