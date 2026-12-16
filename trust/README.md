@@ -58,7 +58,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 1.83 breaths/min: median, across recordings, of each recording's mean absolute error on 64-second windows (hybrid estimator) |
 | Uncertainty | Middle half of recordings: 1.05 to 3.80 breaths/min (interquartile range of per-recording errors) |
 | Checked on | Level 2 of 5, development data (real data used while building or tuning the method): BIDMC, 53 intensive-care recordings with breaths marked by two annotators. Plan fixed before the result was seen. |
-| Does not show | Other estimators were scored on these recordings before the hybrid was defined, so this is not a clean test. |
+| Does not show | Other estimators were scored on these recordings before the hybrid was defined, so this is not a clean test. Ranks last of five on BIDMC against published trained networks (RRWaveNet 1.66 against 2.63, mean per patient, 64-second windows). |
 | Details | [docs/benchmark.md](../docs/benchmark.md) |
 
 <a id="hybrid-vs-default"></a>
