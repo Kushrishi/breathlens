@@ -56,7 +56,7 @@ async function start(kind) {
     const info = await source.start();
     $("detail-camera").textContent = info.label || "camera";
     showCamera(info, kind);
-    if (kind !== "example") source.backCameras().then((cams) => { $("switch").hidden = cams.length < 2; }).catch(() => {});
+    if (kind !== "example") source.backCameras().then((cams) => { $("switch-row").hidden = cams.length < 2; }).catch(() => {});
     if (paced) startPacer(paced);
     setGuide(kind === "example" ? "Playing the example." : "Cover the back camera and the light with one fingertip.");
   } catch (error) {
@@ -74,7 +74,7 @@ function stop() {
   source = null;
   stopPacer();
   stopMotion();
-  $("switch").hidden = true;
+  $("switch-row").hidden = true;
 }
 
 function showCamera(info, kind) {
@@ -146,7 +146,7 @@ function onFrame(frame) {
   }
   if (!finger) {
     if (state.collectFrom !== null) setGuide("Finger lifted. Cover the camera and the light again to restart the minute.");
-    else setGuide("Find the lens: cover the back camera until the small preview turns evenly red. Use the main lens beside the flash and cover both. If the preview stays dark, try Switch camera.");
+    else setGuide("Find the lens: cover the back camera until the small preview turns evenly red. Use the main lens beside the flash and cover both. If the preview stays dark, press Switch camera below it.");
     state.fingerSince = null; state.collectFrom = null; state.channel = null; state.perSecond = [];
     setProgress(0); setQuality(null); return;
   }
