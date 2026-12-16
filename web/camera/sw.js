@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Keeps the page usable offline once installed. Network first, so updates arrive when online.
-const CACHE = "breathlens-camera-v4";
-const FILES = ["./index.html", "./app.js", "./capture.js", "./core.js", "./filters.js", "./quality.js",
+const CACHE = "breathlens-camera-v5";
+const FILES = ["./index.html", "./app.js", "./capture.js", "./core.js", "./filters.js", "./quality.js", "./qr.js",
   "./quality-model.json", "./range-model.json", "./evidence.json", "./example-signal.json",
   "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));

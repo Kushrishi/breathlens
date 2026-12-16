@@ -125,6 +125,55 @@ def read_ppg(blob,column):
     return np.asarray(values),column
 
 
+TIME_COLUMNS=('seconds','time','time [s]','t','time_s','timestamp')
+
+
+def sampling_rate_from_time(blob):
+    """Sampling rate implied by a time column in seconds (median step of the first rows), or None."""
+    with io.StringIO(blob.decode('utf-8-sig'),newline='') as handle:
+        reader=csv.reader(handle)
+        header=[n.strip().lower() for n in next(reader,[])]
+        index=next((i for i,n in enumerate(header) if n in TIME_COLUMNS),None)
+        if index is None:return None
+        times=[]
+        for row in reader:
+            if len(times)>=501:break
+            try:times.append(float(row[index]))
+            except (ValueError,IndexError):return None
+    steps=np.diff(np.asarray(times))
+    steps=steps[np.isfinite(steps)&(steps>0)]
+    if len(steps)<20:return None
+    return float(1/np.median(steps))
+
+
+def summary_table(result):
+    """A short plain-text table of the per-minute results, for the terminal."""
+    blocks=result['intervals']
+    hybrid='neural' in result['source']
+    fmt=lambda v:'-' if v is None else f'{v:.1f}'
+    head=['Minute','Median','Agreement']+(['90% range','Neural'] if hybrid else [])+(['Reference'] if any(b['ref'] is not None for b in blocks) else [])
+    rows=[]
+    for i,b in enumerate(blocks):
+        row=[str(i+1),fmt(b['rates'][3]),fmt(b['rates'][4])]
+        if hybrid:
+            r=b.get('range')
+            row+=[f"{r['low']:.1f} to {r['high']:.1f}" if r else '-',fmt(b.get('neural'))]
+        if len(head)>len(row):row.append(fmt(b['ref']))
+        rows.append(row)
+    widths=[max(len(r[k]) for r in [head,*rows]) for k in range(len(head))]
+    line=lambda r:'  '.join(c.rjust(w) if k else c.ljust(w) for k,(c,w) in enumerate(zip(r,widths)))
+    given=sum(b['rates'][4] is not None for b in blocks)
+    return '\n'.join([line(head),*map(line,rows),f'{len(blocks)} minutes, breaths/min. Agreement given in {given} of {len(blocks)}; "-" means withheld.'])
+
+
+def package_version():
+    try:
+        from importlib.metadata import version
+        return version('breathlens-modulation')
+    except Exception:
+        return 'unknown'
+
+
 ESTIMATORS={'count-advanced':estimates,'plateau':plateau.estimates_plateau,'hybrid':spectral.estimates_hybrid}
 ESTIMATOR_NAMES={'plateau':plateau.NAME,'hybrid':spectral.NAME}
 
@@ -139,8 +188,9 @@ def render(record):
 
 
 def main(argv=None):
-    p=argparse.ArgumentParser(description=__doc__)
-    sub=p.add_subparsers(dest='action',required=True)
+    p=argparse.ArgumentParser(prog='breathlens-modulation',description=__doc__)
+    p.add_argument('--version',action='version',version=f'%(prog)s {package_version()}')
+    sub=p.add_subparsers(dest='action')
     demo=sub.add_parser('demo',help='Generate an analytic modulation recording')
     demo.add_argument('--minutes',type=int,default=8)
     inp=sub.add_parser('inspect',help='Inspect an existing 4 Hz three-channel CSV')
@@ -155,6 +205,9 @@ def main(argv=None):
         s.add_argument('--merge-plateaus',action='store_true',help='Same as --estimator plateau')
         s.add_argument('--out',type=Path,required=True,help='New directory for the offline view and machine-readable data')
     args=p.parse_args(argv)
+    if args.action is None:
+        p.print_help(sys.stderr)
+        p.exit(2)
     try:
         if args.out.exists():raise ValueError('Choose a new output directory.')
         if args.merge_plateaus:
@@ -170,6 +223,10 @@ def main(argv=None):
             if not (math.isfinite(args.fs) and args.fs>0):raise ValueError('Give a positive --fs.')
             blob=args.csv.read_bytes()
             signal,column=read_ppg(blob,args.column)
+            implied=sampling_rate_from_time(blob)
+            if implied is not None and abs(implied-args.fs)>0.02*args.fs:
+                print(f'Warning: the time column steps at about {implied:.4g} Hz, but --fs is {args.fs:g}. '
+                      'A wrong --fs gives plausible-looking but wrong rates; check it.',file=sys.stderr)
             t,x,beats=ppg.modulation_channels(signal,args.fs)
             minutes=x.shape[1]//SAMPLES
             if minutes<1:raise ValueError('The PPG must contain at least one complete minute.')
@@ -219,3 +276,5 @@ def main(argv=None):
     except (ValueError,OSError,csv.Error) as exc:
         p.exit(2,f'Could not build view. {exc}\n')
     print(args.out/'index.html')
+    print()
+    print(summary_table(json.loads(body)))

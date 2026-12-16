@@ -6,7 +6,7 @@
 <title>BreathLens: breathing rate from your PPG recording</title>
 <meta name="description" content="Estimate breathing rate from a fingertip pulse recording, minute by minute, in your browser. Your file is not uploaded.">
 <style>
-:root{--paper:#f7f6f2;--panel:#edeee8;--ink:#16201d;--muted:#55605b;--accent:#1f5c4f;--mark:#c0702a;--line:#d6d8d0}
+:root{--paper:#f7f6f2;--panel:#edeee8;--ink:#16201d;--muted:#55605b;--accent:#1f5c4f;--mark:#c0702a;--mark-text:#9a5517;--line:#d6d8d0}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Manrope,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1080px;margin:0 auto;padding:40px 20px 80px}
@@ -28,10 +28,22 @@ button:disabled{opacity:.5;cursor:default}
 #status.error{color:#9b2c1f;font-weight:600}
 table{border-collapse:collapse;font-size:.9rem;background:#fff;border:1px solid var(--line);min-width:420px}
 th,td{text-align:left;padding:6px 12px;border-bottom:1px solid var(--line)}
-th{background:var(--panel);font-weight:600}
+th{background:var(--panel);font-weight:600;white-space:nowrap}
 td.num{text-align:right;font-variant-numeric:tabular-nums}
-td.off{color:var(--mark);font-weight:600}
-.wrap{overflow-x:auto}
+td.off{color:var(--mark-text);font-weight:600}
+.wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;border-radius:6px}
+.wrap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+th:first-child,td:first-child{position:sticky;left:0;background:#fff}
+th:first-child{background:var(--panel)}
+.scroll-hint{display:none;font-size:.85rem;color:var(--muted);margin:4px 0 0}
+@media (max-width:760px){.scroll-hint{display:block}}
+#results{scroll-margin-top:16px}
+.headline{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:8px 0 16px;max-width:640px}
+.headline:focus{outline:none}
+.headline .big{font:400 2.6rem/1.05 "Instrument Serif",Georgia,serif}
+.headline .sub{font-weight:600;color:var(--accent);margin-top:4px}
+.headline p{margin:8px 0 0;color:var(--muted);font-size:.92rem}
+progress{width:220px;max-width:100%;height:10px;accent-color:var(--accent)}
 iframe{width:100%;height:860px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:12px}
 details{margin-top:14px}
 summary{cursor:pointer;font-weight:600}
@@ -59,6 +71,7 @@ a{color:var(--accent)}
 <button id="run" type="button" disabled>Estimate</button>
 <button id="example" type="button" class="secondary" disabled>Try a public recording</button>
 <span id="status" role="status" aria-live="polite">Loading Python in the browser (about 30 MB the first time)...</span>
+<progress id="progress" max="4" value="0" aria-label="Loading Python"></progress>
 </div>
 <details>
 <summary>File format</summary>
@@ -72,8 +85,14 @@ a{color:var(--accent)}
 
 <section id="results" hidden aria-labelledby="results-title">
 <h2 id="results-title">Breathing rate per minute</h2>
+<div id="headline" class="headline" tabindex="-1">
+<div id="headline-value" class="big"></div>
+<div id="headline-range" class="sub"></div>
+<p id="headline-note"></p>
+</div>
 <p id="summary"></p>
-<div class="wrap"><table><thead id="thead"></thead><tbody id="rates"></tbody></table></div>
+<div class="wrap" role="region" aria-labelledby="results-title" tabindex="0"><table><thead id="thead"></thead><tbody id="rates"></tbody></table></div>
+<p class="scroll-hint">Scroll the table sideways for more columns.</p>
 <h2>Why each minute got its estimate</h2>
 <p>Three breathing signals are taken from the pulse: the baseline, the pulse height and the beat-to-beat timing. Select a minute to see each signal and its rate.</p>
 <div class="actions">
@@ -85,7 +104,39 @@ a{color:var(--accent)}
 
 <footer>Method: Count Advanced from Charlton and colleagues' RRest, checked against RRest's own code; the hybrid adds autoregressive spectra, a learned range for each minute and a small neural network (BIDMC record 01 was among the network's training data). Public example: BIDMC PPG and Respiration Dataset, record 01 (PhysioNet, ODC-BY 1.0). <a href="https://github.com/Kushrishi/breathlens">Source</a> · GPL-3.0-or-later.</footer>
 </main>
-<script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+<script id="worker-src" type="text/plain">
+// Python runs here, off the page's main thread, so the page stays responsive while it works.
+const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
+let pyodide = null;
+const step = (n, text) => postMessage({type: "progress", step: n, text});
+self.onmessage = async (e) => {
+  const m = e.data;
+  if (m.type === "boot") {
+    try {
+      step(1, "Loading Python in the browser (about 30 MB the first time)...");
+      const {loadPyodide} = await import(PYODIDE + "pyodide.mjs");
+      pyodide = await loadPyodide({indexURL: PYODIDE});
+      step(2, "Loading NumPy and SciPy...");
+      await pyodide.loadPackage(["micropip", "numpy", "scipy"]);
+      step(3, "Installing BreathLens...");
+      await pyodide.pyimport("micropip").install.callKwargs(m.wheel, {deps: false});
+      pyodide.runPython(m.glue);
+      pyodide.FS.mkdirTree("/work");
+      postMessage({type: "ready"});
+    } catch (error) {
+      postMessage({type: "boot-error", message: String(error && error.message || error)});
+    }
+  } else if (m.type === "run") {
+    try {
+      pyodide.FS.writeFile("/work/input.csv", m.bytes);
+      const out = pyodide.globals.get("run")(m.fs, m.column, m.estimator, m.name, m.refs);
+      postMessage({type: "result", json: out});
+    } catch (error) {
+      postMessage({type: "run-error", message: String(error && error.message || error)});
+    }
+  }
+};
+</script>
 <script>
 "use strict";
 const WHEEL = "breathlens_modulation-0.2.0rc1-py3-none-any.whl";
@@ -140,18 +191,38 @@ def run(fs, column, estimator, name, refs_json):
 `;
 
 let pyodide = null, bytes = null, reference = null, fileName = "recording.csv";
-async function boot() {
+let worker = null, pending = null;
+function boot() {
   try {
-    pyodide = await loadPyodide();
-    await pyodide.loadPackage(["micropip", "numpy", "scipy"]);
-    await pyodide.pyimport("micropip").install.callKwargs(new URL(WHEEL, HERE).href, {deps: false});
-    pyodide.runPython(GLUE);
-    pyodide.FS.mkdirTree("/work");
-    $("example").disabled = false;
-    status("Ready. Choose a file or try the public recording.");
+    const src = new Blob([$("worker-src").textContent], {type: "text/javascript"});
+    worker = new Worker(URL.createObjectURL(src), {type: "module"});
   } catch (error) {
     status("Python could not load in this browser: " + error.message, true);
+    $("progress").hidden = true;
+    return;
   }
+  worker.onmessage = (e) => {
+    const m = e.data;
+    if (m.type === "progress") { $("progress").value = m.step; status(m.text); }
+    else if (m.type === "ready") {
+      pyodide = true;
+      $("progress").value = 4; $("progress").hidden = true;
+      $("example").disabled = false;
+      if (bytes) $("run").disabled = false;
+      status("Ready. Choose a file or try the public recording.");
+    } else if (m.type === "boot-error") {
+      $("progress").hidden = true;
+      status("Python could not load in this browser: " + m.message, true);
+    } else if (pending) {
+      const done = pending; pending = null;
+      if (m.type === "result") done.resolve(m.json); else done.reject(new Error(m.message));
+    }
+  };
+  worker.onerror = (e) => { $("progress").hidden = true; status("Python could not load in this browser: " + (e.message || "worker failed"), true); };
+  worker.postMessage({type: "boot", wheel: new URL(WHEEL, HERE).href, glue: GLUE});
+}
+function runInWorker(args) {
+  return new Promise((resolve, reject) => { pending = {resolve, reject}; worker.postMessage({type: "run", ...args}); });
 }
 
 function prepare(data) {
@@ -182,11 +253,11 @@ async function estimate() {
   if (!(fs > 0)) { status("Enter the sampling rate in Hz.", true); return; }
   $("run").disabled = $("example").disabled = true;
   $("results").hidden = true;
-  status("Estimating...");
-  await new Promise((r) => setTimeout(r, 30));
+  status("Estimating... this takes a few seconds on a computer and longer on a phone.");
   try {
-    pyodide.FS.writeFile("/work/input.csv", bytes);
-    show(JSON.parse(pyodide.globals.get("run")(fs, $("column").value, $("estimator").value, fileName, JSON.stringify(reference))));
+    const json = await runInWorker({bytes: bytes.slice(), fs, column: $("column").value, estimator: $("estimator").value,
+      name: fileName, refs: JSON.stringify(reference)});
+    show(JSON.parse(json));
     status("Done. Nothing left this browser.");
   } catch (error) {
     const lines = String(error.message || error).trim().split("\n");
@@ -226,8 +297,30 @@ function show(r) {
     if (old.startsWith("blob:")) URL.revokeObjectURL(old);
     $(id).href = URL.createObjectURL(new Blob([content], {type}));
   }
+  headline(r, medName);
   $("results").hidden = false;
-  $("results").scrollIntoView({behavior: "smooth", block: "start"});
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("results").scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+  $("headline").focus({preventScroll: true});
+}
+
+// One number first: the median of the minute readings, and how far the minutes spread.
+function headline(r, medName) {
+  const vals = r.minutes.map((m) => m.rates[3]).filter((v) => v !== null && v !== undefined).sort((a, b) => a - b);
+  if (!vals.length) {
+    $("headline-value").textContent = "No reading";
+    $("headline-range").textContent = "Every minute was withheld.";
+    $("headline-note").textContent = "See the table for why.";
+    return;
+  }
+  const mid = vals.length / 2, med = vals.length % 2 ? vals[Math.floor(mid)] : (vals[mid - 1] + vals[mid]) / 2;
+  $("headline-value").textContent = `${med.toFixed(1)} breaths/min`;
+  $("headline-range").textContent = vals.length > 1
+    ? `Minutes ranged from ${vals[0].toFixed(1)} to ${vals[vals.length - 1].toFixed(1)}`
+    : "One minute with a reading";
+  const ranges = r.minutes.filter((m) => m.range);
+  $("headline-note").textContent = `The middle of ${vals.length} minute readings (${medName.toLowerCase()} column), not a reading of its own.` +
+    (ranges.length ? " Each minute's 90% range is in the table." : "");
 }
 
 // The review frame reports its height; grow the frame to fit (bounded).

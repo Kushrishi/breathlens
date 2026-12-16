@@ -19,3 +19,9 @@ packages = ["breathlens_modulation"]
 package-dir = {"" = "src"}
 [tool.setuptools.package-data]
 breathlens_modulation = ["assets/overview.css","assets/overview.js","assets/lab.html","assets/lab.js","assets/lab.css","assets/confidence_model.json","assets/neural_rate.npz"]
+[tool.ruff]
+target-version = "py311"
+extend-exclude = ["benchmark", "build", "examples"]
+[tool.ruff.lint]
+# Errors only (undefined names, unused imports, syntax). The research code keeps its compact style, so no formatting rules yet.
+select = ["F", "E9"]
