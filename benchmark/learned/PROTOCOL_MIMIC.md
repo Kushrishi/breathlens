@@ -35,6 +35,41 @@ after the VitalDB errors were known. MIMIC gives a pre-set, larger test.
   `python benchmark/learned/device_rms.py WINDOWS.npz --out device_rms_mimic.json`
   per breathing mode file.
 
+## Secondary: published same-data comparator
+
+Added on 2026-12-16, before any MIMIC-III-Ext-PPG data was downloaded.
+
+Moulaeifard, Aston, Charlton and Strodthoff (2026), "Deriving Health Metrics
+from the Photoplethysmogram: Benchmarks and Insights from MIMIC-III-Ext-PPG"
+(arXiv 2603.21832; code github.com/AI4HealthUOL/MIMIC-III-Ext-PPG_benchmarking)
+report respiratory rate on this dataset from 30-second, 125 Hz PPG segments.
+Their best model, XResNet1d101 trained on folds 1 to 7 (fold 8 validation),
+reached a mean absolute error of **2.97 breaths/min** on test folds 9 and 10
+(LeNet1D 4.53, median baseline 5.34). This is the best published number on the
+same data, so it is the bar.
+
+* **Test set:** every segment in the dataset's folds 9 and 10 with a
+  respiratory-rate label, the label used as the dataset gives it. Segments
+  removed by the AF-overlap rule below are counted.
+* **Input:** the network takes 60 seconds. A test segment is scored with the
+  60-second window made of it and the next segment of the same record when the
+  two are contiguous, else the previous one when contiguous. A segment with
+  neither has no estimate; it is counted, not scored. The window's estimate is
+  compared with the test segment's own label.
+* **Measure:** mean absolute error over scored segments, network estimate.
+  Interval: person bootstrap, 4,000 resamples.
+* **Primary:** the network beats the published figure only if the upper end of
+  its 95% interval is below 2.97, **and** at least 90% of test segments were
+  scored. Above 2.97 for the whole interval: behind. Otherwise not established.
+  If fewer than 90% of segments can be scored, the comparison is reported as not
+  like-for-like and no rank is claimed.
+* **Secondary:** the hybrid median of six rates on each 30-second segment
+  alone (no neighbour needed), same measure; network error per person.
+* **Not like-for-like, stated with the result:** their model was trained on this
+  dataset's folds 1 to 7; ours was not trained on MIMIC at all. Their figure is a
+  fixed published number, not paired on the same predictions, so the interval
+  is ours alone. A 60-second window around a 30-second label can only add error.
+
 ## Secondary: irregular-rhythm guard (withdrawn after development check)
 
 **Withdrawn on 2026-12-16, before any MIMIC-III-Ext-PPG data was opened.** The
