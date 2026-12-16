@@ -16,7 +16,7 @@ surgery or Auricle rest.
 ## Data
 
 MIMIC PERform Training Dataset and MIMIC PERform Testing Dataset (Charlton et
-al., Zenodo 6807403, CC BY 4.0; from the MIMIC-III Waveform Database): each has
+al., Zenodo 6950488, CC BY 4.0; from the MIMIC-III Waveform Database): each has
 10-minute recordings of PPG, ECG and impedance respiration at 125 Hz for 100
 adults and 100 neonates. **Adults only** (`mimic_perform_train_a_wfdb.zip`,
 `mimic_perform_test_a_wfdb.zip`): the estimators were never built for neonatal
@@ -33,6 +33,12 @@ breathing rates. The SHA-256 of each zip is recorded.
   sets: a person in both is scored once, in the training set.
 * The two sets are pooled for the pre-set tests (up to 200 adults); each set is
   also reported on its own.
+
+**Source correction (2026-12-16, before any data was read):** the first run
+asked Zenodo record 6807403 (the AF set's record) for these files and got
+"not found"; nothing was downloaded. The training and testing zips are in
+record 6950488, an earlier version of the same MIMIC PERform record, as linked
+from the dataset documentation. Only the download address changed.
 
 ## Pre-set tests
 

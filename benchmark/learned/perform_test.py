@@ -4,7 +4,7 @@
     python benchmark/learned/perform_test.py run out/perform     # in Actions
     python benchmark/learned/perform_test.py score out/perform --write
 
-MIMIC PERform Training and Testing Datasets (Charlton et al., Zenodo 6807403,
+MIMIC PERform Training and Testing Datasets (Charlton et al., Zenodo 6950488,
 CC BY 4.0; from the MIMIC-III Waveform Database): 10 minutes of bedside-monitor
 PPG and impedance respiration at 125 Hz for 100 adults each. Nothing is fitted.
 The reference and windows are those of the AF test (af_test.py). Records already
@@ -27,6 +27,9 @@ sys.path.insert(0, str(ROOT/'src'))
 
 import af_test  # noqa: E402
 
+# The training and testing sets sit in an earlier version of the MIMIC PERform
+# Zenodo concept than the AF set (record 6950488, as linked from the ppg-beats docs).
+BASE = 'https://zenodo.org/records/6950488/files/'
 GROUPS = {'train_a': 'mimic_perform_train_a_wfdb.zip', 'test_a': 'mimic_perform_test_a_wfdb.zip'}
 WINDOW, STEP = af_test.WINDOW, af_test.STEP
 MIN_WINDOWS = af_test.MIN_WINDOWS
@@ -85,10 +88,10 @@ def run(out):
     import extract
     from breathlens_modulation import neural
     out.mkdir(parents=True, exist_ok=True)
-    meta = dict(source='Zenodo 6807403', files={}, records=[])
+    meta = dict(source='Zenodo 6950488', files={}, records=[])
     subjects, hashes = _prior()
     for group, fname in GROUPS.items():
-        blob = af_test._fetch(af_test.BASE+fname+'?download=1')
+        blob = af_test._fetch(BASE+fname+'?download=1')
         meta['files'][fname] = hashlib.sha256(blob).hexdigest()
         rows = []
         for rid, ppg, resp, fs, info in af_test.records_from_zip(blob, group, out/'raw'):
