@@ -3,8 +3,8 @@
 Written on 2026-12-15, before any MIMIC-III-Ext-PPG data was downloaded (the
 data needs credentialed PhysioNet access, which is pending). This file lists
 every pre-set test that MIMIC will settle, so that none is chosen after the
-results are seen. Each range test keeps its own protocol; this file adds one
-secondary.
+results are seen. Each range test keeps its own protocol; this file adds two
+secondaries.
 
 ## Range tests (pre-set in their own protocols)
 
@@ -34,6 +34,45 @@ after the VitalDB errors were known. MIMIC gives a pre-set, larger test.
 * **Code:** `device_rms.py`, test `tests/test_device_rms.py`. Command:
   `python benchmark/learned/device_rms.py WINDOWS.npz --out device_rms_mimic.json`
   per breathing mode file.
+
+## Secondary: irregular-rhythm guard
+
+Added on 2026-12-16, still before any MIMIC-III-Ext-PPG data was downloaded,
+after the AF test (`PROTOCOL_AF.md`) showed range v3 covering 73.1% in atrial
+fibrillation against 91.5% without. The guard is `af_guard.py`; its threshold
+and multiplier are fitted on seen data only (second held-out test and the AF
+test) and saved in `benchmark/results/learned/af_guard.json` before MIMIC is
+downloaded.
+
+* **Guard:** flag a window when ibi_cv (standard deviation of PPG beat
+  intervals over their mean) is above the 95th percentile of the second
+  held-out test's windows for that breathing mode. Normalised beat-interval
+  dispersion is the core feature of PPG AF screening (McManus et al. 2013,
+  doi:10.1016/j.hrthm.2012.12.001).
+* **Primary arm:** flagged windows show no reading. **Secondary arm:** flagged
+  windows show the v3 range times a multiplier, the split-conformal 90%
+  quantile of error over v3 half-width in flagged AF-test windows.
+* **Labels:** the dataset's per-segment rhythm label (`event_rhythm`, 30-second
+  segments). A 60-second window is an AF window when every segment it touches
+  is labelled AF; a non-AF person has no AF-labelled segment in the scored
+  records. Mixed windows are reported, not scored.
+* **Pre-set outcomes (range v3, 90% level, same breathing mode rule as the
+  range v3 test):**
+  1. In AF windows, coverage of the readings still shown is at least 85%
+     (point estimate), with the person-bootstrap 95% interval reported.
+  2. Share of AF windows withheld: reported, no pass mark.
+  3. Non-AF people: at most 10% of windows withheld, and coverage of shown
+     readings no more than 2 points below unguarded v3 coverage on the same
+     windows.
+  4. Secondary: the guard's AUROC for AF windows against non-AF windows; the
+     widened arm's coverage and mean half-width in AF windows.
+  "The guard keeps the range honest in AF" only if 1 and 3 pass.
+* **Power and minimum:** on the AF test, coverage varied between people with a
+  standard deviation of roughly 30 points (14 people, interval 56.8 to 88.2).
+  At that spread, 1,000 AF people give an interval of about ±2 points, and 100
+  give about ±6. With fewer than 100 AF people who have scored windows, the
+  result is reported as not established. No cap on people is applied.
+* **Interval:** person bootstrap, 4,000 resamples, seed 20261216.
 
 ## Not retested
 
