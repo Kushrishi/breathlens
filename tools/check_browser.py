@@ -39,6 +39,24 @@ def exercise(example, browser_path=None, output=None, baseline=False):
         page.on("request", lambda req: requests.append(req.url) if req.url.startswith(("https:", "http:")) else None)
         page.goto(example.resolve().as_uri())
         page.wait_for_selector(".signal")
+        # Chart labels stay inside their plot: two-decimal rates once lost their first digit.
+        clipped = page.evaluate("""() => {
+          const host = document.createElement('div'); host.style.width = '600px'; document.body.append(host);
+          const map = BreathLensOverview.create(host, () => {});
+          map.setData([{start: 0, end: 60, a: 21.64, b: 11.9}, {start: 60, end: 120, a: 11.9, b: 21.64}], ['A', 'B']);
+          const out = [];
+          for (const svg of document.querySelectorAll('svg')) {
+            const box = svg.getBoundingClientRect();
+            if (!box.width) continue;
+            for (const t of svg.querySelectorAll('text')) {
+              const r = t.getBoundingClientRect();
+              if (r.width && (r.left < box.left - 0.5 || r.right > box.right + 0.5)) out.push(t.textContent);
+            }
+          }
+          host.remove();
+          return out;
+        }""")
+        assert not clipped, f"chart labels cut off: {clipped}"
         page.locator("#file").set_input_files(file)
         page.wait_for_function("document.querySelector('#window').textContent.includes('00:00.5')")
         page.locator(".map-clock input").focus()

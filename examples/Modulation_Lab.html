@@ -689,15 +689,18 @@ const BreathLensOverview = (() => {
         high += 1;
       }
       const width = Math.max(180, svg.clientWidth);
+      // Gutter wide enough for the longer tick label (11 px monospace is about 6.7 px a character).
+      const tickEnd = Math.max(30, 4 + 6.7 * Math.max(rate(low).length, rate(high).length)),
+        plotLeft = tickEnd + 6;
       svg.setAttribute("viewBox", "0 0 " + width + " 66");
       xFor = (t) =>
         last === first
           ? width / 2
-          : 36 + ((width - 42) * (t - first)) / (last - first);
+          : plotLeft + ((width - plotLeft - 6) * (t - first)) / (last - first);
       const y = (v) => 52 - (42 * (v - low)) / (high - low);
       for (const v of [low, high]) {
         node("line", {
-          x1: 36,
+          x1: plotLeft,
           x2: width - 6,
           y1: y(v),
           y2: y(v),
@@ -705,7 +708,7 @@ const BreathLensOverview = (() => {
         });
         node(
           "text",
-          { x: 30, y: y(v) + 3, "text-anchor": "end", class: "map-tick" },
+          { x: tickEnd, y: y(v) + 3, "text-anchor": "end", class: "map-tick" },
           rate(v),
         );
       }
