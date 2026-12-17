@@ -69,3 +69,21 @@ so it is scored with the spontaneous model. Every other rule is unchanged. In th
 check, "every mode" means every data set and model pair with at least 20 people.
 The fallback rule reads: the mode's v3 90% multiplier times the largest ratio
 (bin multiplier over v3 multiplier) among the mode's bins with enough windows.
+
+## Development check result (run 50043124021, 2026-12-17)
+
+v5 is dropped, as the rule above requires. It passed in spontaneous breathing
+(PERform `test_a` 88.5% [83.5, 92.7] at 1.29 times v3's width, against v3's
+82.1%; Auricle 92.3% at 1.30 times) but failed with the ventilated model on PERform
+`test_a`: 87.4% coverage needed 3.58 times v3's width.
+
+What it shows: the spontaneous multipliers barely differ between bins (4.47, 4.72,
+4.78 against v3's 3.58), so the gain came from calibrating on ICU people, not from
+the estimator gap. Coverage rose by about the same amount in every bin.
+
+## Next (not yet frozen)
+
+Range v6 will be written as its own protocol before MIMIC-III-Ext-PPG is opened:
+one spontaneous multiplier calibrated on the v3 calibration people plus PERform
+`train_a`, with no bins, and the ventilated range left as v3. This idea comes from
+the development data above, so only the fresh test can confirm it.
