@@ -58,3 +58,14 @@ The disagreement bins are a guess at where the error grows, made from the PERfor
 result, not from a search over bins. MIMIC-III-Ext-PPG and MIMIC PERform both come
 from the same hospital's intensive care units, so a pass shows the fix works in
 that setting, not everywhere.
+
+## Amendment 1 (2026-12-17, before any v5 number was computed)
+
+BIDMC is in the shipped network's training data (`src/breathlens_modulation/neural.py`),
+so a coverage check there would flatter v5. The development check uses the Auricle
+rest windows instead (already seen in the Auricle test; the network never trained on
+them), together with MIMIC PERform `test_a`. Auricle has spontaneous breathing only,
+so it is scored with the spontaneous model. Every other rule is unchanged. In the
+check, "every mode" means every data set and model pair with at least 20 people.
+The fallback rule reads: the mode's v3 90% multiplier times the largest ratio
+(bin multiplier over v3 multiplier) among the mode's bins with enough windows.
