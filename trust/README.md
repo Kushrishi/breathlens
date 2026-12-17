@@ -17,6 +17,8 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Is the network still more accurate for patients breathing on their own?](#neural-spontaneous) | Shown | Level 3, held-out data |
 | [Does the range still hold when the heart rhythm is irregular (atrial fibrillation)?](#range-af) | Not shown | Level 4, independent data |
 | [How does the network rank against published networks on intensive-care patients?](#bidmc-network-rank) | Shown | Level 2, development data |
+| [Does the range hold in critically ill adults on bedside monitors?](#range-icu) | Not shown | Level 4, independent data |
+| [Is the network more accurate than the simpler hybrid in ICU adults?](#network-icu) | Shown | Level 4, independent data |
 
 **Next check:** Range v3 and v4 and device-form accuracy on new MIMIC-III-Ext-PPG patients, tests fixed in advance in the MIMIC protocol, and a 40-session real-phone test of the camera page.
 
@@ -173,6 +175,34 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 2 of 5, development data (real data used while building or tuning the method): BIDMC, 53 intensive-care recordings, 7,143 windows, all kept; BIDMC never used in training. Plan fixed before the result was seen. |
 | Does not show | Development evidence: a single-seed version of this hold-out was used to fix the network design. 60-second windows against the published 64-second rows. The published networks kept only windows with a quality index of 0.9 or more; this run kept all. Its SD (1.58) is wider than RRWaveNet's (1.01): a few patients carry large errors. |
 | Details | [docs/benchmark.md](../docs/benchmark.md) |
+
+<a id="range-icu"></a>
+
+## Does the range hold in critically ill adults on bedside monitors?
+
+**Not shown.** No. Range v3 contained the reference 79.8% of the time for 194 ICU adults, below the pre-set 85%.
+
+| | |
+| --- | --- |
+| Number | 79.8 %: share of one-minute windows whose range v3 90% range contained the impedance-counted rate |
+| Uncertainty | 95% interval: 75.1 to 83.9 % (percentile bootstrap over people, 4,000 draws) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): MIMIC PERform training and testing sets (open): 194 ICU adults, bedside-monitor PPG and impedance breathing. Plan fixed before the result was seen. |
+| Does not show | Reference counted automatically from impedance breathing, noisy in the ICU. Ventilation not recorded; spontaneous-breathing range used. 10 minutes per person. |
+| Details | [docs/learned.md](../docs/learned.md) |
+
+<a id="network-icu"></a>
+
+## Is the network more accurate than the simpler hybrid in ICU adults?
+
+**Shown.** Yes. Per-person error was 0.94 breaths/min lower with the network for 194 ICU adults, and lower for 142 of them.
+
+| | |
+| --- | --- |
+| Number | −0.94 breaths/min: mean over people of per-person mean absolute error, network minus hybrid |
+| Uncertainty | 95% interval: −1.19 to −0.68 breaths/min (percentile bootstrap over people, 4,000 draws) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): MIMIC PERform training and testing sets (open): 194 ICU adults. Plan fixed before the result was seen. |
+| Does not show | Network error is still large here (median per person 3.1 breaths/min). Reference counted automatically from impedance breathing. No published result on these sets to rank against. |
+| Details | [docs/learned.md](../docs/learned.md) |
 
 ## Evidence levels
 
