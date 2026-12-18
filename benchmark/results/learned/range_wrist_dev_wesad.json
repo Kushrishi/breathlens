@@ -1,0 +1,31 @@
+{
+ "protocol": "benchmark/learned/PROTOCOL_RANGE_WRIST.md",
+ "data": "WESAD (dev only)",
+ "people": 15,
+ "windows": 23222,
+ "v3": {
+  "coverage": 0.9184394109034536,
+  "mean_half_width": 9.94718357489548
+ },
+ "candidates": {
+  "recal": {
+   "lopo_coverage": 0.8940659719231763,
+   "lopo_mean_half_width": 9.052428857317512,
+   "width_ratio_vs_v3": 0.9100494415488487,
+   "width_ratio_ci": [
+    0.8903799571984922,
+    0.9240425248359311
+   ]
+  },
+  "refit": {
+   "lopo_coverage": 0.8819653776591163,
+   "lopo_mean_half_width": 7.306218698310005,
+   "width_ratio_vs_v3": 0.7345012428190535,
+   "width_ratio_ci": [
+    0.6005380145127102,
+    0.8783619641670832
+   ]
+  }
+ },
+ "winner": "refit"
+}
