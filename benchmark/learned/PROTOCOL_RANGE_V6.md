@@ -102,3 +102,16 @@ same primary and width rules as fresh test 1, on the spontaneous windows.
   test.
 * Range coverage has no published comparator (search recorded in
   `docs/learned.md`).
+
+## Development check result (run 50238361801, 2026-12-18)
+
+The fit gave one spontaneous multiplier of 4.62 (v3: 3.58), so v6 is 1.29 times
+as wide as v3 everywhere. On seen data it passed:
+
+| Set | People | v6 coverage (95% CI) | v3 coverage |
+|---|---|---|---|
+| MIMIC PERform `test_a` | 99 | 88.5% (83.5 to 92.8) | 82.1% |
+| Auricle rest | 67 | 92.4% (89.6 to 94.7) | 87.6% |
+
+v6 goes to the fresh tests unchanged. Files:
+`benchmark/results/learned/range_v6_spontaneous.json`, `range_v6_dev.json`.
