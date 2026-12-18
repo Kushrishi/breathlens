@@ -1,0 +1,143 @@
+{
+ "protocol": "benchmark/learned/PROTOCOL_RANGE_WRIST.md",
+ "published": [
+  {
+   "method": "Kazemi et al. transfer learning",
+   "mae": 2.29
+  },
+  {
+   "method": "Multi-scale CNN",
+   "mae": 2.68
+  },
+  {
+   "method": "CNN",
+   "mae": 2.94
+  },
+  {
+   "method": "RRWaveNet",
+   "mae": 3.12
+  },
+  {
+   "method": "Smart Fusion",
+   "mae": 3.68
+  },
+  {
+   "method": "CycleGAN",
+   "mae": 4.65
+  },
+  {
+   "method": "A-P Synthetise",
+   "mae": 8.2
+  }
+ ],
+ "people_left_out_few_windows": [],
+ "all_windows": {
+  "people": 15,
+  "windows": 25748,
+  "network_person_mae_mean": 5.778224497970744,
+  "network_person_mae_ci": [
+   4.829836951695598,
+   7.005147423411654
+  ],
+  "rank": {
+   "position": 7,
+   "of": 8,
+   "shown_better_than": [
+    "A-P Synthetise"
+   ],
+   "shown_worse_than": [
+    "Kazemi et al. transfer learning",
+    "Multi-scale CNN",
+    "CNN",
+    "RRWaveNet",
+    "Smart Fusion",
+    "CycleGAN"
+   ]
+  },
+  "wrist_coverage": 0.5991921702656517,
+  "wrist_coverage_ci": [
+   0.5400886255098027,
+   0.652040725543036
+  ],
+  "wrist_mean_half_width": 5.410484157174653,
+  "v3_coverage": 0.8585909585210502,
+  "v3_coverage_ci": [
+   0.8264065632922385,
+   0.8869298164012367
+  ],
+  "v3_mean_half_width": 12.70836800571051,
+  "width_ratio_wrist_over_v3": 0.4257418540872794,
+  "width_ratio_ci": [
+   0.37028187291560793,
+   0.48339900110525996
+  ],
+  "wrist_share_people_at_least_80": 0.06666666666666667,
+  "network_vs_hybrid": {
+   "people": 15,
+   "network_minus_hybrid": -0.561319505258566,
+   "ci": [
+    -0.8873924069797312,
+    -0.2409022437683319
+   ],
+   "network_better_people": 13,
+   "verdict": "network_more_accurate",
+   "network_person_mae_median": 5.18216658665752,
+   "hybrid_person_mae_median": 5.837937743246789
+  }
+ },
+ "seated_windows": {
+  "people": 15,
+  "windows": 7087,
+  "network_person_mae_mean": 3.1642000880302614,
+  "network_person_mae_ci": [
+   2.5163858363016365,
+   3.8518197955415796
+  ],
+  "rank": {
+   "position": 5,
+   "of": 8,
+   "shown_better_than": [
+    "CycleGAN",
+    "A-P Synthetise"
+   ],
+   "shown_worse_than": [
+    "Kazemi et al. transfer learning"
+   ]
+  },
+  "wrist_coverage": 0.8071116128121913,
+  "wrist_coverage_ci": [
+   0.7332709292972318,
+   0.876064745421981
+  ],
+  "wrist_mean_half_width": 5.218561431239252,
+  "v3_coverage": 0.864258501481586,
+  "v3_coverage_ci": [
+   0.7792940039993385,
+   0.934850697763273
+  ],
+  "v3_mean_half_width": 6.8690281609922295,
+  "width_ratio_wrist_over_v3": 0.759723400302006,
+  "width_ratio_ci": [
+   0.6289716934262957,
+   0.8890619639402083
+  ],
+  "wrist_share_people_at_least_80": 0.5333333333333333,
+  "network_vs_hybrid": {
+   "people": 15,
+   "network_minus_hybrid": -1.7285146285591044,
+   "ci": [
+    -2.2401366939130973,
+    -1.2176420422625884
+   ],
+   "network_better_people": 14,
+   "verdict": "network_more_accurate",
+   "network_person_mae_median": 2.975564479861957,
+   "hybrid_person_mae_median": 5.2714218482639055
+  }
+ },
+ "tests": {
+  "wrist_coverage_at_least_85": false,
+  "wrist_narrower_than_v3": true,
+  "passed": false
+ }
+}
