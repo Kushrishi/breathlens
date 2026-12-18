@@ -196,6 +196,40 @@ that reader fix ([#46](https://github.com/Kushrishi/breathlens/pull/46)) changed
 no scoring. Full numbers:
 [af_summary.json](../benchmark/results/learned/af_summary.json).
 
+## ICU adults (MIMIC PERform): the network holds, the range does not
+
+An interim fresh test, fixed before any data was downloaded
+([PROTOCOL_PERFORM.md](../benchmark/learned/PROTOCOL_PERFORM.md)): the MIMIC
+PERform training and testing sets (Charlton et al., open, CC BY 4.0), 10 minutes
+of bedside-monitor PPG and impedance breathing for 100 critically ill adults
+each, never used here before. Four recordings gave no usable window and one
+duplicated another; none matched the AF set. That left 194 people (19,570
+windows). Nothing was fitted. Ventilation is not recorded, so the
+spontaneous-breathing range is primary.
+
+| 194 ICU adults, 95% intervals over people | Result |
+| --- | --- |
+| Range v3 90% contained the reference (target at least 85%) | 79.8% (75.1 to 83.9): failed |
+| Mean half-width | ±8.6 breaths/min |
+| People covered at least 80% of the time (v3 / v4) | 71% / 74% |
+| Per-person error, network minus hybrid | −0.94 (−1.19 to −0.68): network better, 142 of 194 people |
+| Median per-person error, network / hybrid | 3.10 / 4.47 breaths/min |
+| Network root-mean-square error (device form, bar 3) | 6.5 (5.8 to 7.3): above |
+
+The network beat the hybrid again, on a fifth set of people. The range
+under-covered even though it was wide: the whole interval sits below 85%, and
+the ventilated-mode range covered only 53%. Each set alone told the same story
+(training adults 77.6%, testing adults 82.1%). In plain terms: in ICU patients
+the estimate is still better than the simpler method, but its error is larger
+than in any earlier test and the range does not widen enough to stay honest.
+The reference is counted automatically from impedance breathing, which is
+itself noisy in the ICU, so part of the error may be the reference's. No
+published breathing-rate result on these sets was found, so there is no
+comparator rank. The first run asked the wrong Zenodo record and downloaded
+nothing; only the address changed
+([PROTOCOL_PERFORM.md](../benchmark/learned/PROTOCOL_PERFORM.md)). Full numbers:
+[perform_summary.json](../benchmark/results/learned/perform_summary.json).
+
 ## Published comparables: none found for the range
 
 No published method that we found gives a PPG breathing-rate range and reports
