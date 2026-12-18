@@ -1,0 +1,81 @@
+{
+ "source": "https://uni-siegen.sciebo.de/s/HGdUkoNlW1Ub0Gx/download",
+ "sha256": "5e15d2606adf16d819ba535c1786d92e94bae5ff5392f7ae01fb63f9938fd71c",
+ "records": [
+  {
+   "record": "S10",
+   "seconds": 5496.0,
+   "windows": 1436
+  },
+  {
+   "record": "S11",
+   "seconds": 5233.0,
+   "windows": 1378
+  },
+  {
+   "record": "S13",
+   "seconds": 5537.0,
+   "windows": 1427
+  },
+  {
+   "record": "S14",
+   "seconds": 5548.0,
+   "windows": 1569
+  },
+  {
+   "record": "S15",
+   "seconds": 5252.0,
+   "windows": 1354
+  },
+  {
+   "record": "S16",
+   "seconds": 5631.0,
+   "windows": 1636
+  },
+  {
+   "record": "S17",
+   "seconds": 5920.0,
+   "windows": 1498
+  },
+  {
+   "record": "S2",
+   "seconds": 6079.0,
+   "windows": 1742
+  },
+  {
+   "record": "S3",
+   "seconds": 6493.0,
+   "windows": 1715
+  },
+  {
+   "record": "S4",
+   "seconds": 6423.0,
+   "windows": 1659
+  },
+  {
+   "record": "S5",
+   "seconds": 6258.0,
+   "windows": 1737
+  },
+  {
+   "record": "S6",
+   "seconds": 7071.0,
+   "windows": 1842
+  },
+  {
+   "record": "S7",
+   "seconds": 5238.0,
+   "windows": 1454
+  },
+  {
+   "record": "S8",
+   "seconds": 5466.0,
+   "windows": 1343
+  },
+  {
+   "record": "S9",
+   "seconds": 5223.0,
+   "windows": 1432
+  }
+ ]
+}

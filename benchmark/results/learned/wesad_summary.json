@@ -1,0 +1,95 @@
+{
+ "protocol": "benchmark/learned/PROTOCOL_WESAD.md",
+ "people": 15,
+ "windows": 23222,
+ "people_left_out_few_windows": [],
+ "excluded_no_neural": 0,
+ "network_person_mae_mean": 2.8843946213912743,
+ "network_person_mae_ci": [
+  2.5184508012423703,
+  3.3502825086245864
+ ],
+ "network_person_mae_sd": 0.8490096986258562,
+ "rank": {
+  "position": 5,
+  "of": 8,
+  "shown_better_than": [
+   "RRWaveNet (as reproduced by Kazemi et al.)",
+   "Multi-scale CNN"
+  ],
+  "shown_worse_than": [
+   "RRWaveNet, transfer from BIDMC",
+   "RRWaveNet",
+   "RespWatch",
+   "Bian et al."
+  ]
+ },
+ "published": [
+  {
+   "method": "RRWaveNet, transfer from BIDMC",
+   "mae": 1.52,
+   "window_s": 64,
+   "source": "Osathitporn et al. 2023, arXiv 2208.08672, Table III"
+  },
+  {
+   "method": "RRWaveNet",
+   "mae": 1.92,
+   "window_s": 64,
+   "source": "Osathitporn et al. 2023, Table II"
+  },
+  {
+   "method": "RespWatch",
+   "mae": 2.26,
+   "window_s": 64,
+   "source": "Osathitporn et al. 2023, Table II"
+  },
+  {
+   "method": "Bian et al.",
+   "mae": 2.45,
+   "window_s": 64,
+   "source": "Osathitporn et al. 2023, Table II"
+  },
+  {
+   "method": "Kazemi et al. transfer learning",
+   "mae": 3.09,
+   "window_s": 32,
+   "source": "Kazemi et al. 2025, Proc. ACM IMWUT 9(1):7, Table 1"
+  },
+  {
+   "method": "RRWaveNet (as reproduced by Kazemi et al.)",
+   "mae": 3.38,
+   "window_s": 32,
+   "source": "Kazemi et al. 2025, Table 1"
+  },
+  {
+   "method": "Multi-scale CNN",
+   "mae": 3.46,
+   "window_s": 32,
+   "source": "Kazemi et al. 2025, Table 1"
+  }
+ ],
+ "v3_coverage": 0.9184394109034536,
+ "v3_coverage_ci": [
+  0.8646646392750001,
+  0.9592431448682021
+ ],
+ "v3_mean_half_width": 9.94718357489548,
+ "v3_share_people_at_least_80": 0.9333333333333333,
+ "v4_share_people_at_least_80": 0.9333333333333333,
+ "network_vs_hybrid": {
+  "people": 15,
+  "network_minus_hybrid": -1.1942011749073742,
+  "ci": [
+   -1.4368681651160193,
+   -0.9501145653524926
+  ],
+  "network_better_people": 15,
+  "verdict": "network_more_accurate",
+  "network_person_mae_median": 2.592147411759631,
+  "hybrid_person_mae_median": 4.083800109272728
+ },
+ "tests": {
+  "v3_coverage_at_least_85": true,
+  "network_vs_hybrid": "network_more_accurate"
+ }
+}
