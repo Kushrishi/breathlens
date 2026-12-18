@@ -73,3 +73,16 @@ a coverage or width for breathing-rate ranges on DaLiA.
 `range_wrist.py`, `dalia_test.py`, `tests/test_range_wrist.py`,
 `.github/workflows/range-wrist-dev.yml` (WESAD development) and
 `.github/workflows/dalia-test.yml` (added only after the winner is saved).
+
+## Development result (18 December 2026, run 50347160922, WESAD only)
+
+Leave-one-person-out over 15 people, 23,222 windows. Range v3: 91.8% at ±9.9.
+
+| Candidate | Coverage | Mean half-width | Width / v3 (95% interval) |
+| --- | ---: | ---: | --- |
+| recal | 89.4% | ±9.1 | 0.91 (0.89 to 0.92): not narrow enough |
+| refit | 88.2% | ±7.3 | 0.73 (0.60 to 0.88) |
+
+Winner: **refit**, rebuilt on all 15 people. Frozen model
+`benchmark/results/learned/range_wrist_spontaneous.json`, SHA-256
+`051381d48c18d2efbed926a40f4968e72d2e348021604ecf99b45a5c8294205f`. PPG-DaLiA has not been downloaded.
