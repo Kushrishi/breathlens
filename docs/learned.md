@@ -230,6 +230,40 @@ nothing; only the address changed
 ([PROTOCOL_PERFORM.md](../benchmark/learned/PROTOCOL_PERFORM.md)). Full numbers:
 [perform_summary.json](../benchmark/results/learned/perform_summary.json).
 
+## Wrist PPG (WESAD): ranked against published networks
+
+A fresh test, fixed before WESAD was downloaded
+([PROTOCOL_WESAD.md](../benchmark/learned/PROTOCOL_WESAD.md)): 15 young adults,
+about 1.5 to 2 hours each, wrist PPG from a consumer wearable (Empatica E4) and a
+chest respiration belt, while they sat, stood, read, gave a talk and did mental
+arithmetic (Schmidt et al., ICMI 2018; scientific, non-commercial use). BreathLens
+had never used WESAD or any wrist PPG. Nothing was fitted. All 15 people were
+scored (23,222 windows).
+
+| 15 people, 95% intervals over people | Result |
+| --- | --- |
+| Network per-person error, mean | 2.88 breaths/min (2.52 to 3.35) |
+| Rank among 7 published results on WESAD | 5th of 8 |
+| Range v3 90% contained the reference (target at least 85%) | 91.8% (86.5 to 95.9): passed |
+| Mean half-width | ±9.9 breaths/min |
+| People covered at least 80% of the time (v3 / v4) | 93% / 93% |
+| Per-person error, network minus hybrid | −1.19 (−1.44 to −0.95): network better for all 15 |
+
+Published networks on WESAD, per-person mean absolute error, all trained on
+WESAD: RRWaveNet with transfer from BIDMC 1.52 and RRWaveNet 1.92, RespWatch 2.26
+and Bian et al. 2.45 (64-second windows; Osathitporn et al. 2023); Kazemi et al.'s
+transfer model 3.09, RRWaveNet as reproduced by them 3.38 and a multi-scale CNN
+3.46 (32-second windows; Kazemi et al. 2025). By the rule fixed in advance,
+BreathLens is worse than the four 64-second results, better than the last two,
+and not separated from Kazemi et al.'s 3.09.
+
+In plain terms: networks trained on WESAD people are about 1 breath/min more
+accurate than BreathLens, which has never seen wrist PPG. The range held on the
+wrist, but only by being wide. The comparison is the same data and metric, not
+the same windows: the published methods used their own reference and windows,
+and this test keeps only minutes where two breath detectors agree. Full numbers:
+[wesad_summary.json](../benchmark/results/learned/wesad_summary.json).
+
 ## Published comparables: none found for the range
 
 No published method that we found gives a PPG breathing-rate range and reports

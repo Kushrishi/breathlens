@@ -19,6 +19,8 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [How does the network rank against published networks on intensive-care patients?](#bidmc-network-rank) | Shown | Level 2, development data |
 | [Does the range hold in critically ill adults on bedside monitors?](#range-icu) | Not shown | Level 4, independent data |
 | [Is the network more accurate than the simpler hybrid in ICU adults?](#network-icu) | Shown | Level 4, independent data |
+| [How does the network rank on wrist PPG against published networks?](#network-wesad-rank) | Shown | Level 4, independent data |
+| [Does the range hold on wrist PPG from a wearable?](#range-wrist) | Shown | Level 4, independent data |
 
 **Next check:** Range v3 and v4 and device-form accuracy on new MIMIC-III-Ext-PPG patients, tests fixed in advance in the MIMIC protocol, and a 40-session real-phone test of the camera page.
 
@@ -202,6 +204,34 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Uncertainty | 95% interval: −1.19 to −0.68 breaths/min (percentile bootstrap over people, 4,000 draws) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): MIMIC PERform training and testing sets (open): 194 ICU adults. Plan fixed before the result was seen. |
 | Does not show | Network error is still large here (median per person 3.1 breaths/min). Reference counted automatically from impedance breathing. No published result on these sets to rank against. |
+| Details | [docs/learned.md](../docs/learned.md) |
+
+<a id="network-wesad-rank"></a>
+
+## How does the network rank on wrist PPG against published networks?
+
+**Shown.** 5th of 8. Mean per-person error 2.88 breaths/min on 15 WESAD people, against 1.52 to 2.45 for four networks trained on WESAD; not separated from a 2025 transfer model (3.09).
+
+| | |
+| --- | --- |
+| Number | 2.88 breaths/min: mean over people of per-person mean absolute error, network |
+| Uncertainty | 95% interval: 2.52 to 3.35 breaths/min (percentile bootstrap over people, 4,000 draws) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): WESAD (open for non-commercial research): 15 adults, wrist PPG (Empatica E4), chest respiration belt. Plan fixed before the result was seen. |
+| Does not show | Every comparator was trained on WESAD; BreathLens never saw wrist PPG. Same data and metric, not the same windows or reference. 15 young adults in one lab, mostly seated. |
+| Details | [docs/learned.md](../docs/learned.md) |
+
+<a id="range-wrist"></a>
+
+## Does the range hold on wrist PPG from a wearable?
+
+**Shown.** Yes, but wide. Range v3 contained the reference 91.8% of the time for 15 WESAD people, above the pre-set 85%, at a mean half-width of 9.9 breaths/min.
+
+| | |
+| --- | --- |
+| Number | 91.8 %: share of one-minute windows whose range v3 90% range contained the belt-counted rate |
+| Uncertainty | 95% interval: 86.5 to 95.9 % (percentile bootstrap over people, 4,000 draws) |
+| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): WESAD (open for non-commercial research): 15 adults, wrist PPG, chest respiration belt. Plan fixed before the result was seen. |
+| Does not show | Mean half-width 9.9 breaths/min, too wide to act on. Reference counted automatically from a chest belt. 15 young adults in one lab. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
 ## Evidence levels
