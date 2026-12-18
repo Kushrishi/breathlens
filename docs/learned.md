@@ -339,8 +339,13 @@ coverage appears, it is added here and ranked on the same data.
 - The range does not hold in atrial fibrillation: 73.1% coverage in AF against
   91.5% without (section above). Do not use it for people with an irregular
   heart rhythm.
-- Training and test data are adults in hospital, mostly anaesthetised. Moving,
-  awake people, children and wearables are untested.
+- Training and test data are adults in hospital, mostly anaesthetised. Children
+  are untested.
+- On wrist PPG the range is too wide to act on: range v3 held on WESAD (±9.9
+  breaths/min) and PPG-DaLiA (±12.7), and a narrower wrist range built on WESAD
+  failed its fresh test (59.9% against 85%). Both open wrist sets with a breathing
+  reference are now spent, so wrist range work is parked as a stated limit, not
+  continued. It reopens only with an unseen wrist dataset and a new method.
 - A research output, not a clinical alarm limit.
 - Against an established quality index (withhold a reading when the modulation
   estimates disagree by an SD above 4 breaths/min, after Karlen et al. 2013),

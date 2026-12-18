@@ -233,7 +233,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 91.8 %: share of one-minute windows whose range v3 90% range contained the belt-counted rate |
 | Uncertainty | 95% interval: 86.5 to 95.9 % (percentile bootstrap over people, 4,000 draws) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): WESAD (open for non-commercial research): 15 adults, wrist PPG, chest respiration belt. Plan fixed before the result was seen. |
-| Does not show | Mean half-width 9.9 breaths/min, too wide to act on. Reference counted automatically from a chest belt. 15 young adults in one lab. |
+| Does not show | Mean half-width 9.9 breaths/min, too wide to act on. Reference counted automatically from a chest belt. 15 young adults in one lab. Parked as a limit: both open wrist sets are spent; no further wrist range version. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
 <a id="range-wrist-dalia"></a>
@@ -247,7 +247,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 59.9 %: share of one-minute windows whose 90% wrist range contained the belt-counted rate, all windows |
 | Uncertainty | 95% interval: 54.0 to 65.2 % (percentile bootstrap over people, 4,000 draws) |
 | Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): PPG-DaLiA (CC BY 4.0): 15 adults, about 2.5 hours of daily life each, wrist PPG (Empatica E4), chest respiration belt. Plan fixed before the result was seen. |
-| Does not show | Built on 15 mostly seated WESAD people only. Seated minutes alone reached 80.7%, still under target. Reference counted automatically from a chest belt. |
+| Does not show | Built on 15 mostly seated WESAD people only. Seated minutes alone reached 80.7%, still under target. Reference counted automatically from a chest belt. Parked as a limit: both open wrist sets are spent; no further wrist range version. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
 <a id="network-dalia-rank"></a>

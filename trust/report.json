@@ -590,7 +590,8 @@
       "limits": [
         "Mean half-width 9.9 breaths/min, too wide to act on",
         "Reference counted automatically from a chest belt",
-        "15 young adults in one lab"
+        "15 young adults in one lab",
+        "Parked as a limit: both open wrist sets are spent; no further wrist range version"
       ],
       "details": "docs/learned.md"
     },
@@ -632,7 +633,8 @@
       "limits": [
         "Built on 15 mostly seated WESAD people only",
         "Seated minutes alone reached 80.7%, still under target",
-        "Reference counted automatically from a chest belt"
+        "Reference counted automatically from a chest belt",
+        "Parked as a limit: both open wrist sets are spent; no further wrist range version"
       ],
       "details": "docs/learned.md"
     },
