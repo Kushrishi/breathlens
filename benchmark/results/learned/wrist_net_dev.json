@@ -1,0 +1,169 @@
+{
+ "protocol": "benchmark/learned/PROTOCOL_WRIST_NET.md",
+ "level_edges": [
+  0.028592639328309646,
+  0.0852322976821037
+ ],
+ "cap": 6.0,
+ "note": "Development only: WESAD and PPG-DaLiA were already spent as fresh tests.",
+ "wesad": {
+  "windows": 23222,
+  "dropped": 0,
+  "left_out": []
+ },
+ "dalia": {
+  "windows": 25748,
+  "dropped": 0,
+  "left_out": []
+ },
+ "directions": {
+  "wesad_to_dalia": {
+   "people": 15,
+   "windows": 25748,
+   "answered_share": 3.883796799751437e-05,
+   "coverage_answered": 1.0,
+   "mean_half_width_answered": 5.247346658723656,
+   "levels": [
+    {
+     "level": 0,
+     "windows": 5038,
+     "answered": 0,
+     "answered_share": 0.0,
+     "coverage_answered": null,
+     "mean_half_width_answered": null
+    },
+    {
+     "level": 1,
+     "windows": 6839,
+     "answered": 0,
+     "answered_share": 0.0,
+     "coverage_answered": null,
+     "mean_half_width_answered": null
+    },
+    {
+     "level": 2,
+     "windows": 13871,
+     "answered": 1,
+     "answered_share": 7.209285559801023e-05,
+     "coverage_answered": 1.0,
+     "mean_half_width_answered": 5.247346658723656
+    }
+   ],
+   "share_people_covered_80": null,
+   "seated": {
+    "windows": 7087,
+    "answered_share": 0.0,
+    "coverage_answered": null
+   },
+   "v3_all": {
+    "coverage": 0.8468618921858009,
+    "mean_half_width": 10.703910652747412
+   },
+   "v3_matched_share": {
+    "coverage": 1.0,
+    "mean_half_width": 1.05167971120026
+   },
+   "multipliers": [
+    13.634337735479926,
+    9.79761274789993,
+    8.88033853671987
+   ],
+   "gate": {
+    "coverage_85": true,
+    "every_level_80": true,
+    "answered_40": false
+   },
+   "centre": {
+    "source_oof_person_mae": 2.4602795173073435,
+    "target_person_mae_wrist_net": 5.005867097202392,
+    "target_person_mae_shipped": 5.778224497970744,
+    "wrist_net_minus_shipped_ci": [
+     -0.9964488373661814,
+     -0.5357884895356773
+    ],
+    "target_p90_error_by_level": [
+     4.783268669201019,
+     5.489988754553687,
+     14.009850989307767
+    ],
+    "shipped_p90_error_by_level": [
+     7.307959737612284,
+     7.423293278579152,
+     14.807254208759083
+    ]
+   }
+  },
+  "dalia_to_wesad": {
+   "people": 15,
+   "windows": 23222,
+   "answered_share": 0.006114891051589011,
+   "coverage_answered": 0.9788732394366197,
+   "mean_half_width_answered": 4.963474007178722,
+   "levels": [
+    {
+     "level": 0,
+     "windows": 11285,
+     "answered": 139,
+     "answered_share": 0.01231723526805494,
+     "coverage_answered": 0.9784172661870504,
+     "mean_half_width_answered": 4.947655478725133
+    },
+    {
+     "level": 1,
+     "windows": 9484,
+     "answered": 3,
+     "answered_share": 0.0003163222269084774,
+     "coverage_answered": 1.0,
+     "mean_half_width_answered": 5.696399158861664
+    },
+    {
+     "level": 2,
+     "windows": 2453,
+     "answered": 0,
+     "answered_share": 0.0,
+     "coverage_answered": null,
+     "mean_half_width_answered": null
+    }
+   ],
+   "share_people_covered_80": 1.0,
+   "v3_all": {
+    "coverage": 0.8327017483420894,
+    "mean_half_width": 5.739503125930075
+   },
+   "v3_matched_share": {
+    "coverage": 0.8591549295774648,
+    "mean_half_width": 1.7958549087509623
+   },
+   "multipliers": [
+    6.052829651380865,
+    5.994275533263301,
+    7.06824536703833
+   ],
+   "gate": {
+    "coverage_85": true,
+    "every_level_80": true,
+    "answered_40": false
+   },
+   "centre": {
+    "source_oof_person_mae": 3.3089991506275114,
+    "target_person_mae_wrist_net": 2.6436360911753414,
+    "target_person_mae_shipped": 2.8843946213912743,
+    "wrist_net_minus_shipped_ci": [
+     -0.6575895062537841,
+     0.16412470784247282
+    ],
+    "target_p90_error_by_level": [
+     6.404960267982245,
+     5.253293631903472,
+     6.271406298349114
+    ],
+    "shipped_p90_error_by_level": [
+     6.479199610079472,
+     6.467283143289776,
+     7.0511239650344395
+    ]
+   }
+  }
+ },
+ "gate_met": false
+}
