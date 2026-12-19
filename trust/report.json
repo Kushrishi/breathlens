@@ -71,7 +71,7 @@
         "method": "bootstrap over recordings, 4,000 resamples"
       },
       "evidence": {
-        "level": 4,
+        "level": 3,
         "data": "VitalDB, 35 surgical recordings with a capnography reference, opened after the method was fixed",
         "plan_fixed_first": false
       },
@@ -149,7 +149,7 @@
         "method": "percentile bootstrap over recordings, 5,000 resamples"
       },
       "evidence": {
-        "level": 4,
+        "level": 3,
         "data": "VitalDB, the same 35 surgical recordings",
         "plan_fixed_first": true
       },
@@ -161,9 +161,9 @@
     },
     {
       "id": "reading-range-coverage",
-      "question": "Does each reading's 90% range contain the true rate about 90% of the time on unseen patients?",
+      "question": "Does each reading's 90% range contain the reference rate about 90% of the time on unseen patients?",
       "status": "shown",
-      "answer": "Close to it on ventilated surgical patients: 87.2% on 93 patients no model had seen (88.7% on 149 more), with ranges 43% narrower than a fixed-width range. Not for patients breathing on their own (73%).",
+      "answer": "Close to it on ventilated surgical patients: 87.2% on 93 patients no model had seen (88.7% on 149 more), with ranges about a fifth narrower than a fixed-width range at matched coverage. Not for patients breathing on their own (73%).",
       "measure": "share of one-minute windows whose learned 90% range contained the capnography reference",
       "unit": "%",
       "value": {
@@ -245,7 +245,7 @@
       "id": "range-spontaneous",
       "question": "Does the 90% range hold for patients breathing on their own?",
       "status": "not shown",
-      "answer": "No. On 292 unseen patients under spinal anaesthesia or sedation it contained the true rate 73% of the time. That failed the pre-set target of 85%.",
+      "answer": "No. On 292 unseen patients under spinal anaesthesia or sedation it contained the reference rate 73% of the time. That failed the pre-set target of 85%.",
       "measure": "share of one-minute windows whose learned 90% range contained the capnography reference, middle segment",
       "unit": "%",
       "value": {

@@ -29,7 +29,7 @@ The order of decisions is in [benchmark/camera/PROTOCOL.md](../benchmark/camera/
 | Whole page in Chrome | fake camera playing a video made from the stored example | reading 18, range 10 to 25; reference about 21 to 23 |
 | Movement in Chrome | same fake camera plus simulated shaking (about 0.9 m/s² SD) | "hold still" shown; reading withheld |
 
-So the range is honest on the pulse oximeter signals it was calibrated for, and too narrow on camera-like signals: it held the true rate 84% of the time, not 90%. The page says so next to every reading.
+So the range holds on the pulse oximeter signals it was calibrated for, and too narrow on camera-like signals: it held the reference rate 84% of the time, not 90%. The page says so next to every reading.
 
 How the camera imitation was built: brightness falls as blood rises, with the pulse size (0.48% of brightness) and noise (8% of the pulse, 20% for "hard") taken from the median and 90th percentile of BUT PPG's good recordings, 30 frames/s with 3 ms timing jitter and 1 to 3% dropped frames ([simulate.py](../benchmark/camera/simulate.py)).
 
