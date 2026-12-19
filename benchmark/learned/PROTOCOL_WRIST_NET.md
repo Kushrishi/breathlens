@@ -63,7 +63,47 @@ labelled exploratory.
 
 ## Part B
 
-Written only if the gate is met, before EmoWear is downloaded.
+Written only if the gate is met, before EmoWear is downloaded. **Not reached:
+the gate was not met (below). EmoWear has not been downloaded and stays
+unseen.**
+
+## Development result (19 December 2026, local CPU run, WESAD and PPG-DaLiA only)
+
+**Gate not met.** The range still almost never answers under ±6:
+
+| Direction | Windows | Answered | Coverage when answered | Gate |
+| --- | ---: | ---: | ---: | --- |
+| WESAD to PPG-DaLiA | 25,748 | 0.004% (1 window) | 100% | fail (answered share) |
+| PPG-DaLiA to WESAD | 23,222 | 0.6% | 97.9% | fail (answered share) |
+
+90% multipliers per movement level: 13.6, 9.8, 8.9 (built on WESAD) and 6.1,
+6.0, 7.1 (built on PPG-DaLiA). Full numbers:
+`benchmark/results/learned/wrist_net_dev.json`.
+
+**The centre did get better** (development evidence only). Per-person mean
+absolute error on the target, breaths/min:
+
+| Direction | Wrist net | Shipped network | Difference (95% interval) | 90th percentile error, still / light / moving (wrist net; shipped) |
+| --- | ---: | ---: | --- | --- |
+| WESAD to PPG-DaLiA | 5.01 | 5.78 | -0.77 (-1.00 to -0.54) | 4.8 / 5.5 / 14.0; 7.3 / 7.4 / 14.8 |
+| PPG-DaLiA to WESAD | 2.64 | 2.88 | -0.24 (-0.66 to 0.16), not shown different | 6.4 / 5.3 / 6.3; 6.5 / 6.5 / 7.1 |
+
+Trained on 15 people of one dataset and scored on the other, so these are not
+comparable with the published same-dataset results (2.15 to 2.29 on
+PPG-DaLiA; 1.52 to 3.46 on WESAD).
+
+**Why the range still fails.** The range is calibrated on the source
+dataset's out-of-fold errors, person by person. With 15 people, a few people
+with large errors set the 90% multiplier, and the scale model does not pick
+out the low-error minutes well enough to bring the half-width under ±6 for
+more than a handful of windows. On PPG-DaLiA at rest the new centre's 90th
+percentile error is 4.8, so the centre is no longer the only limit; the
+calibration from 15 people of a different lab is.
+
+**Next move (decided above):** wrist readings during sleep, where movement is
+rare, starting with a dataset check (DREAMT on PhysioNet: access terms and
+signals unchecked). EmoWear stays the unseen fresh test for any wrist method
+that passes a development gate.
 
 ## Files
 
