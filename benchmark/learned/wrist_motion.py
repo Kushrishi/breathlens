@@ -83,6 +83,18 @@ def motion_features(acc, bvp, t0, window=wt.WINDOW):
             float(np.log10(max(band_power)+1e-10)), float(max(coh))]
 
 
+def acc_channels(acc, t0, window=wt.WINDOW):
+    """Accelerometer x, y, z and magnitude (g) of the window at 4 Hz (4, 240), for the
+    wrist network. acc: (n, 3) counts at 32 Hz."""
+    from scipy.signal import resample_poly
+    a = np.asarray(acc, float)[int(round(t0*ACC_FS)):int(round((t0+window)*ACC_FS))]/ACC_UNIT
+    n = int(window*4)
+    if len(a) < window*ACC_FS or not np.isfinite(a).all():
+        return np.full((4, n), np.nan, np.float32)
+    x = np.column_stack([a, np.sqrt((a**2).sum(1))])
+    return resample_poly(x, 1, ACC_FS//4, axis=0)[:n].T.astype(np.float32)
+
+
 # -------------------------------------------------------------- extraction
 
 def _one(args):
@@ -109,12 +121,13 @@ def _one(args):
         w['neural'] = neural.rate(w['channels'])
         w['session'] = rid
         w['motion'] = motion_features(acc, bvp, w['t0'])
+        w['acc4'] = acc_channels(acc, w['t0'])
+        w['channels'] = w['channels'].astype(np.float32)
         if dataset == 'dalia':
             import dalia_test
             w['seated'] = dalia_test.seated_share(obj['activity'], w['t0'])
         else:
             w['seated'] = np.nan
-        del w['channels']
     return rid, rows
 
 
@@ -136,7 +149,10 @@ def save(path, rows):
         rates=np.array([r['rates'] for r in rows]).reshape(-1, 6), pim=np.array([r['pim'] for r in rows]),
         feats=np.array([r['feats'] for r in rows]), neural=np.array([r['neural'] for r in rows]),
         motion=np.array([r['motion'] for r in rows], float).reshape(-1, 4),
-        seated=np.array([r['seated'] for r in rows], float))
+        seated=np.array([r['seated'] for r in rows], float),
+        **({} if not rows or 'acc4' not in rows[0] else dict(
+            channels=np.array([r['channels'] for r in rows], np.float32),
+            acc4=np.array([r['acc4'] for r in rows], np.float32))))
 
 
 def extract_dataset(dataset, zpath, out, workers=4):

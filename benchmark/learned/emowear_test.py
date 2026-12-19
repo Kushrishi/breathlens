@@ -139,7 +139,8 @@ def _one(args):
         a0 = start+w['t0']
         w['walking'] = overlap(a0, a0+wt.WINDOW, walk)
         w['away'] = overlap(a0, a0+wt.WINDOW, away)
-        del w['channels']
+        w['acc4'] = wm.acc_channels(acc32, w['t0'])
+        w['channels'] = w['channels'].astype(np.float32)
     meta['windows'] = len(rows)
     meta['missing_share'] = dict(ppg=float(np.isnan(ppg125).mean()), rsp=float(np.isnan(rsp125).mean()),
                                  acc=float(np.isnan(acc32).any(1).mean()))
