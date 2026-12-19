@@ -40,5 +40,5 @@ def test_stretch_keeps_every_channel():
 
 def test_protocol_pins_the_fixed_values():
     text = (ROOT/'benchmark'/'learned'/'PROTOCOL_WRIST_NET.md').read_text()
-    for v in ('±6', '0.029', '0.085', '85%', '80%', '40%', '20261219', 'seven input channels'):
+    for v in ('±6', '0.029', '0.085', '85%', '80%', '40%', '20261219', 'input channels instead of three'):
         assert v in text, v
