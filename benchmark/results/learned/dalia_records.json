@@ -1,0 +1,81 @@
+{
+ "source": "https://archive.ics.uci.edu/static/public/495/ppg+dalia.zip",
+ "sha256": "5772387956e34e2e2dc4c2ddbeb98cb70569d5112fa4c13ee98a17680b84a1f3",
+ "records": [
+  {
+   "record": "S1",
+   "seconds": 9212.0,
+   "windows": 1787
+  },
+  {
+   "record": "S10",
+   "seconds": 10648.0,
+   "windows": 1920
+  },
+  {
+   "record": "S11",
+   "seconds": 9048.0,
+   "windows": 1740
+  },
+  {
+   "record": "S12",
+   "seconds": 7914.0,
+   "windows": 2024
+  },
+  {
+   "record": "S13",
+   "seconds": 9136.0,
+   "windows": 2057
+  },
+  {
+   "record": "S14",
+   "seconds": 8958.0,
+   "windows": 1792
+  },
+  {
+   "record": "S15",
+   "seconds": 7939.0,
+   "windows": 1767
+  },
+  {
+   "record": "S2",
+   "seconds": 8205.0,
+   "windows": 1703
+  },
+  {
+   "record": "S3",
+   "seconds": 8741.0,
+   "windows": 1881
+  },
+  {
+   "record": "S4",
+   "seconds": 9150.0,
+   "windows": 2107
+  },
+  {
+   "record": "S5",
+   "seconds": 9305.0,
+   "windows": 1438
+  },
+  {
+   "record": "S6",
+   "seconds": 5250.0,
+   "windows": 429
+  },
+  {
+   "record": "S7",
+   "seconds": 9343.0,
+   "windows": 1738
+  },
+  {
+   "record": "S8",
+   "seconds": 8080.0,
+   "windows": 1709
+  },
+  {
+   "record": "S9",
+   "seconds": 8560.0,
+   "windows": 1656
+  }
+ ]
+}

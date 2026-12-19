@@ -512,6 +512,170 @@
         "No published result on these sets to rank against"
       ],
       "details": "docs/learned.md"
+    },
+    {
+      "id": "network-wesad-rank",
+      "question": "How does the network rank on wrist PPG against published networks?",
+      "status": "shown",
+      "answer": "5th of 8. Mean per-person error 2.88 breaths/min on 15 WESAD people, against 1.52 to 2.45 for four networks trained on WESAD; not separated from a 2025 transfer model (3.09).",
+      "measure": "mean over people of per-person mean absolute error, network",
+      "unit": "breaths/min",
+      "value": {
+        "from": "benchmark/results/learned/wesad_summary.json#/network_person_mae_mean",
+        "shown": 2.88,
+        "digits": 2
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "benchmark/results/learned/wesad_summary.json#/network_person_mae_ci/0",
+          "shown": 2.52,
+          "digits": 2
+        },
+        "high": {
+          "from": "benchmark/results/learned/wesad_summary.json#/network_person_mae_ci/1",
+          "shown": 3.35,
+          "digits": 2
+        },
+        "method": "percentile bootstrap over people, 4,000 draws"
+      },
+      "evidence": {
+        "level": 4,
+        "data": "WESAD (open for non-commercial research): 15 adults, wrist PPG (Empatica E4), chest respiration belt",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Every comparator was trained on WESAD; BreathLens never saw wrist PPG",
+        "Same data and metric, not the same windows or reference",
+        "15 young adults in one lab, mostly seated"
+      ],
+      "details": "docs/learned.md"
+    },
+    {
+      "id": "range-wrist",
+      "question": "Does the range hold on wrist PPG from a wearable?",
+      "status": "shown",
+      "answer": "Yes, but wide. Range v3 contained the reference 91.8% of the time for 15 WESAD people, above the pre-set 85%, at a mean half-width of 9.9 breaths/min.",
+      "measure": "share of one-minute windows whose range v3 90% range contained the belt-counted rate",
+      "unit": "%",
+      "value": {
+        "from": "benchmark/results/learned/wesad_summary.json#/v3_coverage",
+        "shown": 91.8,
+        "digits": 1,
+        "scale": 100
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "benchmark/results/learned/wesad_summary.json#/v3_coverage_ci/0",
+          "shown": 86.5,
+          "digits": 1,
+          "scale": 100
+        },
+        "high": {
+          "from": "benchmark/results/learned/wesad_summary.json#/v3_coverage_ci/1",
+          "shown": 95.9,
+          "digits": 1,
+          "scale": 100
+        },
+        "method": "percentile bootstrap over people, 4,000 draws"
+      },
+      "evidence": {
+        "level": 4,
+        "data": "WESAD (open for non-commercial research): 15 adults, wrist PPG, chest respiration belt",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Mean half-width 9.9 breaths/min, too wide to act on",
+        "Reference counted automatically from a chest belt",
+        "15 young adults in one lab",
+        "Parked as a limit: both open wrist sets are spent; no further wrist range version"
+      ],
+      "details": "docs/learned.md"
+    },
+    {
+      "id": "range-wrist-dalia",
+      "question": "Does a narrower wrist range, built on WESAD, hold on new wrist data?",
+      "status": "not shown",
+      "answer": "No. On 15 PPG-DaLiA people in daily life it contained the reference 59.9% of the time, far below the pre-set 85%. Range v3 held (85.9%) but at ±12.7 breaths/min.",
+      "measure": "share of one-minute windows whose 90% wrist range contained the belt-counted rate, all windows",
+      "unit": "%",
+      "value": {
+        "from": "benchmark/results/learned/dalia_summary.json#/all_windows/wrist_coverage",
+        "shown": 59.9,
+        "digits": 1,
+        "scale": 100
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "benchmark/results/learned/dalia_summary.json#/all_windows/wrist_coverage_ci/0",
+          "shown": 54.0,
+          "digits": 1,
+          "scale": 100
+        },
+        "high": {
+          "from": "benchmark/results/learned/dalia_summary.json#/all_windows/wrist_coverage_ci/1",
+          "shown": 65.2,
+          "digits": 1,
+          "scale": 100
+        },
+        "method": "percentile bootstrap over people, 4,000 draws"
+      },
+      "evidence": {
+        "level": 4,
+        "data": "PPG-DaLiA (CC BY 4.0): 15 adults, about 2.5 hours of daily life each, wrist PPG (Empatica E4), chest respiration belt",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Built on 15 mostly seated WESAD people only",
+        "Seated minutes alone reached 80.7%, still under target",
+        "Reference counted automatically from a chest belt",
+        "Parked as a limit: both open wrist sets are spent; no further wrist range version"
+      ],
+      "details": "docs/learned.md"
+    },
+    {
+      "id": "network-dalia-rank",
+      "question": "How does the network rank on daily-life wrist PPG against published networks?",
+      "status": "shown",
+      "answer": "7th of 8. Mean per-person error 5.78 breaths/min on 15 PPG-DaLiA people, against 2.29 to 4.65 for six networks trained on PPG-DaLiA; better only than A-P Synthetise (8.20).",
+      "measure": "mean over people of per-person mean absolute error, network, all windows",
+      "unit": "breaths/min",
+      "value": {
+        "from": "benchmark/results/learned/dalia_summary.json#/all_windows/network_person_mae_mean",
+        "shown": 5.78,
+        "digits": 2
+      },
+      "range": {
+        "kind": "confidence interval",
+        "level": 0.95,
+        "low": {
+          "from": "benchmark/results/learned/dalia_summary.json#/all_windows/network_person_mae_ci/0",
+          "shown": 4.83,
+          "digits": 2
+        },
+        "high": {
+          "from": "benchmark/results/learned/dalia_summary.json#/all_windows/network_person_mae_ci/1",
+          "shown": 7.01,
+          "digits": 2
+        },
+        "method": "percentile bootstrap over people, 4,000 draws"
+      },
+      "evidence": {
+        "level": 4,
+        "data": "PPG-DaLiA (CC BY 4.0): 15 adults, wrist PPG (Empatica E4), chest respiration belt",
+        "plan_fixed_first": true
+      },
+      "limits": [
+        "Every comparator was trained on PPG-DaLiA; BreathLens never saw it",
+        "Same data and metric, not the same windows (60 s against 32 s) or reference",
+        "Seated minutes alone: 3.16, not a published task"
+      ],
+      "details": "docs/learned.md"
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+ "multiplier": 4.621180793696963,
+ "v3_multiplier": 3.5764619132737723,
+ "width_ratio_vs_v3": 1.2921096060175545,
+ "mode": "spontaneous",
+ "level": 0.9,
+ "protocol": "benchmark/learned/PROTOCOL_RANGE_V6.md",
+ "scale_model": "range_v3_spontaneous.json",
+ "scale_model_sha256": "532ddb72c7be68c3b8dba456f4ae67bdc314b4e0bd5c06cfb5e09f8793f1eeed",
+ "calibration_people": 214,
+ "calibration_windows": 25867,
+ "calibration_sources": [
+  "test2 v3 calibration people",
+  "MIMIC PERform train_a"
+ ],
+ "ventilated": "range v3, unchanged"
+}

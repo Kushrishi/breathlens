@@ -230,6 +230,77 @@ nothing; only the address changed
 ([PROTOCOL_PERFORM.md](../benchmark/learned/PROTOCOL_PERFORM.md)). Full numbers:
 [perform_summary.json](../benchmark/results/learned/perform_summary.json).
 
+## Wrist PPG (WESAD): ranked against published networks
+
+A fresh test, fixed before WESAD was downloaded
+([PROTOCOL_WESAD.md](../benchmark/learned/PROTOCOL_WESAD.md)): 15 young adults,
+about 1.5 to 2 hours each, wrist PPG from a consumer wearable (Empatica E4) and a
+chest respiration belt, while they sat, stood, read, gave a talk and did mental
+arithmetic (Schmidt et al., ICMI 2018; scientific, non-commercial use). BreathLens
+had never used WESAD or any wrist PPG. Nothing was fitted. All 15 people were
+scored (23,222 windows).
+
+| 15 people, 95% intervals over people | Result |
+| --- | --- |
+| Network per-person error, mean | 2.88 breaths/min (2.52 to 3.35) |
+| Rank among 7 published results on WESAD | 5th of 8 |
+| Range v3 90% contained the reference (target at least 85%) | 91.8% (86.5 to 95.9): passed |
+| Mean half-width | ±9.9 breaths/min |
+| People covered at least 80% of the time (v3 / v4) | 93% / 93% |
+| Per-person error, network minus hybrid | −1.19 (−1.44 to −0.95): network better for all 15 |
+
+Published networks on WESAD, per-person mean absolute error, all trained on
+WESAD: RRWaveNet with transfer from BIDMC 1.52 and RRWaveNet 1.92, RespWatch 2.26
+and Bian et al. 2.45 (64-second windows; Osathitporn et al. 2023); Kazemi et al.'s
+transfer model 3.09, RRWaveNet as reproduced by them 3.38 and a multi-scale CNN
+3.46 (32-second windows; Kazemi et al. 2025). By the rule fixed in advance,
+BreathLens is worse than the four 64-second results, better than the last two,
+and not separated from Kazemi et al.'s 3.09.
+
+In plain terms: networks trained on WESAD people are about 1 breath/min more
+accurate than BreathLens, which has never seen wrist PPG. The range held on the
+wrist, but only by being wide. The comparison is the same data and metric, not
+the same windows: the published methods used their own reference and windows,
+and this test keeps only minutes where two breath detectors agree. Full numbers:
+[wesad_summary.json](../benchmark/results/learned/wesad_summary.json).
+
+## Narrowing the wrist range: the fix failed on PPG-DaLiA
+
+Range v3 held on WESAD but at ±9.9 breaths/min. A narrower wrist range was
+built on WESAD only, with targets fixed before any work
+([PROTOCOL_RANGE_WRIST.md](../benchmark/learned/PROTOCOL_RANGE_WRIST.md)): keep
+coverage at least 85% and be clearly narrower than v3 (upper end of the width
+ratio interval below 0.90). Of two candidates, a quality model refitted on WESAD
+won on WESAD (88.2% at ±7.3), was frozen with its file hash recorded, and was
+then tested once on PPG-DaLiA (Reiss et al., Sensors 2019; CC BY 4.0): 15
+adults, about 2.5 hours each of daily life (sitting, stairs, cycling, driving,
+lunch, walking, work) with an Empatica E4 on the wrist and a chest belt. Neither
+BreathLens nor the new range had seen it. All 15 people were scored (25,748
+windows).
+
+| 15 people, 95% intervals over people | All windows (primary) | Seated windows only |
+| --- | --- | --- |
+| New wrist range contained the reference (target at least 85%) | 59.9% (54.0 to 65.2): failed | 80.7% (73.3 to 87.6) |
+| Range v3 contained the reference | 85.9% (82.6 to 88.7) | 86.4% (77.9 to 93.5) |
+| Mean half-width, new / v3 | ±5.4 / ±12.7 | ±5.2 / ±6.9 |
+| Network per-person error, mean | 5.78 breaths/min (4.83 to 7.01) | 3.16 (2.52 to 3.85) |
+| Network minus hybrid | −0.56 (−0.89 to −0.24), 13 of 15 better | −1.73 (−2.24 to −1.22), 14 of 15 |
+
+The new range was narrower, as planned, but it failed the coverage target by a
+wide margin: what it learned about signal quality on 15 mostly seated lab
+people did not carry over to people moving through a normal day. It is not
+used. Range v3 passed on PPG-DaLiA too, but only at ±12.7 breaths/min across all
+activities. Wide is the honest answer on the wrist for now.
+
+Published results on PPG-DaLiA (per-person mean absolute error, 32-second
+windows, all trained on PPG-DaLiA; Kazemi et al. 2025): Kazemi et al. 2.29,
+multi-scale CNN 2.68, CNN 2.94, RRWaveNet 3.12, Smart Fusion 3.68, CycleGAN 4.65,
+A-P Synthetise 8.20. Over all windows BreathLens ranks 7th of 8: worse than six,
+better than only A-P Synthetise. Limited to seated minutes it reaches 3.16, but
+that is not the published task and gives no fair rank. As on WESAD, the same
+data and metric, not the same windows or reference. Full numbers:
+[dalia_summary.json](../benchmark/results/learned/dalia_summary.json).
+
 ## Published comparables: none found for the range
 
 No published method that we found gives a PPG breathing-rate range and reports
@@ -268,8 +339,13 @@ coverage appears, it is added here and ranked on the same data.
 - The range does not hold in atrial fibrillation: 73.1% coverage in AF against
   91.5% without (section above). Do not use it for people with an irregular
   heart rhythm.
-- Training and test data are adults in hospital, mostly anaesthetised. Moving,
-  awake people, children and wearables are untested.
+- Training and test data are adults in hospital, mostly anaesthetised. Children
+  are untested.
+- On wrist PPG the range is too wide to act on: range v3 held on WESAD (±9.9
+  breaths/min) and PPG-DaLiA (±12.7), and a narrower wrist range built on WESAD
+  failed its fresh test (59.9% against 85%). Both open wrist sets with a breathing
+  reference are now spent, so wrist range work is parked as a stated limit, not
+  continued. It reopens only with an unseen wrist dataset and a new method.
 - A research output, not a clinical alarm limit.
 - Against an established quality index (withhold a reading when the modulation
   estimates disagree by an SD above 4 breaths/min, after Karlen et al. 2013),

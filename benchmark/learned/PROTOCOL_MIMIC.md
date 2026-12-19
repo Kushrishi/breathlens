@@ -12,6 +12,8 @@ secondaries.
 * Range v3: `PROTOCOL_RANGE_V3.md` (three tests at the 90% level).
 * Range v4: `PROTOCOL_RANGE_V4.md` (share of people at 80% coverage or more,
   with a width cap against v3).
+* Range v6: `PROTOCOL_RANGE_V6.md` (one recalibrated spontaneous multiplier;
+  scored with the same primary and width rules as its MIMIC-IV test).
 
 ## Secondary: device-form accuracy
 
