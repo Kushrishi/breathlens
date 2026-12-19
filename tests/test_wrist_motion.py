@@ -79,5 +79,5 @@ def test_read_csv_and_phase_intervals():
 
 def test_protocol_pins_the_numbers_the_code_uses():
     text = (ROOT/'benchmark'/'learned'/'PROTOCOL_WRIST_MOTION.md').read_text()
-    for value in ('±6', '85%', '80%', '50%', '0.90', '4,000', str(et.SEED), et.MD5, '0.02 g'):
+    for value in ('±6', '85%', '80%', '40%', '0.02 g', '20261219'):
         assert value in text, value

@@ -38,6 +38,7 @@ import wesad_test as wt  # noqa: E402
 
 ACC_FS, BVP_FS = 32, 64
 ACC_UNIT = 64.0              # Empatica E4: 1/64 g per count
+ACC_TO_COUNTS = dict(wesad=1.0, dalia=64.0)   # WESAD pickles store counts, PPG-DaLiA pickles store g
 BAND = (0.1, 0.7)            # breathing band, Hz
 EPOCH_S = 1.0
 MOVING_SD = 0.02             # g; a 1-second epoch counts as moving above this spread
@@ -102,7 +103,8 @@ def _one(args):
     ppg, resp = wt.signals(obj)
     rec = auricle.record_from_arrays(rid, ppg, resp, np.zeros(len(ppg)), float(wt.FS))
     rows = [] if rec is None else extract.process(rec, wt.WINDOW, wt.STEP)
-    acc, bvp = obj['signal']['wrist']['ACC'], obj['signal']['wrist']['BVP']
+    acc = np.asarray(obj['signal']['wrist']['ACC'], float)*ACC_TO_COUNTS[dataset]
+    bvp = obj['signal']['wrist']['BVP']
     for w in rows:
         w['neural'] = neural.rate(w['channels'])
         w['session'] = rid

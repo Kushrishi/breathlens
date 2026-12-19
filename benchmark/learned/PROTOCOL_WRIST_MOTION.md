@@ -66,8 +66,10 @@ the freeze.
 
 ## Part B: fresh test on EmoWear, run once
 
-Written after the development gate, before EmoWear is downloaded (see the end
-of this file).
+Written after the development gate, before EmoWear is downloaded. **Not
+reached: the development gate failed (below). EmoWear has not been
+downloaded and stays unseen.** `emowear_test.py` (reader checked on synthetic
+files only) is kept for the next attempt.
 
 ## What happens next, decided now
 
@@ -88,6 +90,51 @@ of this file).
   and running.
 * No changes after a freeze. Any deviation is recorded and the result is then
   labelled exploratory. Each dataset is tested once.
+
+## Development result (19 December 2026, local run, WESAD and PPG-DaLiA only)
+
+**Gate not met.** The range almost never answers: under ±6 it gives a reading
+for 1.7% of PPG-DaLiA windows (built on WESAD) and 0.5% of WESAD windows
+(built on PPG-DaLiA), against the 40% needed. Coverage on those few windows is
+high (99.8% and 98.4%), but that is not a usable range.
+
+| Direction | Windows | Answered | Coverage when answered | Mean half-width | Gate |
+| --- | ---: | ---: | ---: | ---: | --- |
+| WESAD to PPG-DaLiA | 25,748 | 1.7% | 99.8% | ±5.0 | fail (answered share; level 2 coverage on 1 window) |
+| PPG-DaLiA to WESAD | 23,222 | 0.5% | 98.4% | ±4.9 | fail (answered share) |
+
+Movement level cut points (pooled tertiles of accelerometer spread): 0.029 and
+0.085 g. Per-level 90% multipliers 6.9 to 9.1 times the scale. Full numbers:
+`benchmark/results/learned/wrist_motion_dev.json`.
+
+**Why: the centre, not the movement gate.** The network's own error is too
+large for a ±6 range even when the wrist is still. 90th percentile of the
+network's absolute error (breaths/min), by movement level:
+
+| Data | Still | Light | Moving | Seated minutes |
+| --- | ---: | ---: | ---: | ---: |
+| WESAD | 6.5 | 6.5 | 7.1 | |
+| PPG-DaLiA | 7.3 | 7.4 | 14.8 | 7.5 |
+
+Weighted by person, the still-level 90th percentile is 8.3 (WESAD) and 8.6
+(PPG-DaLiA). Movement doubles the error on PPG-DaLiA, so the accelerometer
+does separate bad minutes, but at rest a 90% range around this centre needs
+about ±8, wider than the ±6 cap. The scale model can still find a small set of
+very good windows (range v3's narrowest 1.7% cover 91% at ±1.7), which is
+why the few answered windows are covered.
+
+**Recorded deviation (development only).** The first development run read
+PPG-DaLiA's accelerometer in the wrong unit (its pickles store g, WESAD's
+store 1/64 g counts), so the movement inputs were not comparable between the
+two datasets and that run's gate result (also a fail) is void. The protocol
+already said "in g"; the reader was fixed to match it, PPG-DaLiA's movement
+inputs were recomputed and the gate was run again with no other change. The
+numbers above are from the corrected run.
+
+**Next move (decided in advance, above):** replace the centre with a network
+trained on wrist pulse plus accelerometer, using WESAD and PPG-DaLiA as
+training data, under its own protocol, then the same gate and the same
+EmoWear test. EmoWear is still unseen and remains the fresh test for that.
 
 ## Files
 
