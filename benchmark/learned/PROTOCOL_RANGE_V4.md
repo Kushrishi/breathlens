@@ -89,3 +89,37 @@ labelled as such.
 Retraining the network on every development set is a separate change. It will
 be frozen in its own protocol before MIMIC, and v4's scale model would then be
 refitted under that protocol, not this one.
+
+## Power check
+
+Added on 2026-12-18, before any MIMIC-III-Ext-PPG data was downloaded. The
+tests above are unchanged except for the minimum below.
+
+Each person's own coverage is either 80% or more or not, so the share of such
+people is binomial over people. Simulated chances of passing, 4,000 draws
+(`power/range_v4_power.py`, seed 20261218):
+
+| People in a mode | True share 0.70 | 0.75 | 0.786 (development) | 0.85 |
+|---|---|---|---|---|
+| Test 1 (share at least 75%), 60 people | 24% | 57% | 79% | 98% |
+| Test 1, 200 people | 7% | 53% | 90% | 100% |
+| Test 1, 1,000 people | 0% | 52% | 100% | 100% |
+| Test 2 (interval reaches 80%), 60 people | 67% | 90% | 97% | 100% |
+| Test 2, 200 people | 12% | 66% | 95% | 100% |
+| Test 2, 1,000 people | 0% | 3% | 80% | 100% |
+
+What this means:
+
+* With few people, test 1 passes too easily: at 60 people a range whose true
+  share is only 70% passes one time in four. **Minimum added:** a breathing mode
+  with fewer than 200 eligible people (at least 10 windows each) is reported as
+  not established, not as passed or failed.
+* With many people, test 2 gets strict: at 1,000 people it passes only if the
+  true share is close to 78% or more. At the development share (78.6%) power is
+  about 80% to 95% across 200 to 1,000 people.
+* The width test (upper end of the v4 over v3 ratio at most 1.6) is not
+  simulated: development gave 1.03 to 1.05, far from the cap.
+* Because test 2 can fail on a large cohort even when v4 is useful, the report
+  will also give the share of people at 80% or more for v4 and v3 side by side,
+  with the paired difference and its person-bootstrap interval. This is a
+  secondary, not a pass rule.
