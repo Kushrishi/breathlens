@@ -5,7 +5,6 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'benchmark'/'learned'))
@@ -24,8 +23,12 @@ def test_pickle_loader_reads_arrays_and_blocks_code():
     obj = {'signal': {'wrist': {'BVP': np.arange(6.0).reshape(-1, 1)}}, 'subject': 'S2'}
     back = wt.load_pickle(pickle.dumps(obj, protocol=2))
     assert np.array_equal(back['signal']['wrist']['BVP'], obj['signal']['wrist']['BVP'])
-    with pytest.raises(pickle.UnpicklingError):
+    try:
         wt.load_pickle(pickle.dumps(_Evil(), protocol=2))
+    except pickle.UnpicklingError:
+        pass
+    else:
+        raise AssertionError('a pickle that runs code was not blocked')
 
 
 def test_resampling_keeps_duration_and_rate():
