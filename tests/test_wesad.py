@@ -28,7 +28,7 @@ def test_pickle_loader_reads_arrays_and_blocks_code():
     except pickle.UnpicklingError:
         pass
     else:
-        raise AssertionError('a pickle that runs code was not blocked')
+        raise AssertionError('the loader ran a pickled callable')
 
 
 def test_resampling_keeps_duration_and_rate():

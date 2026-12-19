@@ -1,0 +1,58 @@
+{
+ "protocol": "benchmark/learned/PROTOCOL_RANGE_V6.md",
+ "mode": "spontaneous",
+ "rule": {
+  "coverage_at_least": 0.85,
+  "width_ratio_at_most": 1.6,
+  "min_people": 20
+ },
+ "sets": {
+  "perform_test_a": {
+   "people": 99,
+   "windows": 9691,
+   "coverage": {
+    "v6": 0.8848416056134558,
+    "v3": 0.8208647198431535
+   },
+   "coverage_ci_v6": [
+    0.8346127471858406,
+    0.9276923617157963
+   ],
+   "coverage_ci_v3": [
+    0.7627012212532708,
+    0.8727739088804973
+   ],
+   "mean_half_width": {
+    "v6": 9.96868830711388,
+    "v3": 7.715048522732247
+   },
+   "width_ratio_v6_over_v3": 1.2921096060175545,
+   "counted": true,
+   "passes": true
+  },
+  "auricle_rest": {
+   "people": 67,
+   "windows": 8081,
+   "coverage": {
+    "v6": 0.9238955574805099,
+    "v3": 0.8758816978096771
+   },
+   "coverage_ci_v6": [
+    0.8964322115108935,
+    0.9473037116774713
+   ],
+   "coverage_ci_v3": [
+    0.8362712602729071,
+    0.9089512991186507
+   ],
+   "mean_half_width": {
+    "v6": 7.871712798597436,
+    "v3": 6.092140141933509
+   },
+   "width_ratio_v6_over_v3": 1.2921096060175545,
+   "counted": true,
+   "passes": true
+  }
+ },
+ "goes_to_fresh_test": true
+}

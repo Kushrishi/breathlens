@@ -1,0 +1,28 @@
+{
+ "edges": [
+  2.0,
+  5.0
+ ],
+ "multipliers": [
+  6.427770633547867,
+  8.542677762750309,
+  13.161535902110245
+ ],
+ "windows_per_bin": [
+  12970,
+  6487,
+  2400
+ ],
+ "fallback_bins": [],
+ "v3_multiplier": 2.3579361940425936,
+ "mode": "ventilated",
+ "protocol": "benchmark/learned/PROTOCOL_RANGE_V5.md",
+ "scale_model": "range_v3_ventilated.json",
+ "scale_model_sha256": "d0f2aad7a8d73ec4c3023b672e03e28dd3057b1102653c002047e0d8eef16e94",
+ "calibration_people": 156,
+ "calibration_windows": 21857,
+ "calibration_sources": [
+  "test2 v3 calibration people",
+  "MIMIC PERform train_a"
+ ]
+}
