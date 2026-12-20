@@ -77,3 +77,24 @@ def test_resampling_keeps_gaps_and_rate():
     ok = np.isfinite(y)
     assert np.nanmax(np.abs(y[ok]-np.sin(2*np.pi*0.25*g[ok]))) < 1e-3
     assert np.isnan(y[(g > 1000/fs+0.02) & (g < 1099/fs-0.02)]).all()
+
+
+def test_multi_signal_flac_reads_the_right_channel(tmp_path):
+    """Several signals can share one FLAC file; each is read from its own channel
+    (the first MIMIC-IV run could not read these; deviation note of 20 Dec 2026)."""
+    try:
+        import soundfile as sf
+    except ImportError:  # optional: only the fresh-test workflow installs it
+        return
+    a = (np.sin(np.arange(4000)/30)*2000).astype(np.int16)
+    b = (np.cos(np.arange(4000)/7)*1000).astype(np.int16)
+    sf.write(str(tmp_path/'m.dat'), np.column_stack([a, b, -a]), 125, format='FLAC', subtype='PCM_16')
+    sig = dict(fmt='516', spf=1, gain=100.0, baseline=0.0)
+    x = m4.read_signal(tmp_path/'m.dat', sig, 4000, channel=1, channels=3)
+    assert np.allclose(x, b/100.0)
+    try:
+        m4.read_signal(tmp_path/'m.dat', sig, 4000, channel=0, channels=2)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('a channel-count mismatch was not caught')

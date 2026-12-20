@@ -41,9 +41,10 @@ calibration. Intervals are 95% bootstrap intervals over patients.
 | Width against a fixed-width range calibrated the same way | whole interval below 1 | 0.57 (0.52 to 0.62) | yes |
 | Error in the half of readings the model trusts most, minus the same for the agreement rule | whole interval below 0 | 0.68 vs 1.47 breaths/min, difference −1.10 to −0.53 | yes |
 
-In plain terms: the ranges held about as often as promised, they were 43%
-narrower on average than a one-size range (±3.3 against ±5.8 breaths/min), and
-the readings the model trusted most were twice as accurate as those picked by
+In plain terms: the ranges held about as often as promised, they were narrower
+on average than a one-size range (±3.3 against ±5.8 breaths/min) that covered
+more often (90.6%); compared at matched coverage after the test, about a fifth
+narrower (±4.5 at 94.8% against ±5.8 at 90.6%). The readings the model trusted most were twice as accurate as those picked by
 how well the six rates agreed, which is what BreathLens used before.
 
 The 80% and 95% ranges covered 76.1% and 94.8%. Full numbers:
@@ -218,7 +219,9 @@ spontaneous-breathing range is primary.
 
 The network beat the hybrid again, on a fifth set of people. The range
 under-covered even though it was wide: the whole interval sits below 85%, and
-the ventilated-mode range covered only 53%. Each set alone told the same story
+the ventilated-mode range, applied to all windows (breathing mode is not
+recorded in this set), covered only 53%; that is not a test on ventilated
+patients. Each set alone told the same story
 (training adults 77.6%, testing adults 82.1%). In plain terms: in ICU patients
 the estimate is still better than the simpler method, but its error is larger
 than in any earlier test and the range does not widen enough to stay honest.

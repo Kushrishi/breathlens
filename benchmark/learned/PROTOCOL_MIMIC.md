@@ -147,3 +147,23 @@ or by 10-second PPG segment hash (`af_records.json`) are removed and counted.
 The same rule applies to the MIMIC PERform training and testing adults
 (`PROTOCOL_PERFORM.md`, `perform_records.json`), added on 2026-12-16 before
 any data of either set was opened.
+
+**Amendment, 20 December 2026, before any MIMIC-III-Ext-PPG data was opened
+(access still pending).** The subject-ID half of this rule could not work as
+written for MIMIC PERform: its headers give a waveform record number (for
+example 3000190) as "Original Subject ID", not a MIMIC-III subject. The AF
+test's headers do give subjects (for example p000946). So:
+
+* PERform and AF records are mapped to MIMIC-III subjects through the open
+  MIMIC-III Waveform Database Matched Subset file list (`perform_subjects.py`,
+  `perform_subjects.json`; no signal read). Result: all 35 AF records map to 35
+  subjects; **82 of the 200 PERform records map to 82 subjects, and 118 (58
+  training, 60 testing) are not in the matched subset and cannot be mapped.**
+* Before scoring, Ext-PPG records of any mapped subject (117 subjects) are
+  removed and counted, as are records matching any PERform or AF segment hash.
+* Range v6 is calibrated on PERform `train_a`. Because 58 of its 100
+  calibration records cannot be mapped, patient overlap between the
+  calibration set and Ext-PPG **cannot be excluded**. The Ext-PPG result is
+  therefore reported as "new recordings; patient overlap with the calibration
+  set not excluded", not as a confirmatory test on new patients. Ranges v1 to
+  v3 were not calibrated on PERform, so this limit applies to v6 only.

@@ -1,0 +1,129 @@
+{
+ "protocol": "benchmark/learned/PROTOCOL_WRIST_MOTION.md",
+ "level_edges": [
+  0.028592639328309646,
+  0.0852322976821037
+ ],
+ "cap": 6.0,
+ "note": "Development only: WESAD and PPG-DaLiA were already spent as fresh tests.",
+ "wesad": {
+  "windows": 23222,
+  "left_out": []
+ },
+ "dalia": {
+  "windows": 25748,
+  "left_out": []
+ },
+ "directions": {
+  "wesad_to_dalia": {
+   "people": 15,
+   "windows": 25748,
+   "answered_share": 0.01662265030293615,
+   "coverage_answered": 0.9976635514018691,
+   "mean_half_width_answered": 5.032918791605221,
+   "levels": [
+    {
+     "level": 0,
+     "windows": 5038,
+     "answered": 418,
+     "answered_share": 0.08296943231441048,
+     "coverage_answered": 1.0,
+     "mean_half_width_answered": 5.019553634100159
+    },
+    {
+     "level": 1,
+     "windows": 6839,
+     "answered": 9,
+     "answered_share": 0.0013159818686942536,
+     "coverage_answered": 1.0,
+     "mean_half_width_answered": 5.552617113159642
+    },
+    {
+     "level": 2,
+     "windows": 13871,
+     "answered": 1,
+     "answered_share": 7.209285559801023e-05,
+     "coverage_answered": 0.0,
+     "mean_half_width_answered": 5.94226973473147
+    }
+   ],
+   "share_people_covered_80": 1.0,
+   "seated": {
+    "windows": 7087,
+    "answered_share": 0.053760406377874985,
+    "coverage_answered": 1.0
+   },
+   "v3_all": {
+    "coverage": 0.8585909585210502,
+    "mean_half_width": 12.70836800571051
+   },
+   "v3_matched_share": {
+    "coverage": 0.9112149532710281,
+    "mean_half_width": 1.70096067240541
+   },
+   "multipliers": [
+    6.920354794372537,
+    8.148978918534059,
+    7.513545796342758
+   ],
+   "gate": {
+    "coverage_85": true,
+    "every_level_80": false,
+    "answered_40": false
+   }
+  },
+  "dalia_to_wesad": {
+   "people": 15,
+   "windows": 23222,
+   "answered_share": 0.005382826629919904,
+   "coverage_answered": 0.984,
+   "mean_half_width_answered": 4.890468030122457,
+   "levels": [
+    {
+     "level": 0,
+     "windows": 11285,
+     "answered": 114,
+     "answered_share": 0.010101905183872398,
+     "coverage_answered": 0.9824561403508771,
+     "mean_half_width_answered": 4.844222971567206
+    },
+    {
+     "level": 1,
+     "windows": 9484,
+     "answered": 11,
+     "answered_share": 0.001159848165331084,
+     "coverage_answered": 1.0,
+     "mean_half_width_answered": 5.369735000604162
+    },
+    {
+     "level": 2,
+     "windows": 2453,
+     "answered": 0,
+     "answered_share": 0.0,
+     "coverage_answered": null,
+     "mean_half_width_answered": null
+    }
+   ],
+   "share_people_covered_80": 1.0,
+   "v3_all": {
+    "coverage": 0.9184394109034536,
+    "mean_half_width": 9.94718357489548
+   },
+   "v3_matched_share": {
+    "coverage": 0.896,
+    "mean_half_width": 1.7766838656552983
+   },
+   "multipliers": [
+    9.07560448803408,
+    6.8280807452408,
+    7.153163422104162
+   ],
+   "gate": {
+    "coverage_85": true,
+    "every_level_80": true,
+    "answered_40": false
+   }
+  }
+ },
+ "gate_met": false
+}
