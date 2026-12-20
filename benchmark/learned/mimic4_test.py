@@ -83,15 +83,20 @@ def frames_needed(frame_fs):
     return int(math.ceil(MINUTES*60*frame_fs))
 
 
-def read_signal(path, sig, frames):
-    """Physical values of a one-signal file (FLAC format 516 or format 16), first `frames` frames."""
+def read_signal(path, sig, frames, channel=0, channels=1):
+    """Physical values of one signal (FLAC format 516 or format 16), first `frames` frames.
+
+    A FLAC file can hold several signals as channels, in the order the header lists
+    the signals stored in that file; `channel` is this signal's place in that order.
+    (Fixed 20 Dec 2026: the first run read one-signal files only; see the deviation
+    note in PROTOCOL_RANGE_V6.md.)"""
     n = frames*sig['spf']
     if sig['fmt'] == '516':
         import soundfile
         raw, _ = soundfile.read(str(path), dtype='int16', frames=n, always_2d=True)
-        if raw.shape[1] != 1:
-            raise ValueError(f'{path}: expected one signal per file, got {raw.shape[1]}')
-        raw = raw[:, 0]
+        if raw.shape[1] != channels:
+            raise ValueError(f'{path}: header lists {channels} signal(s) in this file, FLAC has {raw.shape[1]}')
+        raw = raw[:, channel]
     elif sig['fmt'] == '16':
         raw = np.fromfile(path, dtype='<i2', count=n)
     else:
@@ -130,7 +135,8 @@ def load_segment(folder, header):
     out = []
     for name in ('pleth', 'resp'):
         s = find(header['signals'], name)
-        x = read_signal(Path(folder)/s['file'], s, frames)
+        same = [t for t in header['signals'] if t['file'] == s['file']]
+        x = read_signal(Path(folder)/s['file'], s, frames, same.index(s), len(same))
         out.append(to_rate(x, header['frame_fs']*s['spf'], FS, MINUTES*60))
     return out
 

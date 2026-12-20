@@ -115,3 +115,32 @@ as wide as v3 everywhere. On seen data it passed:
 
 v6 goes to the fresh tests unchanged. Files:
 `benchmark/results/learned/range_v6_spontaneous.json`, `range_v6_dev.json`.
+
+## Deviation note (20 December 2026, written before any rescoring)
+
+The first MIMIC-IV run (Actions run 50488272646, results on branch
+`mimic4-results-50488272646`, not merged) scored 123 of the 198 patients. Of
+the 75 not scored, 24 follow this protocol's rules (20 with no ten-minute
+segment holding Pleth and Resp, 3 with no scored window, 1 with fewer than 10
+windows). The other **51 were dropped by a reader error**: their segment
+stores several signals in one FLAC file, and `mimic4_test.py` read only
+one-signal files ("expected one signal per file"). That is a code limit, not a
+rule of this protocol, so the first run is **not** the protocol as written.
+
+Change: the reader now takes each signal from its own channel of a
+multi-signal FLAC file, in the order the header lists the signals stored in
+that file (`tests/test_mimic4.py`). Nothing else changes: the same selection
+rules, windows, reference, range v6 model (SHA-256 unchanged), pass rule and
+intervals.
+
+Rescoring: the run step is repeated over all 198 patients with the fixed
+reader (it is deterministic, so the 127 patients read before must give the
+same windows; this is checked and reported). Reported side by side:
+
+1. the first run's 123 scored patients, as already scored (unchanged); and
+2. the full cohort with the fixed reader, which is the result of this
+   protocol as written.
+
+Only the full-cohort result may be called a pass or a fail of this test. The
+first-run numbers are reported as a partial result. This is protocol
+completion on the same frozen selection, not a second test.
