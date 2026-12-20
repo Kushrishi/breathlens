@@ -6,23 +6,23 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 | Question | Answer | Checked on |
 | --- | --- | --- |
-| [How close is it to a breathing reference on unseen surgical patients?](#held-out-error) | Shown | Level 4, independent data |
-| [Does it reach the accuracy a cleared pulse oximeter states?](#device-figures) | Unclear | Level 4, independent data |
-| [How close is it on intensive-care patients?](#bidmc-error) | Shown | Level 2, development data |
-| [Is the hybrid estimator better than the default one?](#hybrid-vs-default) | Unclear | Level 4, independent data |
-| [Does each reading's 90% range contain the true rate about 90% of the time on unseen patients?](#reading-range-coverage) | Shown | Level 3, held-out data |
-| [Is the neural network's estimate more accurate than the hybrid on unseen patients?](#neural-error) | Shown | Level 3, held-out data |
-| [Does the 90% range hold for patients breathing on their own?](#range-spontaneous) | Not shown | Level 3, held-out data |
-| [Does a range centred on the network hold for adults breathing on their own?](#range-v3-fresh) | Shown | Level 4, independent data |
-| [Is the network still more accurate for patients breathing on their own?](#neural-spontaneous) | Shown | Level 3, held-out data |
-| [Does the range still hold when the heart rhythm is irregular (atrial fibrillation)?](#range-af) | Not shown | Level 4, independent data |
-| [How does the network rank against published networks on intensive-care patients?](#bidmc-network-rank) | Shown | Level 2, development data |
-| [Does the range hold in critically ill adults on bedside monitors?](#range-icu) | Not shown | Level 4, independent data |
-| [Is the network more accurate than the simpler hybrid in ICU adults?](#network-icu) | Shown | Level 4, independent data |
-| [How does the network rank on wrist PPG against published networks?](#network-wesad-rank) | Shown | Level 4, independent data |
-| [Does the range hold on wrist PPG from a wearable?](#range-wrist) | Shown | Level 4, independent data |
-| [Does a narrower wrist range, built on WESAD, hold on new wrist data?](#range-wrist-dalia) | Not shown | Level 4, independent data |
-| [How does the network rank on daily-life wrist PPG against published networks?](#network-dalia-rank) | Shown | Level 4, independent data |
+| [How close is it to a breathing reference on unseen surgical patients?](#held-out-error) | Criterion met | Level 4, independent data |
+| [Does it reach the accuracy a cleared pulse oximeter states?](#device-figures) | Inconclusive (criterion set afterwards) | Level 3, held-out or reused data |
+| [How close is it on intensive-care patients?](#bidmc-error) | Criterion met | Level 2, development data |
+| [Is the hybrid estimator better than the default one?](#hybrid-vs-default) | Inconclusive | Level 3, held-out or reused data |
+| [Does each reading's 90% range contain the reference rate about 90% of the time on unseen patients?](#reading-range-coverage) | Criterion met | Level 3, held-out or reused data |
+| [Is the neural network's estimate more accurate than the hybrid on unseen patients?](#neural-error) | Criterion met | Level 3, held-out or reused data |
+| [Does the 90% range hold for patients breathing on their own?](#range-spontaneous) | Criterion not met | Level 3, held-out or reused data |
+| [Does a range centred on the network hold for adults breathing on their own?](#range-v3-fresh) | Criterion met | Level 4, independent data |
+| [Is the network still more accurate for patients breathing on their own?](#neural-spontaneous) | Criterion met | Level 3, held-out or reused data |
+| [Does the range still hold when the heart rhythm is irregular (atrial fibrillation)?](#range-af) | Criterion not met | Level 4, independent data |
+| [How does the network rank against published networks on intensive-care patients?](#bidmc-network-rank) | Criterion met | Level 2, development data |
+| [Does the range hold in critically ill adults on bedside monitors?](#range-icu) | Criterion not met | Level 4, independent data |
+| [Is the network more accurate than the simpler hybrid in ICU adults?](#network-icu) | Criterion met | Level 4, independent data |
+| [How does the network rank on wrist PPG against published networks?](#network-wesad-rank) | Criterion met | Level 4, independent data |
+| [Does the range hold on wrist PPG from a wearable?](#range-wrist) | Criterion met | Level 4, independent data |
+| [Does a narrower wrist range, built on WESAD, hold on new wrist data?](#range-wrist-dalia) | Criterion not met | Level 4, independent data |
+| [How does the network rank on daily-life wrist PPG against published networks?](#network-dalia-rank) | Criterion met | Level 4, independent data |
 
 **Next check:** Range v3 and v4 and device-form accuracy on new MIMIC-III-Ext-PPG patients, tests fixed in advance in the MIMIC protocol, and a 40-session real-phone test of the camera page.
 
@@ -30,13 +30,13 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How close is it to a breathing reference on unseen surgical patients?
 
-**Shown.** Within about 2 breaths per minute for a typical recording, on a dataset opened only after the method was fixed.
+**Criterion met.** Within about 2 breaths per minute for a typical recording, on a dataset opened only after the method was fixed.
 
 | | |
 | --- | --- |
 | Number | 1.88 breaths/min: median, across recordings, of each recording's mean absolute error on 64-second windows (hybrid estimator) |
 | Uncertainty | Middle half of recordings: 1.20 to 2.63 breaths/min (interquartile range of per-recording errors) |
-| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): VitalDB, 35 surgical recordings with a capnography breathing reference. Plan fixed before the result was seen. |
+| Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): VitalDB, 35 surgical recordings with a capnography breathing reference. Plan fixed before the result was seen. |
 | Does not show | Anaesthetized adults lying still; not people moving, children or phone cameras. A typical error, not a range for any single reading. A research benchmark, not a clinical validation. |
 | Details | [docs/benchmark.md](../docs/benchmark.md) |
 
@@ -44,13 +44,13 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does it reach the accuracy a cleared pulse oximeter states?
 
-**Unclear.** Close, but not shown. On unseen surgical patients its root-mean-square error was 2.74 breaths/min, under the 3 breaths/min a cleared device states, but the interval reaches 3.31.
+**Inconclusive (criterion set afterwards).** Close, but not shown. On unseen surgical patients its root-mean-square error was 2.74 breaths/min, under the 3 breaths/min a cleared device states, but the interval reaches 3.31.
 
 | | |
 | --- | --- |
 | Number | 2.74 breaths/min: root-mean-square error over all 64-second windows with a reference of 4 to 70 breaths/min (hybrid estimator), the form used in device clearances such as Masimo RRp (FDA K193242) |
 | Uncertainty | 95% interval: 2.22 to 3.31 breaths/min (bootstrap over recordings, 4,000 resamples) |
-| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): VitalDB, 35 surgical recordings with a capnography reference, opened after the method was fixed. Plan not fixed in advance. |
+| Checked on | Level 3 of 5, held-out or reused data (real data kept aside until the method was fixed, or data an earlier test had already examined): VitalDB, 35 surgical recordings with a capnography reference, opened after the method was fixed. Plan not fixed in advance. |
 | Does not show | The device figure comes from the maker's own testing on its own subjects; this compares numbers, not devices. This way of scoring was chosen after the held-out errors were known. 35 recordings; more would narrow the interval. A retest on MIMIC-III-Ext-PPG, for the network and the hybrid, is fixed in advance in the MIMIC protocol. |
 | Details | [docs/benchmark.md](../docs/benchmark.md) |
 
@@ -58,7 +58,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How close is it on intensive-care patients?
 
-**Shown.** About as close as on surgical patients. These recordings had been used to score earlier estimators, so they are not fully unseen.
+**Criterion met.** About as close as on surgical patients. These recordings had been used to score earlier estimators, so they are not fully unseen.
 
 | | |
 | --- | --- |
@@ -72,27 +72,27 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Is the hybrid estimator better than the default one?
 
-**Unclear.** Not established. On the held-out surgical data the hybrid was slightly better in 22 of 35 recordings, but the interval includes no difference, and on BIDMC it was not better.
+**Inconclusive.** Not established. On the held-out surgical data the hybrid was slightly better in 22 of 35 recordings, but the interval includes no difference, and on BIDMC it was not better.
 
 | | |
 | --- | --- |
 | Number | −0.11 breaths/min: median per-recording difference in error, hybrid minus default |
 | Uncertainty | 95% interval: −0.99 to 0.08 breaths/min (percentile bootstrap over recordings, 5,000 resamples) |
-| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): VitalDB, the same 35 surgical recordings. Plan fixed before the result was seen. |
+| Checked on | Level 3 of 5, held-out or reused data (real data kept aside until the method was fixed, or data an earlier test had already examined): VitalDB, the same 35 surgical recordings. Plan fixed before the result was seen. |
 | Does not show | 35 recordings cannot rule out a difference of up to about 1 breath per minute. Not retested: the network estimate had a lower error than both on every test since, so the network replaces this comparison. |
 | Details | [docs/benchmark.md](../docs/benchmark.md) |
 
 <a id="reading-range-coverage"></a>
 
-## Does each reading's 90% range contain the true rate about 90% of the time on unseen patients?
+## Does each reading's 90% range contain the reference rate about 90% of the time on unseen patients?
 
-**Shown.** Close to it on ventilated surgical patients: 87.2% on 93 patients no model had seen (88.7% on 149 more), with ranges 43% narrower than a fixed-width range. Not for patients breathing on their own (73%).
+**Criterion met.** Close to it on ventilated surgical patients: 87.2% on 93 patients no model had seen (88.7% on 149 more), with ranges about a fifth narrower than a fixed-width range at matched coverage. Not for patients breathing on their own (73%).
 
 | | |
 | --- | --- |
 | Number | 87.2 %: share of one-minute windows whose learned 90% range contained the capnography reference |
 | Uncertainty | 95% interval: 82.6 to 91.2 % (percentile bootstrap over patients, 2,000 draws) |
-| Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): VitalDB, 93 surgical patients (IDs 3001 to 3106) kept aside until the model and protocol were committed; other VitalDB patients were used in development. Plan fixed before the result was seen. |
+| Checked on | Level 3 of 5, held-out or reused data (real data kept aside until the method was fixed, or data an earlier test had already examined): VitalDB, 93 surgical patients (IDs 3001 to 3106) kept aside until the model and protocol were committed; other VitalDB patients were used in development. Plan fixed before the result was seen. |
 | Does not show | Average over windows; some patients' ranges miss more often. Only 73% for patients breathing on their own (second test). Does not hold on simulated phone-camera signals (81% and 72%). Anaesthetized adults in hospital. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
@@ -100,13 +100,13 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Is the neural network's estimate more accurate than the hybrid on unseen patients?
 
-**Shown.** Yes, on these mostly ventilated patients: a typical error of 0.19 breaths per minute against 1.60, better for 90 of 93. For patients breathing on their own the gap is smaller: 1.65 against 2.76 (second test).
+**Criterion met.** Yes, on these mostly ventilated patients: a typical error of 0.19 breaths per minute against 1.60, better for 90 of 93. For patients breathing on their own the gap is smaller: 1.65 against 2.76 (second test).
 
 | | |
 | --- | --- |
 | Number | −1.13 breaths/min: median over patients of (network minus hybrid) mean absolute error, 60-second windows |
 | Uncertainty | 95% interval: −1.40 to −0.89 breaths/min (percentile bootstrap over patients, 5,000 draws) |
-| Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): the same 93 VitalDB patients, opened once after the network design was committed; other VitalDB patients were used in development. Plan fixed before the result was seen. |
+| Checked on | Level 3 of 5, held-out or reused data (real data kept aside until the method was fixed, or data an earlier test had already examined): the same 93 VitalDB patients, opened once after the network design was committed; other VitalDB patients were used in development. Plan fixed before the result was seen. |
 | Does not show | Most test patients were on a ventilator with a steady rate. Smaller gain for patients breathing on their own (1.65 against 2.76). No range is calibrated for the network's estimate yet. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
@@ -114,13 +114,13 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does the 90% range hold for patients breathing on their own?
 
-**Not shown.** No. On 292 unseen patients under spinal anaesthesia or sedation it contained the true rate 73% of the time. That failed the pre-set target of 85%.
+**Criterion not met.** No. On 292 unseen patients under spinal anaesthesia or sedation it contained the reference rate 73% of the time. That failed the pre-set target of 85%.
 
 | | |
 | --- | --- |
 | Number | 73.3 %: share of one-minute windows whose learned 90% range contained the capnography reference, middle segment |
 | Uncertainty | 95% interval: 69.5 to 76.8 % (percentile bootstrap over patients, 2,000 draws) |
-| Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): VitalDB, 292 spinal or sedation cases never used before (second held-out test, IDs outside 1 to 201 and 3001 to 3106). Plan fixed before the result was seen. |
+| Checked on | Level 3 of 5, held-out or reused data (real data kept aside until the method was fixed, or data an earlier test had already examined): VitalDB, 292 spinal or sedation cases never used before (second held-out test, IDs outside 1 to 201 and 3001 to 3106). Plan fixed before the result was seen. |
 | Does not show | A fixed-width range also under-covered here (81%). Not refitted on these patients. Next: range v3, centred on the network, passed on 67 Auricle adults (interim); main test MIMIC-III-Ext-PPG. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
@@ -128,13 +128,13 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does a range centred on the network hold for adults breathing on their own?
 
-**Shown.** Yes, on one open dataset. Range v3 contained the belt-counted rate 87.6% of the time for 67 adults at rest, passing the pre-set target of 85%, with ranges less than half as wide as v2.
+**Criterion met.** Yes, on one open dataset. Range v3 contained the belt-counted rate 87.6% of the time for 67 adults at rest, passing the pre-set target of 85%, with ranges less than half as wide as v2.
 
 | | |
 | --- | --- |
 | Number | 87.6 %: share of one-minute rest windows whose range v3 90% range contained the respiratory-belt reference |
 | Uncertainty | 95% interval: 83.6 to 90.9 % (percentile bootstrap over people, 2,000 draws) |
-| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): Auricle 1.0.1 (PhysioNet, open access): 67 adults, healthy or with heart failure, rest periods, finger PPG. Plan fixed before the result was seen. |
+| Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): Auricle 1.0.1 (PhysioNet, open access): 67 adults, healthy or with heart failure, rest periods, finger PPG. Plan fixed before the result was seen. |
 | Does not show | Reference counted automatically from a breathing belt, not annotated by people. Adults sitting at rest in a lab; not moving, children or phone cameras. Interim test; the planned main test is MIMIC-III-Ext-PPG. Does not hold in atrial fibrillation (see range-af). |
 | Details | [docs/learned.md](../docs/learned.md) |
 
@@ -142,13 +142,13 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Is the network still more accurate for patients breathing on their own?
 
-**Shown.** Yes: a typical error of 1.65 breaths per minute against 2.76 for the hybrid, better for 216 of 292 unseen patients.
+**Criterion met.** Yes: a typical error of 1.65 breaths per minute against 2.76 for the hybrid, better for 216 of 292 unseen patients.
 
 | | |
 | --- | --- |
 | Number | −0.66 breaths/min: median over patients of (network minus hybrid) mean absolute error, 60-second windows, middle segment |
 | Uncertainty | 95% interval: −0.85 to −0.46 breaths/min (percentile bootstrap over patients, 5,000 draws) |
-| Checked on | Level 3 of 5, held-out data (real data from the same source, kept aside until the method was fixed): VitalDB, 292 spinal or sedation cases never used before (second held-out test). Plan fixed before the result was seen. |
+| Checked on | Level 3 of 5, held-out or reused data (real data kept aside until the method was fixed, or data an earlier test had already examined): VitalDB, 292 spinal or sedation cases never used before (second held-out test). Plan fixed before the result was seen. |
 | Does not show | Root-mean-square error 3.77 breaths/min, above the 3 a cleared device states. Patients in hospital, not awake people at home. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
@@ -156,13 +156,13 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does the range still hold when the heart rhythm is irregular (atrial fibrillation)?
 
-**Not shown.** No. Range v3 contained the reference 73.1% of the time for 14 ICU patients in atrial fibrillation, below the pre-set 85%, against 91.5% for 12 patients without it.
+**Criterion not met.** No. Range v3 contained the reference 73.1% of the time for 14 ICU patients in atrial fibrillation, below the pre-set 85%, against 91.5% for 12 patients without it.
 
 | | |
 | --- | --- |
 | Number | 73.1 %: share of one-minute windows whose range v3 90% range contained the impedance-counted rate, patients in AF |
 | Uncertainty | 95% interval: 56.8 to 88.2 % (percentile bootstrap over patients, 4,000 draws) |
-| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): MIMIC PERform AF (open): 14 ICU patients in AF and 12 not, bedside-monitor PPG and impedance breathing. Plan fixed before the result was seen. |
+| Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): MIMIC PERform AF (open): 14 ICU patients in AF and 12 not, bedside-monitor PPG and impedance breathing. Plan fixed before the result was seen. |
 | Does not show | Groups differ in more than heart rhythm; all are ICU patients. Reference counted automatically from impedance breathing. 14 and 12 patients; wide intervals. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
@@ -170,7 +170,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How does the network rank against published networks on intensive-care patients?
 
-**Shown.** First of six on BIDMC by mean per-patient error, without ever training on BIDMC: 1.23 breaths/min against 1.66 for RRWaveNet, the best published network, which was trained on other BIDMC patients and dropped low-quality windows. Not a fresh test: an earlier version of this hold-out shaped the network's design.
+**Criterion met.** First of six on BIDMC by mean per-patient error, without ever training on BIDMC: 1.23 breaths/min against 1.66 for RRWaveNet, the best published network, which was trained on other BIDMC patients and dropped low-quality windows. Not a fresh test: an earlier version of this hold-out shaped the network's design.
 
 | | |
 | --- | --- |
@@ -184,13 +184,13 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does the range hold in critically ill adults on bedside monitors?
 
-**Not shown.** No. Range v3 contained the reference 79.8% of the time for 194 ICU adults, below the pre-set 85%.
+**Criterion not met.** No. Range v3 contained the reference 79.8% of the time for 194 ICU adults, below the pre-set 85%.
 
 | | |
 | --- | --- |
 | Number | 79.8 %: share of one-minute windows whose range v3 90% range contained the impedance-counted rate |
 | Uncertainty | 95% interval: 75.1 to 83.9 % (percentile bootstrap over people, 4,000 draws) |
-| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): MIMIC PERform training and testing sets (open): 194 ICU adults, bedside-monitor PPG and impedance breathing. Plan fixed before the result was seen. |
+| Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): MIMIC PERform training and testing sets (open): 194 ICU adults, bedside-monitor PPG and impedance breathing. Plan fixed before the result was seen. |
 | Does not show | Reference counted automatically from impedance breathing, noisy in the ICU. Ventilation not recorded; spontaneous-breathing range used. 10 minutes per person. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
@@ -198,13 +198,13 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Is the network more accurate than the simpler hybrid in ICU adults?
 
-**Shown.** Yes. Per-person error was 0.94 breaths/min lower with the network for 194 ICU adults, and lower for 142 of them.
+**Criterion met.** Yes. Per-person error was 0.94 breaths/min lower with the network for 194 ICU adults, and lower for 142 of them.
 
 | | |
 | --- | --- |
 | Number | −0.94 breaths/min: mean over people of per-person mean absolute error, network minus hybrid |
 | Uncertainty | 95% interval: −1.19 to −0.68 breaths/min (percentile bootstrap over people, 4,000 draws) |
-| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): MIMIC PERform training and testing sets (open): 194 ICU adults. Plan fixed before the result was seen. |
+| Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): MIMIC PERform training and testing sets (open): 194 ICU adults. Plan fixed before the result was seen. |
 | Does not show | Network error is still large here (median per person 3.1 breaths/min). Reference counted automatically from impedance breathing. No published result on these sets to rank against. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
@@ -212,13 +212,13 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How does the network rank on wrist PPG against published networks?
 
-**Shown.** 5th of 8. Mean per-person error 2.88 breaths/min on 15 WESAD people, against 1.52 to 2.45 for four networks trained on WESAD; not separated from a 2025 transfer model (3.09).
+**Criterion met.** 5th of 8. Mean per-person error 2.88 breaths/min on 15 WESAD people, against 1.52 to 2.45 for four networks trained on WESAD; not separated from a 2025 transfer model (3.09).
 
 | | |
 | --- | --- |
 | Number | 2.88 breaths/min: mean over people of per-person mean absolute error, network |
 | Uncertainty | 95% interval: 2.52 to 3.35 breaths/min (percentile bootstrap over people, 4,000 draws) |
-| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): WESAD (open for non-commercial research): 15 adults, wrist PPG (Empatica E4), chest respiration belt. Plan fixed before the result was seen. |
+| Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): WESAD (open for non-commercial research): 15 adults, wrist PPG (Empatica E4), chest respiration belt. Plan fixed before the result was seen. |
 | Does not show | Every comparator was trained on WESAD; BreathLens never saw wrist PPG. Same data and metric, not the same windows or reference. 15 young adults in one lab, mostly seated. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
@@ -226,13 +226,13 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does the range hold on wrist PPG from a wearable?
 
-**Shown.** Yes, but wide. Range v3 contained the reference 91.8% of the time for 15 WESAD people, above the pre-set 85%, at a mean half-width of 9.9 breaths/min.
+**Criterion met.** Yes, but wide. Range v3 contained the reference 91.8% of the time for 15 WESAD people, above the pre-set 85%, at a mean half-width of 9.9 breaths/min.
 
 | | |
 | --- | --- |
 | Number | 91.8 %: share of one-minute windows whose range v3 90% range contained the belt-counted rate |
 | Uncertainty | 95% interval: 86.5 to 95.9 % (percentile bootstrap over people, 4,000 draws) |
-| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): WESAD (open for non-commercial research): 15 adults, wrist PPG, chest respiration belt. Plan fixed before the result was seen. |
+| Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): WESAD (open for non-commercial research): 15 adults, wrist PPG, chest respiration belt. Plan fixed before the result was seen. |
 | Does not show | Mean half-width 9.9 breaths/min, too wide to act on. Reference counted automatically from a chest belt. 15 young adults in one lab. Parked as a limit: both open wrist sets are spent; no further wrist range version. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
@@ -240,13 +240,13 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does a narrower wrist range, built on WESAD, hold on new wrist data?
 
-**Not shown.** No. On 15 PPG-DaLiA people in daily life it contained the reference 59.9% of the time, far below the pre-set 85%. Range v3 held (85.9%) but at ±12.7 breaths/min.
+**Criterion not met.** No. On 15 PPG-DaLiA people in daily life it contained the reference 59.9% of the time, far below the pre-set 85%. Range v3 held (85.9%) but at ±12.7 breaths/min.
 
 | | |
 | --- | --- |
 | Number | 59.9 %: share of one-minute windows whose 90% wrist range contained the belt-counted rate, all windows |
 | Uncertainty | 95% interval: 54.0 to 65.2 % (percentile bootstrap over people, 4,000 draws) |
-| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): PPG-DaLiA (CC BY 4.0): 15 adults, about 2.5 hours of daily life each, wrist PPG (Empatica E4), chest respiration belt. Plan fixed before the result was seen. |
+| Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): PPG-DaLiA (CC BY 4.0): 15 adults, about 2.5 hours of daily life each, wrist PPG (Empatica E4), chest respiration belt. Plan fixed before the result was seen. |
 | Does not show | Built on 15 mostly seated WESAD people only. Seated minutes alone reached 80.7%, still under target. Reference counted automatically from a chest belt. Parked as a limit: both open wrist sets are spent; no further wrist range version. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
@@ -254,13 +254,13 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How does the network rank on daily-life wrist PPG against published networks?
 
-**Shown.** 7th of 8. Mean per-person error 5.78 breaths/min on 15 PPG-DaLiA people, against 2.29 to 4.65 for six networks trained on PPG-DaLiA; better only than A-P Synthetise (8.20).
+**Criterion met.** 7th of 8. Mean per-person error 5.78 breaths/min on 15 PPG-DaLiA people, against 2.29 to 4.65 for six networks trained on PPG-DaLiA; better only than A-P Synthetise (8.20).
 
 | | |
 | --- | --- |
 | Number | 5.78 breaths/min: mean over people of per-person mean absolute error, network, all windows |
 | Uncertainty | 95% interval: 4.83 to 7.01 breaths/min (percentile bootstrap over people, 4,000 draws) |
-| Checked on | Level 4 of 5, independent data (real data from a different source, kept aside until the method was fixed): PPG-DaLiA (CC BY 4.0): 15 adults, wrist PPG (Empatica E4), chest respiration belt. Plan fixed before the result was seen. |
+| Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): PPG-DaLiA (CC BY 4.0): 15 adults, wrist PPG (Empatica E4), chest respiration belt. Plan fixed before the result was seen. |
 | Does not show | Every comparator was trained on PPG-DaLiA; BreathLens never saw it. Same data and metric, not the same windows (60 s against 32 s) or reference. Seated minutes alone: 3.16, not a published task. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
@@ -270,6 +270,6 @@ Every project uses these five levels. Higher levels are harder to reach.
 
 1. **Simulated:** the right answer was made by a program.
 2. **Development data:** real data used while building or tuning the method.
-3. **Held-out data:** real data from the same source, kept aside until the method was fixed.
-4. **Independent data:** real data from a different source, kept aside until the method was fixed.
+3. **Held-out or reused data:** real data kept aside until the method was fixed, or data an earlier test had already examined.
+4. **Independent data:** real data from a different source that no earlier test had examined, kept aside until the method was fixed.
 5. **Outside use:** someone else ran it on their own data.
