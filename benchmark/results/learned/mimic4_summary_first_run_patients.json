@@ -1,0 +1,75 @@
+{
+ "protocol": "benchmark/learned/PROTOCOL_RANGE_V6.md",
+ "data": "MIMIC-IV Waveform Database v0.1.0",
+ "model_sha256": "b97573099f772f55ff7a7230f61eb4ddc391747b3dcfe7273933baf90f33b092",
+ "people_left_out_few_windows": [
+  "p16089661"
+ ],
+ "modes": {
+  "spontaneous": {
+   "people": 123,
+   "windows": 10812,
+   "v6_coverage": 0.8901220865704772,
+   "v6_coverage_ci": [
+    0.8516174213431363,
+    0.9227086548743144
+   ],
+   "v3_coverage": 0.8207547169811321,
+   "v3_coverage_ci": [
+    0.7762031117232232,
+    0.8612033337272071
+   ],
+   "v6_minus_v3_ci": [
+    0.054672428310334635,
+    0.08535382966061089
+   ],
+   "v6_mean_half_width": 16.436146558365337,
+   "v3_mean_half_width": 12.720396537429684,
+   "width_ratio_v6_over_v3": 1.2921096060175545,
+   "v6_share_people_at_least_80": 0.8211382113821138,
+   "v3_share_people_at_least_80": 0.6991869918699187
+  },
+  "ventilated": {
+   "people": 123,
+   "windows": 10812,
+   "v6_coverage": 0.4486681465038846,
+   "v6_coverage_ci": [
+    0.39520801351006735,
+    0.5028640260434567
+   ],
+   "v3_coverage": 0.4486681465038846,
+   "v3_coverage_ci": [
+    0.39520801351006735,
+    0.5028640260434567
+   ],
+   "v6_minus_v3_ci": [
+    0.0,
+    0.0
+   ],
+   "v6_mean_half_width": 4.344813879187469,
+   "v3_mean_half_width": 4.344813879187469,
+   "width_ratio_v6_over_v3": 1.0,
+   "v6_share_people_at_least_80": 0.08943089430894309,
+   "v3_share_people_at_least_80": 0.08943089430894309
+  }
+ },
+ "tests": {
+  "primary_v6_coverage": "pass",
+  "width_at_most_1_6x_v3": true,
+  "v3_coverage_at_least_85": false,
+  "v6_beats_v3": "v6_covers_more",
+  "network_vs_hybrid": {
+   "people": 123,
+   "network_minus_hybrid": -0.9754841766221198,
+   "ci": [
+    -1.2135107391769826,
+    -0.7320654260845368
+   ],
+   "network_better_people": 98,
+   "verdict": "network_more_accurate",
+   "network_person_mae_median": 4.396216959943425,
+   "hybrid_person_mae_median": 5.503176126333602
+  }
+ },
+ "subset": "patients scored in records_run50488272646.json"
+}

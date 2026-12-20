@@ -144,3 +144,35 @@ same windows; this is checked and reported). Reported side by side:
 Only the full-cohort result may be called a pass or a fail of this test. The
 first-run numbers are reported as a partial result. This is protocol
 completion on the same frozen selection, not a second test.
+
+## Result on MIMIC-IV (20 December 2026, after the deviation note above)
+
+Run in a cloud container with the fixed reader, because the test workflow
+only starts from `main`; code at this branch, range v6 SHA-256 unchanged
+(`b9757309...`). One patient (p15649186) hit a PhysioNet "502 Bad Gateway"
+in the first pass and was fetched again; no other patient was retried. The 147
+patients the first run read without error gave the same segment and window
+count again, and the first run's 123 scored patients reproduce its numbers
+exactly.
+
+| | People | Windows | v6 coverage (95% CI) | v6 mean half-width | v3 coverage (95% CI) | v3 mean half-width |
+|---|---:|---:|---|---:|---|---:|
+| **Full cohort (protocol as written)** | 171 | 14,690 | **89.9% (86.8 to 92.5)** | ±15.0 | 83.4% (79.8 to 86.8) | ±11.6 |
+| First run's patients only (partial) | 123 | 10,812 | 89.0% (85.2 to 92.3) | ±16.4 | 82.1% (77.6 to 86.1) | ±12.7 |
+
+Of 198 patients, 20 had no ten-minute segment with Pleth and Resp, 4 gave no
+scored window and 3 had fewer than 10 windows; 171 were scored. Of the 51 the
+first run lost to the reader, 50 now give windows.
+
+**Primary outcome: pass** (v6 coverage at least 85%), on the full cohort.
+v6 covered more than v3 (difference interval above 0), at 1.29 times v3's
+width. The network beat the hybrid (137 of 171 people). The ventilated-mode
+range applied to all windows (breathing mode is not recorded) covered 50.3%;
+that is not a test on ventilated patients.
+
+Limits: a ±15 breaths/min range is wider than any NEWS2 band, so this pass
+shows honest coverage, not a range narrow enough to act on. MIMIC-IV patients
+cannot be checked against PERform calibration patients (different
+identifiers), so this is new recordings, with patient overlap not excluded.
+Files: `mimic4_summary.json` (full cohort),
+`mimic4_summary_first_run_patients.json`, `mimic4_records.json`.

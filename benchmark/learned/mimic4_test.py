@@ -145,53 +145,60 @@ def _get(url):
     return af_test._fetch(url)
 
 
-def run(out):
+def patient(pdir, out):
+    """(records.json entry, windows) for one patient folder of the RECORDS list."""
     import auricle
     import extract
     from breathlens_modulation import neural
+    entry = dict(patient=pdir.rstrip('/').split('/')[-1])
+    rows = []
+    try:
+        recs = [ln.strip() for ln in _get(BASE+pdir+'RECORDS').decode().splitlines() if ln.strip()]
+        rec = recs[0]
+        folder = out/'raw'/pdir/rec.split('/')[0]
+        folder.mkdir(parents=True, exist_ok=True)
+        master = parse_header(_get(BASE+pdir+rec+'.hea').decode())
+        entry.update(record=rec, frame_fs=master['frame_fs'])
+        need = frames_needed(master['frame_fs'])
+        headers = {}
+        for seg, n in master['segments']:
+            if seg == '~' or n < need:
+                continue
+            headers[seg] = parse_header(_get(BASE+pdir+rec.split('/')[0]+'/'+seg+'.hea').decode())
+            if choose_segment(master, headers) == seg:
+                break
+        seg = choose_segment(master, headers)
+        if seg is None:
+            entry.update(usable=False, reason='no 10-minute segment with Pleth and Resp')
+            return entry, rows
+        h = headers[seg]
+        for f in sorted({find(h['signals'], name)['file'] for name in ('pleth', 'resp')}):
+            (folder/f).write_bytes(_get(BASE+pdir+rec.split('/')[0]+'/'+f))
+        ppg, resp = load_segment(folder, h)
+        entry.update(segment=seg, signals=[s['name'] for s in h['signals']],
+                     pleth_missing=float(np.mean(~np.isfinite(ppg))), resp_missing=float(np.mean(~np.isfinite(resp))))
+        r = auricle.record_from_arrays(entry['patient'], ppg, resp, np.zeros(len(ppg)), FS)
+        w = [] if r is None else extract.process(r, WINDOW, STEP)
+        for x in w:
+            x['neural'] = neural.rate(x['channels'])
+            x['session'] = entry['patient']
+        entry.update(usable=bool(w), windows=len(w))
+        rows = w
+    except Exception as exc:  # recorded, never silent
+        entry.update(usable=False, reason=f'error: {type(exc).__name__}: {exc}')
+    return entry, rows
+
+
+def run(out):
+    import auricle
     out.mkdir(parents=True, exist_ok=True)
     patients = [ln.strip() for ln in _get(BASE+'RECORDS').decode().splitlines() if ln.strip()]
     meta = dict(source='PhysioNet mimic4wdb 0.1.0', patients=len(patients), records=[])
     rows = []
     for pdir in patients:
-        entry = dict(patient=pdir.rstrip('/').split('/')[-1])
-        try:
-            recs = [ln.strip() for ln in _get(BASE+pdir+'RECORDS').decode().splitlines() if ln.strip()]
-            rec = recs[0]
-            folder = out/'raw'/pdir/rec.split('/')[0]
-            folder.mkdir(parents=True, exist_ok=True)
-            master = parse_header(_get(BASE+pdir+rec+'.hea').decode())
-            entry.update(record=rec, frame_fs=master['frame_fs'])
-            need = frames_needed(master['frame_fs'])
-            headers = {}
-            for seg, n in master['segments']:
-                if seg == '~' or n < need:
-                    continue
-                headers[seg] = parse_header(_get(BASE+pdir+rec.split('/')[0]+'/'+seg+'.hea').decode())
-                if choose_segment(master, headers) == seg:
-                    break
-            seg = choose_segment(master, headers)
-            if seg is None:
-                entry.update(usable=False, reason='no 10-minute segment with Pleth and Resp')
-                meta['records'].append(entry)
-                continue
-            h = headers[seg]
-            for name in ('pleth', 'resp'):
-                f = find(h['signals'], name)['file']
-                (folder/f).write_bytes(_get(BASE+pdir+rec.split('/')[0]+'/'+f))
-            ppg, resp = load_segment(folder, h)
-            entry.update(segment=seg, signals=[s['name'] for s in h['signals']],
-                         pleth_missing=float(np.mean(~np.isfinite(ppg))), resp_missing=float(np.mean(~np.isfinite(resp))))
-            r = auricle.record_from_arrays(entry['patient'], ppg, resp, np.zeros(len(ppg)), FS)
-            w = [] if r is None else extract.process(r, WINDOW, STEP)
-            for x in w:
-                x['neural'] = neural.rate(x['channels'])
-                x['session'] = entry['patient']
-            entry.update(usable=bool(w), windows=len(w))
-            rows.extend(w)
-        except Exception as exc:  # recorded, never silent
-            entry.update(usable=False, reason=f'error: {type(exc).__name__}: {exc}')
+        entry, w = patient(pdir, out)
         meta['records'].append(entry)
+        rows.extend(w)
         print(entry.get('patient'), entry.get('windows'), entry.get('reason', ''), flush=True)
     auricle._save(out/'w60_mimic4.npz', rows)
     (out/'records.json').write_text(json.dumps(meta, indent=1)+'\n')
@@ -227,10 +234,15 @@ def mode_scores(d, mode):
         v3_share_people_at_least_80=float(np.mean(c3 >= 0.8)))
 
 
-def score(out, write):
+def score(out, write, only=None, result_path=RESULT):
+    """Score the windows; `only` (a records.json) restricts to the patients it scored."""
     import perform_test
     import range_v6
     d = perform_test.load([out/'w60_mimic4.npz'])
+    if only is not None:
+        first = {r['patient'] for r in json.loads(Path(only).read_text())['records'] if r.get('windows')}
+        sel = np.isin(d['rec'], sorted(first))
+        d = {k: (v[sel] if isinstance(v, np.ndarray) else v) for k, v in d.items()}
     counts = {r: int((d['rec'] == r).sum()) for r in np.unique(d['rec'])}
     keep = np.isin(d['rec'], [r for r, n in counts.items() if n >= MIN_WINDOWS])
     left_out = sorted(r for r, n in counts.items() if n < MIN_WINDOWS)
@@ -254,8 +266,11 @@ def score(out, write):
         v6_beats_v3=('v6_covers_more' if s['v6_minus_v3_ci'][0] > 0 else
                      'v3_covers_more' if s['v6_minus_v3_ci'][1] < 0 else 'not_established'),
         network_vs_hybrid=perform_test.paired_people(d['err'], d['hybrid_err'], d['rec']))
+    if only is not None:
+        result['subset'] = f'patients scored in {Path(only).name}'
     if write:
-        RESULT.write_text(json.dumps(result, indent=1)+'\n')
+        result_path.write_text(json.dumps(result, indent=1)+'\n')
+    if write and only is None:
         RECORDS.write_text(json.dumps(json.loads((out/'records.json').read_text()), indent=0)+'\n')
     print(json.dumps(result['tests']))
     return result
@@ -269,11 +284,13 @@ def main(argv=None):
     s = sub.add_parser('score')
     s.add_argument('out', type=Path)
     s.add_argument('--write', action='store_true')
+    s.add_argument('--only', type=Path, help='records.json of an earlier run: score only its patients')
+    s.add_argument('--result', type=Path, default=RESULT)
     a = p.parse_args(argv)
     if a.action == 'run':
         run(a.out)
     else:
-        score(a.out, a.write)
+        score(a.out, a.write, a.only, a.result)
 
 
 if __name__ == '__main__':

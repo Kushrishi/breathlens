@@ -1,0 +1,3227 @@
+{
+"source": "PhysioNet mimic4wdb 0.1.0",
+"patients": 198,
+"records": [
+{
+"patient": "p10014354",
+"record": "81739927/81739927",
+"frame_fs": 62.4725,
+"segment": "81739927_0008",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 130
+},
+{
+"patient": "p10019003",
+"record": "87033314/87033314",
+"frame_fs": 62.4725,
+"segment": "87033314_0005",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 38
+},
+{
+"patient": "p10020306",
+"record": "83404654/83404654",
+"frame_fs": 62.4725,
+"segment": "83404654_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 85
+},
+{
+"patient": "p10039708",
+"record": "83411188/83411188",
+"frame_fs": 62.4725,
+"segment": "83411188_0005",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 70
+},
+{
+"patient": "p10079700",
+"record": "85594648/85594648",
+"frame_fs": 62.4725,
+"segment": "85594648_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 50
+},
+{
+"patient": "p10082591",
+"record": "84050536/84050536",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p10100546",
+"record": "83268087/83268087",
+"frame_fs": 62.4725,
+"segment": "83268087_0001",
+"signals": [
+"II",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 28
+},
+{
+"patient": "p10112163",
+"record": "88501826/88501826",
+"frame_fs": 62.4725,
+"segment": "88501826_0008",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 96
+},
+{
+"patient": "p10126957",
+"record": "82924339/82924339",
+"frame_fs": 62.4725,
+"segment": "82924339_0007",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 104
+},
+{
+"patient": "p10209410",
+"record": "84248019/84248019",
+"frame_fs": 62.4725,
+"segment": "84248019_0005",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"CVP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 58
+},
+{
+"patient": "p10303080",
+"record": "88399302/88399302",
+"frame_fs": 62.4725,
+"segment": "88399302_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 105
+},
+{
+"patient": "p10494990",
+"record": "88374538/88374538",
+"frame_fs": 62.4725,
+"segment": "88374538_0012",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 100
+},
+{
+"patient": "p10560354",
+"record": "81105139/81105139",
+"frame_fs": 62.4725,
+"segment": "81105139_0001",
+"signals": [
+"II",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 57
+},
+{
+"patient": "p10680081",
+"record": "86426168/86426168",
+"frame_fs": 62.4725,
+"segment": "86426168_0014",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 116
+},
+{
+"patient": "p10882818",
+"record": "81826943/81826943",
+"frame_fs": 62.4725,
+"segment": "81826943_0010",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 52
+},
+{
+"patient": "p10952189",
+"record": "82439920/82439920",
+"frame_fs": 62.4725,
+"segment": "82439920_0004",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"PAP",
+"CVP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 82
+},
+{
+"patient": "p11013146",
+"record": "82432904/82432904",
+"frame_fs": 62.4725,
+"segment": "82432904_0007",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 115
+},
+{
+"patient": "p11109975",
+"record": "82800131/82800131",
+"frame_fs": 62.4725,
+"segment": "82800131_0002",
+"signals": [
+"III",
+"V",
+"II",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 26
+},
+{
+"patient": "p11320864",
+"record": "81312415/81312415",
+"frame_fs": 62.4725,
+"segment": "81312415_0008",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 100
+},
+{
+"patient": "p11392990",
+"record": "84304393/84304393",
+"frame_fs": 62.4725,
+"segment": "84304393_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"CVP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 173
+},
+{
+"patient": "p11552552",
+"record": "82650378/82650378",
+"frame_fs": 62.4725,
+"segment": "82650378_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 101
+},
+{
+"patient": "p11558369",
+"record": "88636340/88636340",
+"frame_fs": 62.4725,
+"segment": "88636340_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 119
+},
+{
+"patient": "p11573811",
+"record": "87942784/87942784",
+"frame_fs": 62.4725,
+"segment": "87942784_0007",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 79
+},
+{
+"patient": "p11596691",
+"record": "86130599/86130599",
+"frame_fs": 62.4725,
+"segment": "86130599_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 96
+},
+{
+"patient": "p11699665",
+"record": "81602645/81602645",
+"frame_fs": 62.4725,
+"segment": "81602645_0001",
+"signals": [
+"V",
+"II",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 61
+},
+{
+"patient": "p11944882",
+"record": "88867862/88867862",
+"frame_fs": 62.4725,
+"segment": "88867862_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": false,
+"windows": 0
+},
+{
+"patient": "p12168037",
+"record": "89464742/89464742",
+"frame_fs": 62.4725,
+"segment": "89464742_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 122
+},
+{
+"patient": "p12173569",
+"record": "88958796/88958796",
+"frame_fs": 62.4725,
+"segment": "88958796_0004",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"CVP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 36
+},
+{
+"patient": "p12188288",
+"record": "88995377/88995377",
+"frame_fs": 62.4725,
+"segment": "88995377_0001",
+"signals": [
+"III",
+"V",
+"II",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 15
+},
+{
+"patient": "p12226163",
+"record": "85982742/85982742",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p12246674",
+"record": "81515145/81515145",
+"frame_fs": 62.4725,
+"segment": "81515145_0008",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 49
+},
+{
+"patient": "p12290932",
+"record": "84513510/84513510",
+"frame_fs": 62.4725,
+"segment": "84513510_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 102
+},
+{
+"patient": "p12295067",
+"record": "86906600/86906600",
+"frame_fs": 62.4725,
+"segment": "86906600_0007",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 128
+},
+{
+"patient": "p12408438",
+"record": "88826653/88826653",
+"frame_fs": 62.4725,
+"segment": "88826653_0008",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 69
+},
+{
+"patient": "p12424398",
+"record": "81741333/81741333",
+"frame_fs": 62.4725,
+"segment": "81741333_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 134
+},
+{
+"patient": "p12449182",
+"record": "84179115/84179115",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p12470697",
+"record": "84213440/84213440",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p12545470",
+"record": "80674263/80674263",
+"frame_fs": 62.4725,
+"segment": "80674263_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 109
+},
+{
+"patient": "p12563752",
+"record": "85393521/85393521",
+"frame_fs": 62.4725,
+"segment": "85393521_0006",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 111
+},
+{
+"patient": "p12567919",
+"record": "82552643/82552643",
+"frame_fs": 62.4725,
+"segment": "82552643_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 100
+},
+{
+"patient": "p12789108",
+"record": "85835247/85835247",
+"frame_fs": 62.4725,
+"segment": "85835247_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 100
+},
+{
+"patient": "p12801061",
+"record": "80154334/80154334",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p12807320",
+"record": "81739815/81739815",
+"frame_fs": 62.4725,
+"segment": "81739815_0001",
+"signals": [
+"aVR",
+"V",
+"II",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 101
+},
+{
+"patient": "p12847457",
+"record": "83054955/83054955",
+"frame_fs": 62.4725,
+"segment": "83054955_0003",
+"signals": [
+"II",
+"V",
+"aVR",
+"CVP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 8
+},
+{
+"patient": "p12872596",
+"record": "85230771/85230771",
+"frame_fs": 62.4725,
+"segment": "85230771_0004",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"PAP",
+"CVP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 19
+},
+{
+"patient": "p12882754",
+"record": "84094519/84094519",
+"frame_fs": 62.4725,
+"segment": "84094519_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 98
+},
+{
+"patient": "p12933208",
+"record": "86643930/86643930",
+"frame_fs": 62.4725,
+"segment": "86643930_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 109
+},
+{
+"patient": "p12961799",
+"record": "86114120/86114120",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p13016481",
+"record": "81250824/81250824",
+"frame_fs": 62.4725,
+"segment": "81250824_0005",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 135
+},
+{
+"patient": "p13080738",
+"record": "85361504/85361504",
+"frame_fs": 62.4725,
+"segment": "85361504_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 54
+},
+{
+"patient": "p13090274",
+"record": "87473566/87473566",
+"frame_fs": 62.4725,
+"segment": "87473566_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 181
+},
+{
+"patient": "p13184012",
+"record": "87023605/87023605",
+"frame_fs": 62.4725,
+"segment": "87023605_0006",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 58
+},
+{
+"patient": "p13208026",
+"record": "82342224/82342224",
+"frame_fs": 62.4725,
+"segment": "82342224_0005",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 70
+},
+{
+"patient": "p13216117",
+"record": "81815063/81815063",
+"frame_fs": 62.4725,
+"segment": "81815063_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 63
+},
+{
+"patient": "p13240081",
+"record": "87706224/87706224",
+"frame_fs": 62.4725,
+"segment": "87706224_0003",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"CVP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 39
+},
+{
+"patient": "p13335291",
+"record": "89017807/89017807",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p13364831",
+"record": "82697127/82697127",
+"frame_fs": 62.4725,
+"segment": "82697127_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"ART",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 83
+},
+{
+"patient": "p13386985",
+"record": "81002096/81002096",
+"frame_fs": 62.4725,
+"segment": "81002096_0001",
+"signals": [
+"II",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 57
+},
+{
+"patient": "p13457656",
+"record": "88841356/88841356",
+"frame_fs": 62.4725,
+"segment": "88841356_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"ART",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 139
+},
+{
+"patient": "p13496169",
+"record": "80200410/80200410",
+"frame_fs": 62.4725,
+"segment": "80200410_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 98
+},
+{
+"patient": "p13559368",
+"record": "86957236/86957236",
+"frame_fs": 62.4725,
+"segment": "86957236_0001",
+"signals": [
+"II",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 63
+},
+{
+"patient": "p13620446",
+"record": "83988903/83988903",
+"frame_fs": 62.4725,
+"segment": "83988903_0006",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 88
+},
+{
+"patient": "p13624686",
+"record": "83058614/83058614",
+"frame_fs": 62.4725,
+"segment": "83058614_0005",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"PAP",
+"CVP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 181
+},
+{
+"patient": "p13687171",
+"record": "82266835/82266835",
+"frame_fs": 62.4725,
+"segment": "82266835_0001",
+"signals": [
+"II",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 81
+},
+{
+"patient": "p13724605",
+"record": "81178488/81178488",
+"frame_fs": 62.4725,
+"segment": "81178488_0004",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 132
+},
+{
+"patient": "p13791821",
+"record": "82803505/82803505",
+"frame_fs": 62.4725,
+"segment": "82803505_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 131
+},
+{
+"patient": "p13840756",
+"record": "85241465/85241465",
+"frame_fs": 62.4725,
+"segment": "85241465_0007",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 64
+},
+{
+"patient": "p13909615",
+"record": "85874778/85874778",
+"frame_fs": 62.4725,
+"segment": "85874778_0010",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 75
+},
+{
+"patient": "p14025287",
+"record": "86429079/86429079",
+"frame_fs": 62.4725,
+"segment": "86429079_0007",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 53
+},
+{
+"patient": "p14043090",
+"record": "80351079/80351079",
+"frame_fs": 62.4725,
+"segment": "80351079_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 93
+},
+{
+"patient": "p14057060",
+"record": "81396664/81396664",
+"frame_fs": 62.4725,
+"segment": "81396664_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 102
+},
+{
+"patient": "p14071752",
+"record": "87613677/87613677",
+"frame_fs": 62.4725,
+"segment": "87613677_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 23
+},
+{
+"patient": "p14141512",
+"record": "85863370/85863370",
+"frame_fs": 62.4725,
+"segment": "85863370_0007",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 78
+},
+{
+"patient": "p14191565",
+"record": "88574629/88574629",
+"frame_fs": 62.4725,
+"segment": "88574629_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 37
+},
+{
+"patient": "p14260018",
+"record": "80493349/80493349",
+"frame_fs": 62.4725,
+"segment": "80493349_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 99
+},
+{
+"patient": "p14285792",
+"record": "87867111/87867111",
+"frame_fs": 62.4725,
+"segment": "87867111_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"ART",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 26
+},
+{
+"patient": "p14328567",
+"record": "80030009/80030009",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p14356077",
+"record": "84560969/84560969",
+"frame_fs": 62.4725,
+"segment": "84560969_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 137
+},
+{
+"patient": "p14363499",
+"record": "87562386/87562386",
+"frame_fs": 62.4725,
+"segment": "87562386_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 155
+},
+{
+"patient": "p14504374",
+"record": "89909100/89909100",
+"frame_fs": 62.4725,
+"segment": "89909100_0008",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 127
+},
+{
+"patient": "p14573205",
+"record": "83993183/83993183",
+"frame_fs": 62.4725,
+"segment": "83993183_0004",
+"signals": [
+"II",
+"Pleth",
+"PLTHpr",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 38
+},
+{
+"patient": "p14629329",
+"record": "89923227/89923227",
+"frame_fs": 62.4725,
+"segment": "89923227_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 69
+},
+{
+"patient": "p14678292",
+"record": "82257762/82257762",
+"frame_fs": 62.4725,
+"segment": "82257762_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 167
+},
+{
+"patient": "p14695840",
+"record": "88685937/88685937",
+"frame_fs": 62.4725,
+"segment": "88685937_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"CVP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 34
+},
+{
+"patient": "p14711488",
+"record": "80647461/80647461",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p14739057",
+"record": "86201081/86201081",
+"frame_fs": 62.4725,
+"segment": "86201081_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 52
+},
+{
+"patient": "p14751132",
+"record": "87909383/87909383",
+"frame_fs": 62.4725,
+"segment": "87909383_0001",
+"signals": [
+"III",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 73
+},
+{
+"patient": "p14759494",
+"record": "87555605/87555605",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p14781701",
+"record": "80705205/80705205",
+"frame_fs": 62.4725,
+"segment": "80705205_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 43
+},
+{
+"patient": "p14782379",
+"record": "83682560/83682560",
+"frame_fs": 62.4725,
+"segment": "83682560_0005",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 57
+},
+{
+"patient": "p14811560",
+"record": "88188377/88188377",
+"frame_fs": 62.4725,
+"segment": "88188377_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 73
+},
+{
+"patient": "p14931547",
+"record": "86120311/86120311",
+"frame_fs": 62.4725,
+"segment": "86120311_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 72
+},
+{
+"patient": "p15030787",
+"record": "82582002/82582002",
+"frame_fs": 62.4725,
+"segment": "82582002_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 160
+},
+{
+"patient": "p15174162",
+"record": "89866183/89866183",
+"frame_fs": 62.4725,
+"segment": "89866183_0014",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 124
+},
+{
+"patient": "p15312343",
+"record": "89068160/89068160",
+"frame_fs": 62.4725,
+"segment": "89068160_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"CVP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 52
+},
+{
+"patient": "p15315368",
+"record": "83076714/83076714",
+"frame_fs": 62.4725,
+"segment": "83076714_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 144
+},
+{
+"patient": "p15342703",
+"record": "86380383/86380383",
+"frame_fs": 62.4725,
+"segment": "86380383_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"PAP",
+"CVP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 19
+},
+{
+"patient": "p15450741",
+"record": "80222656/80222656",
+"frame_fs": 62.4725,
+"segment": "80222656_0004",
+"signals": [
+"II",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 45
+},
+{
+"patient": "p15461634",
+"record": "89565005/89565005",
+"frame_fs": 62.4725,
+"segment": "89565005_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 95
+},
+{
+"patient": "p15465960",
+"record": "87710197/87710197",
+"frame_fs": 62.4725,
+"segment": "87710197_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 121
+},
+{
+"patient": "p15497782",
+"record": "80353107/80353107",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p15524470",
+"record": "80713046/80713046",
+"frame_fs": 62.4725,
+"segment": "80713046_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 47
+},
+{
+"patient": "p15552902",
+"record": "85078610/85078610",
+"frame_fs": 62.4725,
+"segment": "85078610_0008",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 139
+},
+{
+"patient": "p15649186",
+"record": "87702634/87702634",
+"frame_fs": 62.4725,
+"segment": "87702634_0021",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"ICP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 164,
+"retried_after": "HTTP Error 502 (network) in the first pass"
+},
+{
+"patient": "p15651262",
+"record": "87121214/87121214",
+"frame_fs": 62.4725,
+"segment": "87121214_0011",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 16
+},
+{
+"patient": "p15685201",
+"record": "83226324/83226324",
+"frame_fs": 62.4725,
+"segment": "83226324_0009",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 78
+},
+{
+"patient": "p15738617",
+"record": "84323120/84323120",
+"frame_fs": 62.4725,
+"segment": "84323120_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 75
+},
+{
+"patient": "p15855446",
+"record": "80620046/80620046",
+"frame_fs": 62.4725,
+"segment": "80620046_0009",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 125
+},
+{
+"patient": "p15857793",
+"record": "84686667/84686667",
+"frame_fs": 62.4725,
+"segment": "84686667_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 46
+},
+{
+"patient": "p15858229",
+"record": "85931717/85931717",
+"frame_fs": 62.4725,
+"segment": "85931717_0004",
+"signals": [
+"II",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 58
+},
+{
+"patient": "p15859796",
+"record": "87162659/87162659",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p15865327",
+"record": "84802706/84802706",
+"frame_fs": 62.4725,
+"segment": "84802706_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"PAP",
+"CVP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 42
+},
+{
+"patient": "p15896656",
+"record": "81811182/81811182",
+"frame_fs": 62.4725,
+"segment": "81811182_0004",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 138
+},
+{
+"patient": "p15920699",
+"record": "84421559/84421559",
+"frame_fs": 62.4725,
+"segment": "84421559_0005",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"CVP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 11
+},
+{
+"patient": "p16034243",
+"record": "88221516/88221516",
+"frame_fs": 62.4725,
+"segment": "88221516_0009",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 82
+},
+{
+"patient": "p16074364",
+"record": "84765423/84765423",
+"frame_fs": 62.4725,
+"segment": "84765423_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 112
+},
+{
+"patient": "p16089661",
+"record": "87257193/87257193",
+"frame_fs": 62.4725,
+"segment": "87257193_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 7
+},
+{
+"patient": "p16096029",
+"record": "87730914/87730914",
+"frame_fs": 62.4725,
+"segment": "87730914_0008",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 73
+},
+{
+"patient": "p16215869",
+"record": "89184684/89184684",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p16224237",
+"record": "84746493/84746493",
+"frame_fs": 62.4725,
+"segment": "84746493_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 156
+},
+{
+"patient": "p16331109",
+"record": "85937857/85937857",
+"frame_fs": 62.4725,
+"segment": "85937857_0010",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 114
+},
+{
+"patient": "p16362820",
+"record": "85250800/85250800",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p16442963",
+"record": "89328952/89328952",
+"frame_fs": 62.4725,
+"segment": "89328952_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 90
+},
+{
+"patient": "p16450343",
+"record": "87509018/87509018",
+"frame_fs": 62.4725,
+"segment": "87509018_0007",
+"signals": [
+"II",
+"V",
+"aVR",
+"ART",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 74
+},
+{
+"patient": "p16547220",
+"record": "81902403/81902403",
+"frame_fs": 62.4725,
+"segment": "81902403_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"PAP",
+"CVP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 89
+},
+{
+"patient": "p16566444",
+"record": "80057524/80057524",
+"frame_fs": 62.4725,
+"segment": "80057524_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 112
+},
+{
+"patient": "p16587972",
+"record": "86803944/86803944",
+"frame_fs": 62.4725,
+"segment": "86803944_0001",
+"signals": [
+"II",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 29
+},
+{
+"patient": "p16601928",
+"record": "88159741/88159741",
+"frame_fs": 62.4725,
+"segment": "88159741_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 80
+},
+{
+"patient": "p16644640",
+"record": "84209926/84209926",
+"frame_fs": 62.4725,
+"segment": "84209926_0008",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 122
+},
+{
+"patient": "p16645935",
+"record": "86666275/86666275",
+"frame_fs": 62.4725,
+"segment": "86666275_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 106
+},
+{
+"patient": "p16662288",
+"record": "83394240/83394240",
+"frame_fs": 62.4725,
+"segment": "83394240_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 83
+},
+{
+"patient": "p16683551",
+"record": "83349747/83349747",
+"frame_fs": 62.4725,
+"segment": "83349747_0006",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 105
+},
+{
+"patient": "p16709726",
+"record": "83959636/83959636",
+"frame_fs": 62.4725,
+"segment": "83959636_0010",
+"signals": [
+"MCL",
+"II",
+"aVR",
+"V",
+"ABP",
+"PAP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 37
+},
+{
+"patient": "p16715341",
+"record": "89989722/89989722",
+"frame_fs": 62.4725,
+"segment": "89989722_0016",
+"signals": [
+"II",
+"V",
+"aVR",
+"ART",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 148
+},
+{
+"patient": "p16818396",
+"record": "89225487/89225487",
+"frame_fs": 62.4725,
+"segment": "89225487_0007",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"CVP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 84
+},
+{
+"patient": "p16820602",
+"record": "82493254/82493254",
+"frame_fs": 62.4725,
+"segment": "82493254_0005",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 102
+},
+{
+"patient": "p16846280",
+"record": "83877081/83877081",
+"frame_fs": 62.4725,
+"segment": "83877081_0011",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 78
+},
+{
+"patient": "p16848565",
+"record": "84917468/84917468",
+"frame_fs": 62.4725,
+"segment": "84917468_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 91
+},
+{
+"patient": "p16949991",
+"record": "88967754/88967754",
+"frame_fs": 62.4725,
+"segment": "88967754_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 61
+},
+{
+"patient": "p16955095",
+"record": "82284982/82284982",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p16971339",
+"record": "87311151/87311151",
+"frame_fs": 62.4725,
+"segment": "87311151_0008",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 109
+},
+{
+"patient": "p17032851",
+"record": "84391267/84391267",
+"frame_fs": 62.4725,
+"segment": "84391267_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 21
+},
+{
+"patient": "p17107892",
+"record": "83439223/83439223",
+"frame_fs": 62.4725,
+"segment": "83439223_0001",
+"signals": [
+"I",
+"V",
+"II",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 93
+},
+{
+"patient": "p17229504",
+"record": "80889556/80889556",
+"frame_fs": 62.4725,
+"segment": "80889556_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 93
+},
+{
+"patient": "p17301721",
+"record": "85250558/85250558",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p17325001",
+"record": "84567505/84567505",
+"frame_fs": 62.4725,
+"segment": "84567505_0005",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 91
+},
+{
+"patient": "p17413562",
+"record": "88976763/88976763",
+"frame_fs": 62.4725,
+"segment": "88976763_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 91
+},
+{
+"patient": "p17459141",
+"record": "80111237/80111237",
+"frame_fs": 62.4725,
+"segment": "80111237_0004",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 98
+},
+{
+"patient": "p17488284",
+"record": "84486962/84486962",
+"frame_fs": 62.4725,
+"segment": "84486962_0009",
+"signals": [
+"II",
+"V",
+"aVR",
+"ICP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 84
+},
+{
+"patient": "p17490822",
+"record": "85814172/85814172",
+"frame_fs": 62.4725,
+"segment": "85814172_0003",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 84
+},
+{
+"patient": "p17549883",
+"record": "88582885/88582885",
+"frame_fs": 62.4725,
+"segment": "88582885_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 72
+},
+{
+"patient": "p17578102",
+"record": "83863589/83863589",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p17701063",
+"record": "88788921/88788921",
+"frame_fs": 62.4725,
+"segment": "88788921_0005",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 136
+},
+{
+"patient": "p17708869",
+"record": "84580526/84580526",
+"frame_fs": 62.4725,
+"segment": "84580526_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 146
+},
+{
+"patient": "p17738824",
+"record": "88884866/88884866",
+"frame_fs": 62.4725,
+"segment": "88884866_0004",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 42
+},
+{
+"patient": "p17744715",
+"record": "80497954/80497954",
+"frame_fs": 62.4725,
+"segment": "80497954_0012",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 77
+},
+{
+"patient": "p17802132",
+"record": "86917206/86917206",
+"frame_fs": 62.4725,
+"segment": "86917206_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 93
+},
+{
+"patient": "p17818849",
+"record": "84786832/84786832",
+"frame_fs": 62.4725,
+"segment": "84786832_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 106
+},
+{
+"patient": "p17957832",
+"record": "80666640/80666640",
+"frame_fs": 62.4725,
+"segment": "80666640_0014",
+"signals": [
+"I",
+"V",
+"II",
+"ART",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": false,
+"windows": 0
+},
+{
+"patient": "p17973277",
+"record": "83801243/83801243",
+"frame_fs": 62.4725,
+"segment": "83801243_0007",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 72
+},
+{
+"patient": "p18011649",
+"record": "83973028/83973028",
+"frame_fs": 62.4725,
+"segment": "83973028_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 78
+},
+{
+"patient": "p18034077",
+"record": "88626898/88626898",
+"frame_fs": 62.4725,
+"segment": "88626898_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 144
+},
+{
+"patient": "p18080257",
+"record": "84939605/84939605",
+"frame_fs": 62.4725,
+"segment": "84939605_0004",
+"signals": [
+"MCL",
+"II",
+"aVR",
+"V",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 181
+},
+{
+"patient": "p18109577",
+"record": "82141753/82141753",
+"frame_fs": 62.4725,
+"segment": "82141753_0011",
+"signals": [
+"II",
+"V",
+"aVR",
+"ART",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 103
+},
+{
+"patient": "p18111015",
+"record": "86297093/86297093",
+"frame_fs": 62.4725,
+"segment": "86297093_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 117
+},
+{
+"patient": "p18195790",
+"record": "89743206/89743206",
+"frame_fs": 62.4725,
+"segment": "89743206_0007",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 59
+},
+{
+"patient": "p18324626",
+"record": "86874920/86874920",
+"frame_fs": 62.4725,
+"segment": "86874920_0012",
+"signals": [
+"II",
+"V",
+"aVR",
+"ICP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 89
+},
+{
+"patient": "p18423403",
+"record": "84261835/84261835",
+"frame_fs": 62.4725,
+"segment": "84261835_0011",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 123
+},
+{
+"patient": "p18455165",
+"record": "85888407/85888407",
+"frame_fs": 62.4725,
+"segment": "85888407_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 99
+},
+{
+"patient": "p18466737",
+"record": "89821554/89821554",
+"frame_fs": 62.4725,
+"segment": "89821554_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 63
+},
+{
+"patient": "p18573443",
+"record": "85263057/85263057",
+"frame_fs": 62.4725,
+"segment": "85263057_0005",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 90
+},
+{
+"patient": "p18667552",
+"record": "81139702/81139702",
+"frame_fs": 62.4725,
+"segment": "81139702_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 67
+},
+{
+"patient": "p18700695",
+"record": "81937383/81937383",
+"frame_fs": 62.4725,
+"segment": "81937383_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": false,
+"windows": 0
+},
+{
+"patient": "p18709273",
+"record": "88457020/88457020",
+"frame_fs": 62.4725,
+"segment": "88457020_0008",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 74
+},
+{
+"patient": "p18742074",
+"record": "84505262/84505262",
+"frame_fs": 62.4725,
+"segment": "84505262_0010",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 1
+},
+{
+"patient": "p18768904",
+"record": "82650643/82650643",
+"frame_fs": 62.4725,
+"segment": "82650643_0007",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 114
+},
+{
+"patient": "p18790258",
+"record": "85940419/85940419",
+"frame_fs": 62.4725,
+"segment": "85940419_0004",
+"signals": [
+"II",
+"III",
+"V",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 80
+},
+{
+"patient": "p18790977",
+"record": "87554500/87554500",
+"frame_fs": 62.4725,
+"segment": "87554500_0001",
+"signals": [
+"I",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 86
+},
+{
+"patient": "p18824975",
+"record": "86288257/86288257",
+"frame_fs": 62.4725,
+"segment": "86288257_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"CVP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 53
+},
+{
+"patient": "p18881392",
+"record": "85145725/85145725",
+"frame_fs": 62.4725,
+"segment": "85145725_0003",
+"signals": [
+"II",
+"V2",
+"aVR",
+"V5",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 65
+},
+{
+"patient": "p18981843",
+"record": "86164656/86164656",
+"frame_fs": 62.4725,
+"segment": "86164656_0001",
+"signals": [
+"II",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 61
+},
+{
+"patient": "p19052042",
+"record": "84601191/84601191",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p19126489",
+"record": "89699401/89699401",
+"frame_fs": 62.4725,
+"segment": "89699401_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"CVP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 11
+},
+{
+"patient": "p19290410",
+"record": "81362381/81362381",
+"frame_fs": 62.4725,
+"segment": "81362381_0001",
+"signals": [
+"II",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 77
+},
+{
+"patient": "p19305085",
+"record": "87468061/87468061",
+"frame_fs": 62.4725,
+"segment": "87468061_0002",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 118
+},
+{
+"patient": "p19313794",
+"record": "88537698/88537698",
+"frame_fs": 62.4725,
+"segment": "88537698_0011",
+"signals": [
+"II",
+"V",
+"aVR",
+"ICP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 71
+},
+{
+"patient": "p19396598",
+"record": "82093805/82093805",
+"frame_fs": 62.4725,
+"segment": "82093805_0011",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": false,
+"windows": 0
+},
+{
+"patient": "p19477300",
+"record": "86239129/86239129",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p19498855",
+"record": "81594095/81594095",
+"frame_fs": 62.4725,
+"segment": "81594095_0007",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 58
+},
+{
+"patient": "p19504755",
+"record": "85059986/85059986",
+"frame_fs": 62.4725,
+"segment": "85059986_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 86
+},
+{
+"patient": "p19619764",
+"record": "83958172/83958172",
+"frame_fs": 62.4725,
+"segment": "83958172_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"ABP",
+"PAP",
+"CVP",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 44
+},
+{
+"patient": "p19646228",
+"record": "87340466/87340466",
+"frame_fs": 62.4725,
+"usable": false,
+"reason": "no 10-minute segment with Pleth and Resp"
+},
+{
+"patient": "p19664876",
+"record": "86315854/86315854",
+"frame_fs": 62.4725,
+"segment": "86315854_0001",
+"signals": [
+"II",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 52
+},
+{
+"patient": "p19706392",
+"record": "89657546/89657546",
+"frame_fs": 62.4725,
+"segment": "89657546_0008",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 94
+},
+{
+"patient": "p19772551",
+"record": "83530581/83530581",
+"frame_fs": 62.4725,
+"segment": "83530581_0001",
+"signals": [
+"II",
+"V2",
+"aVR",
+"V5",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 72
+},
+{
+"patient": "p19918916",
+"record": "89922194/89922194",
+"frame_fs": 62.4725,
+"segment": "89922194_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 64
+},
+{
+"patient": "p19979360",
+"record": "89865959/89865959",
+"frame_fs": 62.4725,
+"segment": "89865959_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 29
+},
+{
+"patient": "p19994379",
+"record": "87407093/87407093",
+"frame_fs": 62.4725,
+"segment": "87407093_0001",
+"signals": [
+"II",
+"V",
+"aVR",
+"Pleth",
+"Resp"
+],
+"pleth_missing": 0.0,
+"resp_missing": 0.0,
+"usable": true,
+"windows": 90
+}
+]
+}
