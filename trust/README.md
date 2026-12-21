@@ -18,13 +18,14 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does the range still hold when the heart rhythm is irregular (atrial fibrillation)?](#range-af) | Criterion not met | Level 4, independent data |
 | [How does the network rank against published networks on intensive-care patients?](#bidmc-network-rank) | Criterion met | Level 2, development data |
 | [Does the range hold in critically ill adults on bedside monitors?](#range-icu) | Criterion not met | Level 4, independent data |
+| [Does an experimental wider range (v6) hold in ICU adults breathing on their own?](#range-v6-icu) | Criterion met | Level 3, held-out or reused data |
 | [Is the network more accurate than the simpler hybrid in ICU adults?](#network-icu) | Criterion met | Level 4, independent data |
 | [How does the network rank on wrist PPG against published networks?](#network-wesad-rank) | Criterion met | Level 4, independent data |
 | [Does the range hold on wrist PPG from a wearable?](#range-wrist) | Criterion met | Level 4, independent data |
 | [Does a narrower wrist range, built on WESAD, hold on new wrist data?](#range-wrist-dalia) | Criterion not met | Level 4, independent data |
 | [How does the network rank on daily-life wrist PPG against published networks?](#network-dalia-rank) | Criterion met | Level 4, independent data |
 
-**Next check:** Range v3 and v4 and device-form accuracy on new MIMIC-III-Ext-PPG patients, tests fixed in advance in the MIMIC protocol, and a 40-session real-phone test of the camera page.
+**Next check:** Range v3, experimental range v6 and v4 and device-form accuracy on new MIMIC-III-Ext-PPG patients, tests fixed in advance in the MIMIC protocol, and a 40-session real-phone test of the camera page.
 
 <a id="held-out-error"></a>
 
@@ -93,7 +94,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 87.2 %: share of one-minute windows whose learned 90% range contained the capnography reference |
 | Uncertainty | 95% interval: 82.6 to 91.2 % (percentile bootstrap over patients, 2,000 draws) |
 | Checked on | Level 3 of 5, held-out or reused data (real data kept aside until the method was fixed, or data an earlier test had already examined): VitalDB, 93 surgical patients (IDs 3001 to 3106) kept aside until the model and protocol were committed; other VitalDB patients were used in development. Plan fixed before the result was seen. |
-| Does not show | Average over windows; some patients' ranges miss more often. Only 73% for patients breathing on their own (second test). Does not hold on simulated phone-camera signals (81% and 72%). Anaesthetized adults in hospital. |
+| Does not show | This is range v1, the range the package ships. Average over windows; some patients' ranges miss more often. Only 73% for patients breathing on their own (second test). Does not hold on simulated phone-camera signals (81% and 72%). Anaesthetized adults in hospital. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
 <a id="neural-error"></a>
@@ -135,7 +136,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 87.6 %: share of one-minute rest windows whose range v3 90% range contained the respiratory-belt reference |
 | Uncertainty | 95% interval: 83.6 to 90.9 % (percentile bootstrap over people, 2,000 draws) |
 | Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): Auricle 1.0.1 (PhysioNet, open access): 67 adults, healthy or with heart failure, rest periods, finger PPG. Plan fixed before the result was seen. |
-| Does not show | Reference counted automatically from a breathing belt, not annotated by people. Adults sitting at rest in a lab; not moving, children or phone cameras. Interim test; the planned main test is MIMIC-III-Ext-PPG. Does not hold in atrial fibrillation (see range-af). |
+| Does not show | Reference counted automatically from a breathing belt, not annotated by people. Adults sitting at rest in a lab; not moving, children or phone cameras. Interim test; the planned main test is MIMIC-III-Ext-PPG. Does not hold in atrial fibrillation (see range-af). Range v3 is a research range, not in the package (which ships v1). |
 | Details | [docs/learned.md](../docs/learned.md) |
 
 <a id="neural-spontaneous"></a>
@@ -191,8 +192,22 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 79.8 %: share of one-minute windows whose range v3 90% range contained the impedance-counted rate |
 | Uncertainty | 95% interval: 75.1 to 83.9 % (percentile bootstrap over people, 4,000 draws) |
 | Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): MIMIC PERform training and testing sets (open): 194 ICU adults, bedside-monitor PPG and impedance breathing. Plan fixed before the result was seen. |
-| Does not show | Reference counted automatically from impedance breathing, noisy in the ICU. Ventilation not recorded; spontaneous-breathing range used. 10 minutes per person. |
+| Does not show | Reference counted automatically from impedance breathing, noisy in the ICU. Ventilation not recorded; spontaneous-breathing range used. 10 minutes per person. Range v3 is a research range, not in the package (which ships v1). |
 | Details | [docs/learned.md](../docs/learned.md) |
+
+<a id="range-v6-icu"></a>
+
+## Does an experimental wider range (v6) hold in ICU adults breathing on their own?
+
+**Criterion met.** Yes, but only by being wide. Experimental range v6 contained the reference rate 89.9% of the time for 171 ICU adults, passing the pre-set 85%, at about ±15 breaths/min. The earlier range v3 reached 83.4% on the same windows. v6 is a research range; the package still ships range v1.
+
+| | |
+| --- | --- |
+| Number | 89.9 %: share of one-minute windows whose range v6 90% range (spontaneous-breathing model) contained the impedance-counted rate |
+| Uncertainty | 95% interval: 86.8 to 92.5 % (percentile bootstrap over people, 4,000 draws) |
+| Checked on | Level 3 of 5, held-out or reused data (real data kept aside until the method was fixed, or data an earlier test had already examined): MIMIC-IV Waveform Database v0.1.0 (open): 171 ICU adults scored of 198 selected by the frozen rule, bedside-monitor PPG and impedance breathing. The first run lost 51 patients to a file-reader bug; the same frozen selection was rescored with the reader fixed, under a dated note, with nothing else changed. Plan fixed before the result was seen. |
+| Does not show | Experimental: range v6 is not in the package, which ships range v1. About ±15 breaths/min wide, wider than any NEWS2 band, so it shows coverage, not a range narrow enough to act on. Calibrated partly on MIMIC PERform recordings from the same hospital; patient overlap with this set cannot be excluded. Breathing mode is not recorded; the ventilated-mode range applied to all windows covered only 50.3%, which is not a test on ventilated patients. The 123-patient first run (89.0%) is a partial result, not this test. |
+| Details | [benchmark/learned/PROTOCOL_RANGE_V6.md](../benchmark/learned/PROTOCOL_RANGE_V6.md) |
 
 <a id="network-icu"></a>
 
