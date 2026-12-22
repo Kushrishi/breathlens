@@ -10,7 +10,7 @@ Hold a fingertip over the phone's back camera and light for about a minute. The 
 2. Finger and quality: a finger is assumed when red dominates the frame. Every second, the last 10 s go through a quality check learned from real phone recordings (below). The page uses whichever of red or green scores better in the first 10 s.
 3. Reading: every 3 s after the first 64 s, BreathLens's hybrid estimator runs on the last 64 s: three breathing signals from the pulse (baseline, pulse height, beat timing), a counted rate and a spectral rate for each, and their median. This is the same code as the Python package, ported to JavaScript so the page needs no 30 MB Python download; the port matches Python within 2e-13 breaths/min on 8,956 test windows. The latest reading is pinned in the live panel. About 30 s after the first reading the camera turns off and the page shows the last reading with its range, which can be shared or copied as JSON. Leaving the page also turns the camera off and keeps the reading on screen.
 4. Range: a 90% range from split conformal calibration: the more the six rates disagree, the wider the range. A reading is withheld when the rates cannot be computed or the pulse quality was poor for most of the minute.
-5. Finding the lens, heat and movement: phones with several back lenses often put the light beside a lens the browser does not use. The page shows a small live preview and two meters (light through the finger, how evenly the lens is covered), opens a camera that can control the light when the first one cannot, and offers a Switch camera button. The light gets warm, so the camera and light turn off after 3 minutes, or after 30 s without a finger. The phone's motion sensor is read once a second: while the acceleration varies by more than 0.15 m/s² (SD within a second), the page asks the user to hold still, and a reading is withheld if that was true for more than a fifth of its minute. These thresholds are design choices, not fitted to data. They come from the first real-phone tests (December 2026): on a Galaxy S26 Ultra the light sat next to a small lens while the main lens did the measuring, and a reading in a moving car did not work.
+5. Finding the lens, heat and movement: phones with several back lenses often put the light beside a lens the browser does not use. The page shows a small live preview and two meters (light through the finger, how evenly the lens is covered), opens a camera that can control the light when the first one cannot, and offers a Switch camera button. The light gets warm, so the camera and light turn off after 3 minutes, or after 30 s without a finger. The phone's motion sensor is read once a second: while the acceleration varies by more than 0.15 m/s² (SD within a second), the page asks the user to hold still, and a reading is withheld if that was true for more than a fifth of its minute. While the finger is placed, the guide line names the problem it sees: no red (lens not found), covered but dark (the finger covers a lens but the light does not pass through it, usually because it misses the flash), evenly bright but not red (light getting round the finger), uneven red (lens partly covered), and weak pulse (often pressing too hard). The lens in use is named under the preview. These thresholds are design choices, not fitted to data. They come from the first real-phone tests (December 2026): on a Galaxy S26 Ultra the light sat next to a small lens while the main lens did the measuring, and a reading in a moving car did not work.
 6. Self-check: an optional breathing guide (6, 10, 15 or 20 breaths/min) lets anyone check the reading against a known rate, as Lázaro et al. (2015) did with a metronome. Results are kept only in the browser and can be downloaded.
 
 The reading is reported the same way as the other projects: the value, "90% range LOW to HIGH", a "Checked on" line with its evidence level, and a "Not checked" line.
@@ -42,9 +42,26 @@ The quality check is a logistic regression on seven features of 10 s of signal: 
 | Karlen et al., IEEE JBHI 2015 | Samsung Galaxy Ace, 20 frames/s, 19 adults, 60 s | capnography, spontaneous breathing | RMSE 6.0 breaths/min (2.3 for a pulse oximeter on the same people), 27% withheld |
 | Lázaro et al., Physiol. Meas. 2015 | iPhone 4S, iPod 5, HTC One M8, 30 young adults | metronome, 12 to 36 breaths/min | median relative error about 1% at normal rates, worse above 30 |
 | Nam et al., PLoS One 2016 | front camera watching the chest (finger on the back camera gave heart rate only), 11 adults | chest belts, mostly metronome-paced | median error about 1 to 1.6% paced, 3.8% spontaneous |
+| Bae et al., Commun. Med. 2022 (Google) | finger on Pixel 3 back camera for heart rate, 95 people; breathing came from the front camera watching the chest (Pixel 4, 50 people) | reference devices | heart rate MAPE 1.6%; breathing MAE 0.78 breaths/min (front camera, not fingertip) |
 | This page | any phone browser, no install | none yet on phones; simulated camera on VitalDB with capnography | 90% range shown with each reading; measured coverage 84% on simulated camera signals |
 
 Differences: the earlier studies needed a custom app on specific phones and report error after the fact; this page runs in any modern phone browser, shows a range with every reading, says how often that range was right in testing, and lets each user test it on themselves.
+
+Fingertip guidance in the best-documented system (Bae et al. 2022): it picks the part of the frame with the best signal, gives no reading below a set signal-to-noise level, suppresses large motion-related changes, allows up to three tries, and was tested with the flash on and off and in dim light. This page does the same kinds of things in a browser: a learned quality gate instead of an SNR cut-off, a motion-sensor gate, a live preview and guide line instead of retries, and a lamp fallback when no light can be turned on. It does not search the frame for the best region; it averages the centre. Neither paper reports finger pressure or heat warnings; this page has both, from real-phone feedback.
+
+## Simulated or real phone
+
+Keep these apart when reading any number on this page.
+
+| What | How it was tested | Status |
+| --- | --- | --- |
+| Rate and range numbers above | simulated camera signals made from VitalDB, and Chrome with a fake camera playing a made-up video | simulated only |
+| Lens choice, light, guide messages, heat and no-finger shutoff, motion gate | Chrome with a fake camera and simulated shaking; lens ordering by unit tests on camera labels | simulated only |
+| Galaxy S26 Ultra, Chrome, 15 Dec 2026 | one person, by hand, no breathing reference | ran end to end; the light sat beside a small lens, not the measuring one, and warmed the finger (led to the lens and heat fixes). Not an accuracy result |
+| Moving car, 15 Dec 2026 | a friend's phone, by hand | did not work, as expected (led to the motion gate) |
+| iPhone, other Android phones | not tried | unknown |
+
+No phone model is claimed to work until a record like the ones above, with a counted or paced reference, is added here.
 
 ## What is not known
 

@@ -78,6 +78,7 @@ async function start(kind) {
     source.onFrame(onFrame);
     const info = await source.start();
     $("detail-camera").textContent = info.label || "camera";
+  $("lens-name").textContent = info.label ? `Using: ${info.label}. ` : "";
     showCamera(info, kind);
     if (kind !== "example") source.backCameras().then((cams) => { $("switch-row").hidden = cams.length < 2; }).catch(() => {});
     if (paced) startPacer(paced);
@@ -230,6 +231,15 @@ function onFrame(frame) {
       setGuide("Finger lifted. Cover the camera and the light again to restart the minute.");
       announce("Finger lifted. Cover the camera again to restart the minute.");
       state.pendingKey = state.saidKey = null;
+    } else if (source instanceof Camera && frame.r + frame.g + frame.b < 45) {
+      // Covered but dark: the finger is on a lens but little light passes through it.
+      const lit = source.info && source.info.torch;
+      setGuide(DESKTOP || !lit ? "The lens looks covered but dark. Shine a bright lamp or window light through your fingertip." :
+        "The lens looks covered but dark, so the light is not reaching it. Slide the same fingertip so it covers the flash as well as this lens." +
+        ($("switch-row").hidden ? "" : " If your finger already covers both, press Switch camera: this may be a different lens."));
+    } else if (source instanceof Camera && frame.r > 200 && frame.g > 150 && frame.rSpread !== undefined && frame.rSpread / frame.r < 0.15) {
+      // Evenly washed out, not red: light reaches the lens around the finger, not through it.
+      setGuide("Too bright and not red: light is getting round your finger. Lay the fingertip flat so it seals the whole lens, pressing lightly.");
     } else if (DESKTOP) setGuide("Find the lens: cover the camera until the small preview turns evenly red, with a bright lamp behind your finger.");
     else setGuide("Find the lens: cover the back camera until the small preview turns evenly red. Use the main lens, with your fingertip reaching the flash too." +
       ($("switch-row").hidden ? "" : " If the preview stays dark, press Switch camera below it."));
