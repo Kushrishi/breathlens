@@ -164,8 +164,10 @@ is a generous bound on what recombining today's signals could reach.
 * **Signal:** in the normal band the network is already near ±4.5. The misses are
   at abnormal rates, where it is pulled towards normal (median error −8 to −12 at
   21 and above, +6 at 8 and below), and where even the oracle needs ±6 to ±12. In
-  those windows none of the eight estimates sits near the reference, so the
-  breathing rhythm is weak or absent in the pulse modulations BreathLens reads.
+  those windows none of the eight estimates sits near the reference. Two causes
+  are possible and are not separated here: the breathing rhythm may be weak in
+  the pulse modulations BreathLens reads, or the reference may be wrong at those
+  rates.
 * **Reference:** no second reference exists, so the reference's own error cannot
   be measured. Its 60 s change is small (median 1.0, 90th pct 3.0 to 3.9). In
   PERform, when all eight estimates agree, the network still misses with a 90th
@@ -178,12 +180,15 @@ is a generous bound on what recombining today's signals could reach.
   report the worst results outside the normal band. Neither reaches ±4.5 at 90%
   in ICU adults.
 
-**Decision: no-go.** ±4.5 at 90% is reachable only inside the normal band, where
-a range adds little to NEWS2. In the bands NEWS2 scores, a new centre would have
-to beat a best-of-eight oracle by 1.5 to 2.5 times using the same pulse
-modulations, in the rarest training windows. No network is trained and no GPU time
-is requested. This is the documented limit of PPG-modulation breathing rate in
-BreathLens: the range can be honest (v6) but not narrow at abnormal rates.
+**Decision: no-go.** ±4.5 at 90% was not reached by any estimate we tested
+outside the normal band, where a range adds little to NEWS2, and there is no
+evidence that a better network would reach it: in the bands NEWS2 scores it would
+have to beat a best-of-eight oracle by 1.5 to 2.5 times from the same pulse
+modulations, in the rarest training windows. This does not show that no network
+could. Weak breathing signal in the pulse and reference error at abnormal rates
+are both possible causes. No network is trained and no GPU time is requested.
+Documented limit: the BreathLens range can be honest (v6) but has not been made
+narrow at abnormal rates.
 Reopen only with a new signal that carries breathing directly (for example
 impedance, airflow or chest movement) or with a dataset with two independent
 references that can separate reference error from PPG error.
