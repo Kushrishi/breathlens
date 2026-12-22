@@ -43,8 +43,10 @@ calibration. Intervals are 95% bootstrap intervals over patients.
 
 In plain terms: the ranges held about as often as promised, they were narrower
 on average than a one-size range (±3.3 against ±5.8 breaths/min) that covered
-more often (90.6%); compared at matched coverage after the test, about a fifth
-narrower (±4.5 at 94.8% against ±5.8 at 90.6%). The readings the model trusted most were twice as accurate as those picked by
+more often (90.6%). Compared after the test, the learned 95% range covered more
+often than the fixed 90% range (94.8% against 90.6%) and was still about a fifth
+narrower (±4.5 against ±5.8); the two coverages differ, so this is not a
+matched-coverage comparison. The readings the model trusted most were twice as accurate as those picked by
 how well the six rates agreed, which is what BreathLens used before.
 
 The 80% and 95% ranges covered 76.1% and 94.8%. Full numbers:

@@ -6,9 +6,9 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 | Question | Answer | Checked on |
 | --- | --- | --- |
-| [How close is it to a breathing reference on unseen surgical patients?](#held-out-error) | Criterion met | Level 4, independent data |
+| [How close is it to a breathing reference on unseen surgical patients?](#held-out-error) | Reported, no pass mark | Level 4, independent data |
 | [Does it reach the accuracy a cleared pulse oximeter states?](#device-figures) | Inconclusive (criterion set afterwards) | Level 3, held-out or reused data |
-| [How close is it on intensive-care patients?](#bidmc-error) | Criterion met | Level 2, development data |
+| [How close is it on intensive-care patients?](#bidmc-error) | Reported, no pass mark | Level 2, development data |
 | [Is the hybrid estimator better than the default one?](#hybrid-vs-default) | Inconclusive | Level 3, held-out or reused data |
 | [Does each reading's 90% range contain the reference rate about 90% of the time on unseen patients?](#reading-range-coverage) | Criterion met | Level 3, held-out or reused data |
 | [Is the neural network's estimate more accurate than the hybrid on unseen patients?](#neural-error) | Criterion met | Level 3, held-out or reused data |
@@ -16,14 +16,14 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does a range centred on the network hold for adults breathing on their own?](#range-v3-fresh) | Criterion met | Level 4, independent data |
 | [Is the network still more accurate for patients breathing on their own?](#neural-spontaneous) | Criterion met | Level 3, held-out or reused data |
 | [Does the range still hold when the heart rhythm is irregular (atrial fibrillation)?](#range-af) | Criterion not met | Level 4, independent data |
-| [How does the network rank against published networks on intensive-care patients?](#bidmc-network-rank) | Criterion met | Level 2, development data |
+| [How does the network rank against published networks on intensive-care patients?](#bidmc-network-rank) | Reported, no pass mark | Level 2, development data |
 | [Does the range hold in critically ill adults on bedside monitors?](#range-icu) | Criterion not met | Level 4, independent data |
 | [Does an experimental wider range (v6) hold in ICU adults breathing on their own?](#range-v6-icu) | Criterion met | Level 3, held-out or reused data |
 | [Is the network more accurate than the simpler hybrid in ICU adults?](#network-icu) | Criterion met | Level 4, independent data |
-| [How does the network rank on wrist PPG against published networks?](#network-wesad-rank) | Criterion met | Level 4, independent data |
+| [How does the network rank on wrist PPG against published networks?](#network-wesad-rank) | Reported, no pass mark | Level 4, independent data |
 | [Does the range hold on wrist PPG from a wearable?](#range-wrist) | Criterion met | Level 4, independent data |
 | [Does a narrower wrist range, built on WESAD, hold on new wrist data?](#range-wrist-dalia) | Criterion not met | Level 4, independent data |
-| [How does the network rank on daily-life wrist PPG against published networks?](#network-dalia-rank) | Criterion met | Level 4, independent data |
+| [How does the network rank on daily-life wrist PPG against published networks?](#network-dalia-rank) | Reported, no pass mark | Level 4, independent data |
 
 **Next check:** Range v3, experimental range v6 and v4 and device-form accuracy on new MIMIC-III-Ext-PPG patients, tests fixed in advance in the MIMIC protocol, and a 40-session real-phone test of the camera page.
 
@@ -31,7 +31,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How close is it to a breathing reference on unseen surgical patients?
 
-**Criterion met.** Within about 2 breaths per minute for a typical recording, on a dataset opened only after the method was fixed.
+**Reported, no pass mark.** Within about 2 breaths per minute for a typical recording, on a dataset opened only after the method was fixed.
 
 | | |
 | --- | --- |
@@ -59,7 +59,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How close is it on intensive-care patients?
 
-**Criterion met.** About as close as on surgical patients. These recordings had been used to score earlier estimators, so they are not fully unseen.
+**Reported, no pass mark.** About as close as on surgical patients. These recordings had been used to score earlier estimators, so they are not fully unseen.
 
 | | |
 | --- | --- |
@@ -87,7 +87,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does each reading's 90% range contain the reference rate about 90% of the time on unseen patients?
 
-**Criterion met.** Close to it on ventilated surgical patients: 87.2% on 93 patients no model had seen (88.7% on 149 more), with ranges about a fifth narrower than a fixed-width range at matched coverage. Not for patients breathing on their own (73%).
+**Criterion met.** Close to it on ventilated surgical patients: 87.2% on 93 patients no model had seen (88.7% on 149 more), with ranges narrower than a fixed-width range (±3.3 against ±5.8 breaths/min), which covered more often (90.6%). Not for patients breathing on their own (73%).
 
 | | |
 | --- | --- |
@@ -171,7 +171,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How does the network rank against published networks on intensive-care patients?
 
-**Criterion met.** First of six on BIDMC by mean per-patient error, without ever training on BIDMC: 1.23 breaths/min against 1.66 for RRWaveNet, the best published network, which was trained on other BIDMC patients and dropped low-quality windows. Not a fresh test: an earlier version of this hold-out shaped the network's design.
+**Reported, no pass mark.** First of six on BIDMC by mean per-patient error, without ever training on BIDMC: 1.23 breaths/min against 1.66 for RRWaveNet, the best published network, which was trained on other BIDMC patients and dropped low-quality windows. Not a fresh test: an earlier version of this hold-out shaped the network's design.
 
 | | |
 | --- | --- |
@@ -227,7 +227,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How does the network rank on wrist PPG against published networks?
 
-**Criterion met.** 5th of 8. Mean per-person error 2.88 breaths/min on 15 WESAD people, against 1.52 to 2.45 for four networks trained on WESAD; not separated from a 2025 transfer model (3.09).
+**Reported, no pass mark.** 5th of 8. Mean per-person error 2.88 breaths/min on 15 WESAD people, against 1.52 to 2.45 for four networks trained on WESAD; not separated from a 2025 transfer model (3.09).
 
 | | |
 | --- | --- |
@@ -269,7 +269,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## How does the network rank on daily-life wrist PPG against published networks?
 
-**Criterion met.** 7th of 8. Mean per-person error 5.78 breaths/min on 15 PPG-DaLiA people, against 2.29 to 4.65 for six networks trained on PPG-DaLiA; better only than A-P Synthetise (8.20).
+**Reported, no pass mark.** 7th of 8. Mean per-person error 5.78 breaths/min on 15 PPG-DaLiA people, against 2.29 to 4.65 for six networks trained on PPG-DaLiA; better only than A-P Synthetise (8.20).
 
 | | |
 | --- | --- |
