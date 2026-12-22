@@ -54,6 +54,18 @@ def write_y4m(path, values, w=160, h=120, seed=0):
                 f.write(np.clip(np.round(plane), 0, 255).astype(np.uint8).tobytes())
 
 
+def write_flat_y4m(path, rgb, frames=90, w=160, h=120):
+    """A still frame of one colour: a lens covered but unlit, or washed out by stray light."""
+    R, G, B = rgb
+    Y = 0.299*R+0.587*G+0.114*B
+    U = -0.168736*R-0.331264*G+0.5*B+128
+    V = 0.5*R-0.418688*G-0.081312*B+128
+    planes = b"".join(np.full(n, round(v), np.uint8).tobytes() for v, n in ((Y, w*h), (U, w*h//4), (V, w*h//4)))
+    with open(path, "wb") as f:
+        f.write(f"YUV4MPEG2 W{w} H{h} F30:1 Ip A1:1 C420jpeg\n".encode())
+        f.write((b"FRAME\n"+planes)*frames)
+
+
 def run(page, base, path, timeout):
     failures = []
     posts = []
@@ -143,6 +155,27 @@ def main(argv=None):
                     print("shaken camera", json.dumps(moved["withheld"]))
                 failures += f + f2 + ([f"camera: non-GET requests {posts + posts2}"] if posts or posts2 else [])
                 browser.close()
+                # Placement feedback: a covered but unlit lens, and light leaking round the finger.
+                for name, rgb, expect in (("dark", (8, 4, 3), "covered but dark"),
+                                          ("washed out", (250, 235, 225), "getting round your finger")):
+                    still = Path(tmp)/"still.y4m"
+                    write_flat_y4m(still, rgb)
+                    browser = pw.chromium.launch(**exe, args=[
+                        "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream",
+                        f"--use-file-for-fake-video-capture={still}"])
+                    ctx = browser.new_context(viewport={"width": 390, "height": 844})
+                    ctx.grant_permissions(["camera"], origin=base.rstrip("/"))
+                    page = ctx.new_page()
+                    f3, _ = run(page, base, "index.html", 30000)
+                    page.click("#start")
+                    try:
+                        page.wait_for_function(f"document.getElementById('guide').textContent.includes({expect!r})",
+                                               timeout=20000)
+                        print(f"{name} lens:", page.text_content("#guide"))
+                    except Exception:
+                        f3.append(f"{name} lens: guide said {page.text_content('#guide')!r}")
+                    failures += f3
+                    browser.close()
     server.shutdown()
     if failures:
         print("\n".join(failures))
