@@ -80,18 +80,21 @@ pulse oximeter recordings only.
 [Typical](../benchmark/results/learned/confidence_vitaldb_test_camera_typical_w60.json),
 [hard](../benchmark/results/learned/confidence_vitaldb_test_camera_hard_w60.json).
 
-## Second test: 441 more patients, half breathing on their own
+## Second test: 441 more cases, half breathing on their own
 
 The first test was mostly ventilated patients with a steady rate. A second
 held-out test was set before any of it was run
 ([PROTOCOL_TEST2.md](../benchmark/learned/PROTOCOL_TEST2.md)): every VitalDB
 case under spinal anaesthesia or sedation (patients breathing on their own) and
-150 random general-anaesthesia cases, none used before. 292 and 149 patients had
-usable data. Nothing was retrained or recalibrated.
+150 random general-anaesthesia cases, none used before. 292 cases (279 patients)
+and 149 cases (149 patients) had usable data: 441 cases from 427 patients, 2 of
+whom also had a case used in training. Nothing was retrained or recalibrated.
+Only windows with a consistent reference were scored: 51% of one-minute windows
+for patients breathing on their own and 99% under general anaesthesia.
 
 Middle of each recording (pre-set tests; 95% intervals over patients):
 
-| Pre-set test | Breathing on their own (292) | General anaesthesia (149) |
+| Pre-set test | Breathing on their own (292 cases) | General anaesthesia (149) |
 | --- | --- | --- |
 | 90% range contained the reference (target at least 85%) | 73.3% (69.5 to 76.8): failed | 88.7% (85.5 to 91.4): passed |
 | Width against a fixed-width range (whole interval below 1) | 0.66 (0.63 to 0.70): passed | 0.56: passed |
@@ -107,7 +110,7 @@ In plain terms:
 - The ranking still works: The readings the model trusts most were more
   accurate than those the old agreement rule picked, in every group.
 - The network is still more accurate than the hybrid, for 216 of 292
-  spontaneously breathing patients (median error 1.65 against 2.76) and 143 of
+  spontaneously breathing cases (median error 1.65 against 2.76) and 143 of
   149 ventilated ones (0.18 against 1.28).
 - In the form device makers state accuracy, the network's root-mean-square error
   on spontaneous breathing was 3.77 breaths/min (3.28 to 4.24), above the 3
@@ -382,7 +385,7 @@ per-patient error, with its whole 95% interval below zero):
 | --- | ---: | ---: |
 | Median per-patient error (breaths/min), first test, nearly all ventilated | 0.19 | 1.60 |
 | Second test, 149 ventilated | 0.18 | 1.28 |
-| Second test, 292 breathing on their own | 1.65 | 2.76 |
+| Second test, 292 cases breathing on their own | 1.65 | 2.76 |
 | Patients where it was more accurate | 90 of 93 | 3 of 93 |
 
 Paired difference −1.13 breaths/min (95% CI −1.40 to −0.89): passed. Before the

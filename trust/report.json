@@ -246,7 +246,7 @@
       "id": "range-spontaneous",
       "question": "Does the 90% range hold for patients breathing on their own?",
       "status": "not shown",
-      "answer": "No. On 292 unseen patients under spinal anaesthesia or sedation it contained the reference rate 73% of the time. That failed the pre-set target of 85%.",
+      "answer": "No. On 292 unseen cases (279 patients) under spinal anaesthesia or sedation it contained the reference rate 73% of the time. That failed the pre-set target of 85%.",
       "measure": "share of one-minute windows whose learned 90% range contained the capnography reference, middle segment",
       "unit": "%",
       "value": {
@@ -280,7 +280,9 @@
       "limits": [
         "A fixed-width range also under-covered here (81%)",
         "Not refitted on these patients",
-        "Next: range v3, centred on the network, passed on 67 Auricle adults (interim); main test MIMIC-III-Ext-PPG"
+        "Next: range v3, centred on the network, passed on 67 Auricle adults (interim); main test MIMIC-III-Ext-PPG",
+        "Only 51% of one-minute windows had a consistent reference and were scored, against 93% to 99% in ventilated surgical patients",
+        "292 cases from 279 patients; 2 of the 427 patients in the second test also had a case used in training"
       ],
       "details": "docs/learned.md"
     },
@@ -324,7 +326,8 @@
         "Adults sitting at rest in a lab; not moving, children or phone cameras",
         "Interim test; the planned main test is MIMIC-III-Ext-PPG",
         "Does not hold in atrial fibrillation (see range-af)",
-        "Range v3 is a research range, not in the package (which ships v1)"
+        "Range v3 is a research range, not in the package (which ships v1)",
+        "Only 25% of one-minute windows had a consistent reference and were scored, against 93% to 99% in ventilated surgical patients"
       ],
       "details": "docs/learned.md"
     },
@@ -332,7 +335,7 @@
       "id": "neural-spontaneous",
       "question": "Is the network still more accurate for patients breathing on their own?",
       "status": "shown",
-      "answer": "Yes: a typical error of 1.65 breaths per minute against 2.76 for the hybrid, better for 216 of 292 unseen patients.",
+      "answer": "Yes: a typical error of 1.65 breaths per minute against 2.76 for the hybrid, better for 216 of 292 unseen cases.",
       "measure": "median over patients of (network minus hybrid) mean absolute error, 60-second windows, middle segment",
       "unit": "breaths/min",
       "value": {
@@ -404,7 +407,8 @@
       "limits": [
         "Groups differ in more than heart rhythm; all are ICU patients",
         "Reference counted automatically from impedance breathing",
-        "14 and 12 patients; wide intervals"
+        "14 and 12 patients; wide intervals",
+        "Only 58% of one-minute windows had a consistent reference and were scored, against 93% to 99% in ventilated surgical patients"
       ],
       "details": "docs/learned.md"
     },
@@ -473,7 +477,8 @@
         "Reference counted automatically from impedance breathing, noisy in the ICU",
         "Ventilation not recorded; spontaneous-breathing range used",
         "10 minutes per person",
-        "Range v3 is a research range, not in the package (which ships v1)"
+        "Range v3 is a research range, not in the package (which ships v1)",
+        "Only 56% of one-minute windows had a consistent reference and were scored, against 93% to 99% in ventilated surgical patients"
       ],
       "details": "docs/learned.md"
     },
@@ -517,7 +522,8 @@
         "About ±15 breaths/min wide, wider than any NEWS2 band, so it shows coverage, not a range narrow enough to act on",
         "Calibrated partly on MIMIC PERform recordings from the same hospital; patient overlap with this set cannot be excluded",
         "Breathing mode is not recorded; the ventilated-mode range applied to all windows covered only 50.3%, which is not a test on ventilated patients",
-        "The 123-patient first run (89.0%) is a partial result, not this test"
+        "The 123-patient first run (89.0%) is a partial result, not this test",
+        "Only 47% of one-minute windows had a consistent reference and were scored, against 93% to 99% in ventilated surgical patients"
       ],
       "details": "benchmark/learned/PROTOCOL_RANGE_V6.md"
     },
