@@ -140,3 +140,50 @@ different multiplier or abstention rule. **Next move:** a centre change, checked
 first on these development sets with the same target and gate, and a fresh ICU
 set with an independent breathing reference that BreathLens has never read
 before any fresh test is frozen.
+
+**Data used for every number above:** VitalDB test 2 and MIMIC PERform
+`train_a` only (the "ICU" figures are PERform `train_a`). No MIMIC-IV, Auricle,
+PERform `test_a` or other test result was read or used for any design choice,
+threshold or target; the only MIMIC-IV figures quoted (±15.0, 89.9%) are the ones
+already on record.
+
+## Ceiling check for a better centre (2026-12-22, after the result; descriptive)
+
+Before any training of a new centre, `range_width_ceiling.py`
+(`range_width_ceiling.json`) asks whether ±4.5 is reachable at all. It splits the
+error by NEWS2 band and compares the network with an **oracle** that, in each
+window, takes whichever of the eight saved estimates (network, six channel rates,
+Pimentel-style rate) is closest to the reference. The oracle cannot be built; it
+is a generous bound on what recombining today's signals could reach.
+
+| 90th pct \|error\| (network / oracle) | ≤8 | 9–11 | 12–20 | 21–24 | ≥25 |
+|---|---|---|---|---|---|
+| test2 calibration people | 11.5 / 6.0 | 4.2 / 1.0 | 4.5 / 1.6 | 11.1 / 6.8 | 15.5 / 12.2 |
+| PERform `train_a` | (1 window) | 4.8 / 1.3 | 6.3 / 3.1 | 10.3 / 6.8 | 17.4 / 10.9 |
+
+* **Signal:** in the normal band the network is already near ±4.5. The misses are
+  at abnormal rates, where it is pulled towards normal (median error −8 to −12 at
+  21 and above, +6 at 8 and below), and where even the oracle needs ±6 to ±12. In
+  those windows none of the eight estimates sits near the reference, so the
+  breathing rhythm is weak or absent in the pulse modulations BreathLens reads.
+* **Reference:** no second reference exists, so the reference's own error cannot
+  be measured. Its 60 s change is small (median 1.0, 90th pct 3.0 to 3.9). In
+  PERform, when all eight estimates agree, the network still misses with a 90th
+  percentile of 12.0, against 3.2 in VitalDB; impedance reference error in ICU
+  patients is a plausible part of that gap, not shown.
+* **Published methods on comparable people:** the best PPG algorithm in Charlton
+  et al. (Physiol Meas 2016, healthy adults 18–40) had 95% limits of agreement of
+  −5.1 to +7.2; a surgical-ICU deep network (Hwang et al., Bioengineering 2023,
+  100 patients, manual counts) had a mean absolute error of 3.1, and its authors
+  report the worst results outside the normal band. Neither reaches ±4.5 at 90%
+  in ICU adults.
+
+**Decision: no-go.** ±4.5 at 90% is reachable only inside the normal band, where
+a range adds little to NEWS2. In the bands NEWS2 scores, a new centre would have
+to beat a best-of-eight oracle by 1.5 to 2.5 times using the same pulse
+modulations, in the rarest training windows. No network is trained and no GPU time
+is requested. This is the documented limit of PPG-modulation breathing rate in
+BreathLens: the range can be honest (v6) but not narrow at abnormal rates.
+Reopen only with a new signal that carries breathing directly (for example
+impedance, airflow or chest movement) or with a dataset with two independent
+references that can separate reference error from PPG error.
