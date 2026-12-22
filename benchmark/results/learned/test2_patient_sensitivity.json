@@ -1,0 +1,477 @@
+{
+ "note": "Post hoc sensitivity on seen data (second held-out test windows); not a test. The pre-set result in test2_summary.json stays primary.",
+ "training_patients_removed": [
+  "3131",
+  "4306"
+ ],
+ "parts": {
+  "spontaneous_middle": {
+   "by_case_reproduced": {
+    "windows": 21012,
+    "patients": 292,
+    "coverage": 0.7326765657719398,
+    "coverage_ci": [
+     0.6947906239761074,
+     0.7684828082574049
+    ],
+    "mean_half_width": 3.8154115734309944,
+    "width_ratio": 0.6611898402708355,
+    "width_ratio_ci": [
+     0.6262202346828319,
+     0.6997106972295184
+    ],
+    "trusted_half": {
+     "learned_mae": 1.8999992648465927,
+     "spread_mae": 2.5027806313004053,
+     "difference_ci": [
+      -0.8398910655992754,
+      -0.355886707376029
+     ]
+    },
+    "network_minus_hybrid": {
+     "records": 292,
+     "median_difference": -0.6554017635222011,
+     "ci_low": -0.84779226542115,
+     "ci_high": -0.4567074694623745,
+     "a_better": 216,
+     "b_better": 76
+    },
+    "checks": {
+     "coverage_at_least_85": false,
+     "width_ratio_below_1": true,
+     "trusted_half_better": true,
+     "neural_better": true
+    }
+   },
+   "by_patient": {
+    "cases": 292,
+    "patients": 279,
+    "windows": 21012,
+    "windows_dropped": 0,
+    "coverage": 0.7326765657719398,
+    "coverage_ci": [
+     0.6958483545008607,
+     0.7690421438227454
+    ],
+    "mean_half_width": 3.8154115734309944,
+    "width_ratio": 0.6611898402708355,
+    "width_ratio_ci": [
+     0.6228006946551436,
+     0.7004491638089592
+    ],
+    "trusted_half": {
+     "learned_mae": 1.8999992648465927,
+     "spread_mae": 2.5027806313004053,
+     "difference_ci": [
+      -0.8418439410371674,
+      -0.3628419794470081
+     ]
+    },
+    "network_minus_hybrid": {
+     "records": 279,
+     "median_difference": -0.7035006229900382,
+     "ci_low": -0.8700562965133392,
+     "ci_high": -0.4685770359281167,
+     "a_better": 208,
+     "b_better": 71
+    },
+    "checks": {
+     "coverage_at_least_85": false,
+     "width_ratio_below_1": true,
+     "trusted_half_better": true,
+     "neural_better": true
+    }
+   },
+   "patient_exclusive": {
+    "cases": 288,
+    "patients": 277,
+    "windows": 20908,
+    "windows_dropped": 104,
+    "coverage": 0.7354601109623111,
+    "coverage_ci": [
+     0.6992918420494384,
+     0.7730575599432927
+    ],
+    "mean_half_width": 3.813096029865493,
+    "width_ratio": 0.6607885693068127,
+    "width_ratio_ci": [
+     0.6246721123852977,
+     0.6999672219336651
+    ],
+    "trusted_half": {
+     "learned_mae": 1.8780093352798517,
+     "spread_mae": 2.4721495353424214,
+     "difference_ci": [
+      -0.8392783146728662,
+      -0.35825896444815336
+     ]
+    },
+    "network_minus_hybrid": {
+     "records": 277,
+     "median_difference": -0.7081289747056962,
+     "ci_low": -0.8766912532994355,
+     "ci_high": -0.46962068131014,
+     "a_better": 208,
+     "b_better": 69
+    },
+    "checks": {
+     "coverage_at_least_85": false,
+     "width_ratio_below_1": true,
+     "trusted_half_better": true,
+     "neural_better": true
+    }
+   }
+  },
+  "spontaneous_end": {
+   "by_case_reproduced": {
+    "windows": 17398,
+    "patients": 273,
+    "coverage": 0.678353833773997,
+    "coverage_ci": [
+     0.6394121732945905,
+     0.7170991778822009
+    ],
+    "mean_half_width": 4.139966949359586,
+    "width_ratio": 0.7174335018101577,
+    "width_ratio_ci": [
+     0.6825907386831334,
+     0.751777175609221
+    ],
+    "trusted_half": {
+     "learned_mae": 2.270117052560911,
+     "spread_mae": 3.377647968727997,
+     "difference_ci": [
+      -1.3629332260033329,
+      -0.8446956767835986
+     ]
+    },
+    "network_minus_hybrid": {
+     "records": 273,
+     "median_difference": -0.9593166566488884,
+     "ci_low": -1.14706381146929,
+     "ci_high": -0.73702425341469,
+     "a_better": 222,
+     "b_better": 51
+    },
+    "checks": {
+     "coverage_at_least_85": false,
+     "width_ratio_below_1": true,
+     "trusted_half_better": true,
+     "neural_better": true
+    }
+   },
+   "by_patient": {
+    "cases": 273,
+    "patients": 262,
+    "windows": 17398,
+    "windows_dropped": 0,
+    "coverage": 0.678353833773997,
+    "coverage_ci": [
+     0.6368752777816834,
+     0.7194533120535695
+    ],
+    "mean_half_width": 4.139966949359586,
+    "width_ratio": 0.7174335018101577,
+    "width_ratio_ci": [
+     0.6831194390710255,
+     0.7533662938439556
+    ],
+    "trusted_half": {
+     "learned_mae": 2.270117052560911,
+     "spread_mae": 3.377647968727997,
+     "difference_ci": [
+      -1.3842789062670648,
+      -0.8534165160666412
+     ]
+    },
+    "network_minus_hybrid": {
+     "records": 262,
+     "median_difference": -0.9592274925360886,
+     "ci_low": -1.1523676004685401,
+     "ci_high": -0.73702425341469,
+     "a_better": 216,
+     "b_better": 46
+    },
+    "checks": {
+     "coverage_at_least_85": false,
+     "width_ratio_below_1": true,
+     "trusted_half_better": true,
+     "neural_better": true
+    }
+   },
+   "patient_exclusive": {
+    "cases": 269,
+    "patients": 260,
+    "windows": 17302,
+    "windows_dropped": 96,
+    "coverage": 0.6802103803028552,
+    "coverage_ci": [
+     0.6372724445548505,
+     0.7206912905696382
+    ],
+    "mean_half_width": 4.134054895958621,
+    "width_ratio": 0.7164089754730576,
+    "width_ratio_ci": [
+     0.6814584248396931,
+     0.7492464120473932
+    ],
+    "trusted_half": {
+     "learned_mae": 2.2455529729084285,
+     "spread_mae": 3.3649114813404553,
+     "difference_ci": [
+      -1.3821056220132082,
+      -0.860100581699069
+     ]
+    },
+    "network_minus_hybrid": {
+     "records": 260,
+     "median_difference": -0.9669967832250548,
+     "ci_low": -1.154796325535874,
+     "ci_high": -0.7440581695806117,
+     "a_better": 216,
+     "b_better": 44
+    },
+    "checks": {
+     "coverage_at_least_85": false,
+     "width_ratio_below_1": true,
+     "trusted_half_better": true,
+     "neural_better": true
+    }
+   }
+  },
+  "general_middle": {
+   "by_case_reproduced": {
+    "windows": 20715,
+    "patients": 149,
+    "coverage": 0.8873280231716147,
+    "coverage_ci": [
+     0.8551145714969868,
+     0.9141435255116042
+    ],
+    "mean_half_width": 3.210146877690896,
+    "width_ratio": 0.5563007975566053,
+    "width_ratio_ci": [
+     0.5089899241446362,
+     0.6074469017316735
+    ],
+    "trusted_half": {
+     "learned_mae": 0.47403854772016424,
+     "spread_mae": 1.3587369363766955,
+     "difference_ci": [
+      -1.1003222500588812,
+      -0.6914001292458352
+     ]
+    },
+    "network_minus_hybrid": {
+     "records": 149,
+     "median_difference": -0.8708912454194504,
+     "ci_low": -1.0875031737834793,
+     "ci_high": -0.7847518356166452,
+     "a_better": 143,
+     "b_better": 6
+    },
+    "checks": {
+     "coverage_at_least_85": true,
+     "width_ratio_below_1": true,
+     "trusted_half_better": true,
+     "neural_better": true
+    }
+   },
+   "by_patient": {
+    "cases": 149,
+    "patients": 149,
+    "windows": 20715,
+    "windows_dropped": 0,
+    "coverage": 0.8873280231716147,
+    "coverage_ci": [
+     0.8563355329257915,
+     0.915714783971263
+    ],
+    "mean_half_width": 3.210146877690896,
+    "width_ratio": 0.5563007975566053,
+    "width_ratio_ci": [
+     0.5106833953094915,
+     0.6073550860488803
+    ],
+    "trusted_half": {
+     "learned_mae": 0.47403854772016424,
+     "spread_mae": 1.3587369363766955,
+     "difference_ci": [
+      -1.100229576411708,
+      -0.6810586974102382
+     ]
+    },
+    "network_minus_hybrid": {
+     "records": 149,
+     "median_difference": -0.8708912454194504,
+     "ci_low": -1.0875031737834793,
+     "ci_high": -0.7847518356166452,
+     "a_better": 143,
+     "b_better": 6
+    },
+    "checks": {
+     "coverage_at_least_85": true,
+     "width_ratio_below_1": true,
+     "trusted_half_better": true,
+     "neural_better": true
+    }
+   },
+   "patient_exclusive": {
+    "cases": 149,
+    "patients": 149,
+    "windows": 20715,
+    "windows_dropped": 0,
+    "coverage": 0.8873280231716147,
+    "coverage_ci": [
+     0.8563355329257915,
+     0.915714783971263
+    ],
+    "mean_half_width": 3.210146877690896,
+    "width_ratio": 0.5563007975566053,
+    "width_ratio_ci": [
+     0.5106833953094915,
+     0.6073550860488803
+    ],
+    "trusted_half": {
+     "learned_mae": 0.47403854772016424,
+     "spread_mae": 1.3587369363766955,
+     "difference_ci": [
+      -1.100229576411708,
+      -0.6810586974102382
+     ]
+    },
+    "network_minus_hybrid": {
+     "records": 149,
+     "median_difference": -0.8708912454194504,
+     "ci_low": -1.0875031737834793,
+     "ci_high": -0.7847518356166452,
+     "a_better": 143,
+     "b_better": 6
+    },
+    "checks": {
+     "coverage_at_least_85": true,
+     "width_ratio_below_1": true,
+     "trusted_half_better": true,
+     "neural_better": true
+    }
+   }
+  },
+  "general_end": {
+   "by_case_reproduced": {
+    "windows": 9585,
+    "patients": 146,
+    "coverage": 0.8412102243088159,
+    "coverage_ci": [
+     0.804073024758621,
+     0.8769057675292052
+    ],
+    "mean_half_width": 4.698759575272966,
+    "width_ratio": 0.8142691904276104,
+    "width_ratio_ci": [
+     0.7596768618606167,
+     0.8711773801225298
+    ],
+    "trusted_half": {
+     "learned_mae": 1.6514446153955413,
+     "spread_mae": 3.373796903069117,
+     "difference_ci": [
+      -2.0917982496816365,
+      -1.3539038957025489
+     ]
+    },
+    "network_minus_hybrid": {
+     "records": 146,
+     "median_difference": -1.3335117414474837,
+     "ci_low": -1.5749869140209456,
+     "ci_high": -1.1221059621873826,
+     "a_better": 135,
+     "b_better": 11
+    },
+    "checks": {
+     "coverage_at_least_85": false,
+     "width_ratio_below_1": true,
+     "trusted_half_better": true,
+     "neural_better": true
+    }
+   },
+   "by_patient": {
+    "cases": 146,
+    "patients": 146,
+    "windows": 9585,
+    "windows_dropped": 0,
+    "coverage": 0.8412102243088159,
+    "coverage_ci": [
+     0.803286478893185,
+     0.8747341957113874
+    ],
+    "mean_half_width": 4.698759575272966,
+    "width_ratio": 0.8142691904276104,
+    "width_ratio_ci": [
+     0.7606586350228788,
+     0.869366848206303
+    ],
+    "trusted_half": {
+     "learned_mae": 1.6514446153955413,
+     "spread_mae": 3.373796903069117,
+     "difference_ci": [
+      -2.080286858315248,
+      -1.3483561194719347
+     ]
+    },
+    "network_minus_hybrid": {
+     "records": 146,
+     "median_difference": -1.3335117414474837,
+     "ci_low": -1.587196075571793,
+     "ci_high": -1.095899202336724,
+     "a_better": 135,
+     "b_better": 11
+    },
+    "checks": {
+     "coverage_at_least_85": false,
+     "width_ratio_below_1": true,
+     "trusted_half_better": true,
+     "neural_better": true
+    }
+   },
+   "patient_exclusive": {
+    "cases": 146,
+    "patients": 146,
+    "windows": 9585,
+    "windows_dropped": 0,
+    "coverage": 0.8412102243088159,
+    "coverage_ci": [
+     0.803286478893185,
+     0.8747341957113874
+    ],
+    "mean_half_width": 4.698759575272966,
+    "width_ratio": 0.8142691904276104,
+    "width_ratio_ci": [
+     0.7606586350228788,
+     0.869366848206303
+    ],
+    "trusted_half": {
+     "learned_mae": 1.6514446153955413,
+     "spread_mae": 3.373796903069117,
+     "difference_ci": [
+      -2.080286858315248,
+      -1.3483561194719347
+     ]
+    },
+    "network_minus_hybrid": {
+     "records": 146,
+     "median_difference": -1.3335117414474837,
+     "ci_low": -1.587196075571793,
+     "ci_high": -1.095899202336724,
+     "a_better": 135,
+     "b_better": 11
+    },
+    "checks": {
+     "coverage_at_least_85": false,
+     "width_ratio_below_1": true,
+     "trusted_half_better": true,
+     "neural_better": true
+    }
+   }
+  }
+ }
+}
