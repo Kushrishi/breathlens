@@ -92,7 +92,8 @@ whom also had a case used in training. Nothing was retrained or recalibrated.
 Only windows with a consistent reference were scored: 51% of one-minute windows
 for patients breathing on their own and 99% under general anaesthesia.
 
-Middle of each recording (pre-set tests; 95% intervals over patients):
+Middle of each recording (pre-set tests; 95% intervals over cases, as the
+protocol resampled them):
 
 | Pre-set test | Breathing on their own (292 cases) | General anaesthesia (149) |
 | --- | --- | --- |
@@ -121,6 +122,20 @@ not refitted on these patients. The next step is range v2
 ([PROTOCOL_RANGE_V2.md](../benchmark/learned/PROTOCOL_RANGE_V2.md)): the same
 scale with multipliers calibrated separately for each breathing mode, fitted on
 these windows and tested on patients nobody has used, from MIMIC-III-Ext-PPG.
+
+Patients, not cases (post hoc, 22 December 2026, not a test). The two patients
+who also had a training case (VitalDB subjects 3131 and 4306; training cases 163
+and 99) have 4 cases, all breathing on their own: 104 of 21,012 middle windows
+(0.49%). Rescoring the saved test windows with the frozen models first
+reproduced the pre-set result exactly, then pooled each patient's cases and
+resampled patients, then dropped those two patients
+([posthoc_test2_patients.py](../benchmark/learned/posthoc_test2_patients.py),
+windows from run 49427772061,
+[test2_patient_sensitivity.json](../benchmark/results/learned/test2_patient_sensitivity.json)).
+For patients breathing on their own the range held 73.3% (69.6 to 76.9) by
+patient and 73.6% (69.9 to 77.3) on the 277 patients with no training case;
+every pre-set outcome kept its verdict in both groups and both segments. The
+pre-set result above stays the primary one.
 
 The v2 multipliers are fitted ([range_v2_calibration.json](../benchmark/results/learned/range_v2_calibration.json)).
 For patients breathing on their own the 90% multiplier is 2.75, against 1.50 in
