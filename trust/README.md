@@ -115,14 +115,14 @@ Each result below says what was measured, the number, how uncertain it is, what 
 
 ## Does the 90% range hold for patients breathing on their own?
 
-**Criterion not met.** No. On 292 unseen patients under spinal anaesthesia or sedation it contained the reference rate 73% of the time. That failed the pre-set target of 85%.
+**Criterion not met.** No. On 292 unseen cases (279 patients) under spinal anaesthesia or sedation it contained the reference rate 73% of the time. That failed the pre-set target of 85%.
 
 | | |
 | --- | --- |
 | Number | 73.3 %: share of one-minute windows whose learned 90% range contained the capnography reference, middle segment |
 | Uncertainty | 95% interval: 69.5 to 76.8 % (percentile bootstrap over patients, 2,000 draws) |
 | Checked on | Level 3 of 5, held-out or reused data (real data kept aside until the method was fixed, or data an earlier test had already examined): VitalDB, 292 spinal or sedation cases never used before (second held-out test, IDs outside 1 to 201 and 3001 to 3106). Plan fixed before the result was seen. |
-| Does not show | A fixed-width range also under-covered here (81%). Not refitted on these patients. Next: range v3, centred on the network, passed on 67 Auricle adults (interim); main test MIMIC-III-Ext-PPG. |
+| Does not show | A fixed-width range also under-covered here (81%). Not refitted on these patients. Next: range v3, centred on the network, passed on 67 Auricle adults (interim); main test MIMIC-III-Ext-PPG. Only 51% of one-minute windows had a consistent reference and were scored, against 93% to 99% in ventilated surgical patients. 292 cases from 279 patients; 2 of the 427 patients in the second test also had a case used in training. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
 <a id="range-v3-fresh"></a>
@@ -136,14 +136,14 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 87.6 %: share of one-minute rest windows whose range v3 90% range contained the respiratory-belt reference |
 | Uncertainty | 95% interval: 83.6 to 90.9 % (percentile bootstrap over people, 2,000 draws) |
 | Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): Auricle 1.0.1 (PhysioNet, open access): 67 adults, healthy or with heart failure, rest periods, finger PPG. Plan fixed before the result was seen. |
-| Does not show | Reference counted automatically from a breathing belt, not annotated by people. Adults sitting at rest in a lab; not moving, children or phone cameras. Interim test; the planned main test is MIMIC-III-Ext-PPG. Does not hold in atrial fibrillation (see range-af). Range v3 is a research range, not in the package (which ships v1). |
+| Does not show | Reference counted automatically from a breathing belt, not annotated by people. Adults sitting at rest in a lab; not moving, children or phone cameras. Interim test; the planned main test is MIMIC-III-Ext-PPG. Does not hold in atrial fibrillation (see range-af). Range v3 is a research range, not in the package (which ships v1). Only 25% of one-minute windows had a consistent reference and were scored, against 93% to 99% in ventilated surgical patients. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
 <a id="neural-spontaneous"></a>
 
 ## Is the network still more accurate for patients breathing on their own?
 
-**Criterion met.** Yes: a typical error of 1.65 breaths per minute against 2.76 for the hybrid, better for 216 of 292 unseen patients.
+**Criterion met.** Yes: a typical error of 1.65 breaths per minute against 2.76 for the hybrid, better for 216 of 292 unseen cases.
 
 | | |
 | --- | --- |
@@ -164,7 +164,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 73.1 %: share of one-minute windows whose range v3 90% range contained the impedance-counted rate, patients in AF |
 | Uncertainty | 95% interval: 56.8 to 88.2 % (percentile bootstrap over patients, 4,000 draws) |
 | Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): MIMIC PERform AF (open): 14 ICU patients in AF and 12 not, bedside-monitor PPG and impedance breathing. Plan fixed before the result was seen. |
-| Does not show | Groups differ in more than heart rhythm; all are ICU patients. Reference counted automatically from impedance breathing. 14 and 12 patients; wide intervals. |
+| Does not show | Groups differ in more than heart rhythm; all are ICU patients. Reference counted automatically from impedance breathing. 14 and 12 patients; wide intervals. Only 58% of one-minute windows had a consistent reference and were scored, against 93% to 99% in ventilated surgical patients. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
 <a id="bidmc-network-rank"></a>
@@ -192,7 +192,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 79.8 %: share of one-minute windows whose range v3 90% range contained the impedance-counted rate |
 | Uncertainty | 95% interval: 75.1 to 83.9 % (percentile bootstrap over people, 4,000 draws) |
 | Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): MIMIC PERform training and testing sets (open): 194 ICU adults, bedside-monitor PPG and impedance breathing. Plan fixed before the result was seen. |
-| Does not show | Reference counted automatically from impedance breathing, noisy in the ICU. Ventilation not recorded; spontaneous-breathing range used. 10 minutes per person. Range v3 is a research range, not in the package (which ships v1). |
+| Does not show | Reference counted automatically from impedance breathing, noisy in the ICU. Ventilation not recorded; spontaneous-breathing range used. 10 minutes per person. Range v3 is a research range, not in the package (which ships v1). Only 56% of one-minute windows had a consistent reference and were scored, against 93% to 99% in ventilated surgical patients. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
 <a id="range-v6-icu"></a>
@@ -206,7 +206,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 89.9 %: share of one-minute windows whose range v6 90% range (spontaneous-breathing model) contained the impedance-counted rate |
 | Uncertainty | 95% interval: 86.8 to 92.5 % (percentile bootstrap over people, 4,000 draws) |
 | Checked on | Level 3 of 5, held-out or reused data (real data kept aside until the method was fixed, or data an earlier test had already examined): MIMIC-IV Waveform Database v0.1.0 (open): 171 ICU adults scored of 198 selected by the frozen rule, bedside-monitor PPG and impedance breathing. The first run lost 51 patients to a file-reader bug; the same frozen selection was rescored with the reader fixed, under a dated note, with nothing else changed. Plan fixed before the result was seen. |
-| Does not show | Experimental: range v6 is not in the package, which ships range v1. About ±15 breaths/min wide, wider than any NEWS2 band, so it shows coverage, not a range narrow enough to act on. Calibrated partly on MIMIC PERform recordings from the same hospital; patient overlap with this set cannot be excluded. Breathing mode is not recorded; the ventilated-mode range applied to all windows covered only 50.3%, which is not a test on ventilated patients. The 123-patient first run (89.0%) is a partial result, not this test. |
+| Does not show | Experimental: range v6 is not in the package, which ships range v1. About ±15 breaths/min wide, wider than any NEWS2 band, so it shows coverage, not a range narrow enough to act on. Calibrated partly on MIMIC PERform recordings from the same hospital; patient overlap with this set cannot be excluded. Breathing mode is not recorded; the ventilated-mode range applied to all windows covered only 50.3%, which is not a test on ventilated patients. The 123-patient first run (89.0%) is a partial result, not this test. Only 47% of one-minute windows had a consistent reference and were scored, against 93% to 99% in ventilated surgical patients. |
 | Details | [benchmark/learned/PROTOCOL_RANGE_V6.md](../benchmark/learned/PROTOCOL_RANGE_V6.md) |
 
 <a id="network-icu"></a>
