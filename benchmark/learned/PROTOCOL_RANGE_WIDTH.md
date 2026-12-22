@@ -85,3 +85,58 @@ share answered; the gate uses point values, as the v6 development check did.
 
 Code: `benchmark/learned/range_width.py`; results
 `benchmark/results/learned/range_width_dev.json`.
+
+## Result (2026-12-22, run after the plan above was pushed as 199c4b2)
+
+`range_width_dev.json`. **No design passed the gate; no fresh test is frozen.**
+
+Where the width comes from (spontaneous model, v6 multiplier 4.62):
+
+| | test2 calibration people (118) | PERform `train_a` (96) |
+|---|---|---|
+| Centre \|error\| median / 90th percentile | 1.2 / 8.1 | 3.4 / 13.1 |
+| Windows with centre error within ±4.5 | 79% | 56% |
+| v6 mean / median half-width | ±9.6 / ±7.3 | ±12.2 / ±8.2 |
+| Windows where v6 is within ±4.5 | 22% | 16% |
+| Multiplier from this source alone | 3.58 | 6.01 |
+
+* **Centre error is the main cause.** Even a constant range with a perfect
+  multiplier needs ±8.1 (VitalDB) and ±13.1 (ICU) to cover 90%: the network's
+  error tail in spontaneous breathing is wider than the target before any
+  calibration.
+* **Calibration step:** adding the ICU people raised the multiplier from 3.58 to
+  4.62, so 29% of the v6 width over v3. ICU windows alone would need 6.01.
+* **Unknown breathing mode:** ventilated windows are easy (centre p90 2.9; the
+  ventilated range covers 90.0% at ±2.0). The spontaneous range on them covers
+  99.4% at ±8.6, so not knowing the mode costs about four times the width on
+  ventilated windows; the ventilated range on spontaneous windows covers only
+  63%. Mode matters for ventilated people, not for the spontaneous width.
+* **A few hard people:** the worst 10% of people (21 of 214) hold 8% of windows
+  and 26% of the errors beyond ±4.5. Leaving them out lowers the pooled
+  multiplier to 3.35 and the mean half-width to ±7.7, still above ±4.5.
+
+Designs with "no reading" at ±4.5 (share answered, coverage of answered windows,
+share of NEWS2-scoring windows answered):
+
+| Design | test2 → PERform | PERform → test2 |
+|---|---|---|
+| A. v6, abstain | 15.5%, 93.0%, 17.8% | 22.4%, 96.2%, 9.7% |
+| B. selective conformal | 36.0%, **75.9%**, 36.4% | 25.6%, 95.4%, 11.4% |
+| C. refitted scale + B | same as B (refit reproduces v3) | 11.5%, 95.2%, 13.2% |
+
+Gate: ≥85% coverage, ≥40% answered, ≥25% of NEWS2 windows answered. Every
+design answers too few windows, and the abnormal-rate windows that NEWS2 scores
+are answered least. B under-covers when moved from VitalDB to the ICU (75.9%,
+person interval 66.3–83.3%). At the ±3 stretch, no design answers more than 23%.
+In direction 1, C's refit uses the same people, seed and settings as v3, so it
+reproduces the v3 scale model exactly; only direction 2 tests a new fit.
+
+**Why it can't pass with calibration alone:** the scale model cannot pick out
+enough windows where the centre is reliably within ±4.5, because most
+spontaneous-breathing error comes from a long tail that the quality inputs do not
+predict well, and that tail is larger in the ICU. A narrower range needs a better
+centre (for example, one trained with ICU spontaneous-breathing data), not a
+different multiplier or abstention rule. **Next move:** a centre change, checked
+first on these development sets with the same target and gate, and a fresh ICU
+set with an independent breathing reference that BreathLens has never read
+before any fresh test is frozen.

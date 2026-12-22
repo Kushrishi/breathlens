@@ -1,0 +1,402 @@
+{
+ "protocol": "benchmark/learned/PROTOCOL_RANGE_WIDTH.md",
+ "target_half_width": 4.5,
+ "stretch_half_width": 3.0,
+ "level": 0.9,
+ "gate": {
+  "coverage": 0.85,
+  "answered": 0.4,
+  "news2_answered": 0.25,
+  "people": 20
+ },
+ "decomposition": {
+  "multipliers": {
+   "v3": 3.5764619132737723,
+   "v6": 4.621180793696963
+  },
+  "test2_cal": {
+   "people": 118,
+   "windows": 15983,
+   "centre_abs_error_percentiles": {
+    "50": 1.1742333175679356,
+    "75": 3.728014226169207,
+    "90": 8.055310698332368,
+    "95": 10.458799036869323
+   },
+   "share_error_within_target": 0.7877745104173184,
+   "scale_percentiles": {
+    "10": 0.7424103210311369,
+    "50": 1.5861077032000204,
+    "90": 3.9623993100541517
+   },
+   "v6_mean_half_width": 9.625951724734348,
+   "v6_median_half_width": 7.329690454762737,
+   "v6_share_half_width_within_target": 0.22423825314396548,
+   "own_multiplier": 3.5764619132737723,
+   "constant_half_width_90": 8.05663104947616
+  },
+  "perform_train_a": {
+   "people": 96,
+   "windows": 9884,
+   "centre_abs_error_percentiles": {
+    "50": 3.39587200099763,
+    "75": 8.444628397641097,
+    "90": 13.120610571799848,
+    "95": 15.194224170431518
+   },
+   "share_error_within_target": 0.5640428976123028,
+   "scale_percentiles": {
+    "10": 0.8464691936558458,
+    "50": 1.77674036716079,
+    "90": 5.891209823628874
+   },
+   "v6_mean_half_width": 12.1576244935978,
+   "v6_median_half_width": 8.210638460109534,
+   "v6_share_half_width_within_target": 0.15530149736948604,
+   "own_multiplier": 6.0108142661531705,
+   "constant_half_width_90": 13.128929651507615
+  },
+  "mode": {
+   "ventilated_windows": 11973,
+   "ventilated_people": 60,
+   "ventilated_centre_error_p90": 2.862900182240426,
+   "v3_ventilated_multiplier": 2.3579361940425936,
+   "ventilated_range_on_ventilated": {
+    "coverage": 0.9001085776330076,
+    "mean_half_width": 2.037752462610002
+   },
+   "v6_spontaneous_range_on_ventilated": {
+    "coverage": 0.9935688632757037,
+    "mean_half_width": 8.625962883793157
+   },
+   "ventilated_range_on_spontaneous": {
+    "coverage": 0.6341738096727774,
+    "mean_half_width": 2.7340352511927746
+   },
+   "one_spontaneous_scale_multiplier_for_both": 2.6829045106311065
+  },
+  "hard_people": {
+   "pooled_people": 214,
+   "ranked_by": "median |error|/scale",
+   "worst_5pct": {
+    "people": 11,
+    "share_of_windows": 0.04302779603355627,
+    "share_of_errors_beyond_target": 0.14270873912478899,
+    "multiplier_without_them": 3.8047344968847177,
+    "mean_half_width_without_them": 8.75637726300228
+   },
+   "worst_10pct": {
+    "people": 21,
+    "share_of_windows": 0.0783237329415858,
+    "share_of_errors_beyond_target": 0.25684975977145824,
+    "multiplier_without_them": 3.3544294624116033,
+    "mean_half_width_without_them": 7.745074523827964
+   }
+  }
+ },
+ "designs": {
+  "target": {
+   "test2_to_perform": {
+    "A_v6_abstain": {
+     "windows": 9884,
+     "people": 96,
+     "answered": 0.15530149736948604,
+     "answered_ci": [
+      0.10454004829348444,
+      0.2121845771384781
+     ],
+     "coverage_answered": 0.9296416938110749,
+     "coverage_answered_ci": [
+      0.8736998074883698,
+      0.9637939718327649
+     ],
+     "people_answered": 67,
+     "news2_windows": 4742,
+     "news2_answered": 0.17840573597638126,
+     "mean_half_width_answered": 3.6389524802628985,
+     "passes": false,
+     "established": true
+    },
+    "B_selective": {
+     "rule": {
+      "cutoff": 1.4287091659587634,
+      "multiplier": 3.0876441263671492,
+      "calibration_answered": 7033
+     },
+     "windows": 9884,
+     "people": 96,
+     "answered": 0.3603804127883448,
+     "answered_ci": [
+      0.29689849176173305,
+      0.42339943223414284
+     ],
+     "coverage_answered": 0.7591240875912408,
+     "coverage_answered_ci": [
+      0.6626454992622711,
+      0.8328512590667564
+     ],
+     "people_answered": 87,
+     "news2_windows": 4742,
+     "news2_answered": 0.3635596794601434,
+     "mean_half_width_answered": 3.158624809359263,
+     "passes": false,
+     "established": true
+    },
+    "C_refit_selective": {
+     "rule": {
+      "cutoff": 1.4287091659587634,
+      "multiplier": 3.0876441263671492,
+      "calibration_answered": 7033
+     },
+     "windows": 9884,
+     "people": 96,
+     "answered": 0.3603804127883448,
+     "answered_ci": [
+      0.29689849176173305,
+      0.42339943223414284
+     ],
+     "coverage_answered": 0.7591240875912408,
+     "coverage_answered_ci": [
+      0.6626454992622711,
+      0.8328512590667564
+     ],
+     "people_answered": 87,
+     "news2_windows": 4742,
+     "news2_answered": 0.3635596794601434,
+     "mean_half_width_answered": 3.158624809359263,
+     "passes": false,
+     "established": true
+    }
+   },
+   "perform_to_test2": {
+    "A_v6_abstain": {
+     "windows": 15983,
+     "people": 118,
+     "answered": 0.22423825314396548,
+     "answered_ci": [
+      0.17172937951379572,
+      0.27751954815142815
+     ],
+     "coverage_answered": 0.9623325892857143,
+     "coverage_answered_ci": [
+      0.9356733776203464,
+      0.9825899897348204
+     ],
+     "people_answered": 84,
+     "news2_windows": 4963,
+     "news2_answered": 0.09671569615152126,
+     "mean_half_width_answered": 3.4953770405695117,
+     "passes": false,
+     "established": true
+    },
+    "B_selective": {
+     "rule": {
+      "cutoff": 1.0307784093427512,
+      "multiplier": 4.207750077497436,
+      "calibration_answered": 1779
+     },
+     "windows": 15983,
+     "people": 118,
+     "answered": 0.255896890446099,
+     "answered_ci": [
+      0.20038188810729815,
+      0.3121763275984043
+     ],
+     "coverage_answered": 0.9540342298288509,
+     "coverage_answered_ci": [
+      0.9264889052150584,
+      0.9761113469773839
+     ],
+     "people_answered": 91,
+     "news2_windows": 4963,
+     "news2_answered": 0.11364094297803748,
+     "mean_half_width_answered": 3.3101184592002935,
+     "passes": false,
+     "established": true
+    },
+    "C_refit_selective": {
+     "rule": {
+      "cutoff": 21.02951039530864,
+      "multiplier": 2.9909791391004394,
+      "calibration_answered": 616
+     },
+     "windows": 38410,
+     "people": 295,
+     "answered": 0.11455350169226763,
+     "answered_ci": [
+      0.08751143017972164,
+      0.14305443156902628
+     ],
+     "coverage_answered": 0.951590909090909,
+     "coverage_answered_ci": [
+      0.9296789351511567,
+      0.9691600112280329
+     ],
+     "people_answered": 154,
+     "news2_windows": 10383,
+     "news2_answered": 0.13156120581720118,
+     "mean_half_width_answered": 3.1097376323960972,
+     "passes": false,
+     "established": true
+    }
+   },
+   "passes": {
+    "A_v6_abstain": false,
+    "B_selective": false,
+    "C_refit_selective": false
+   }
+  },
+  "stretch": {
+   "test2_to_perform": {
+    "A_v6_abstain": {
+     "windows": 9884,
+     "people": 96,
+     "answered": 0.017907729664103603,
+     "answered_ci": [
+      0.007561928749035056,
+      0.02970579528040775
+     ],
+     "coverage_answered": 0.9774011299435028,
+     "coverage_answered_ci": [
+      0.9130434782608695,
+      1.0
+     ],
+     "people_answered": 19,
+     "news2_windows": 4742,
+     "news2_answered": 0.025516659637283848,
+     "mean_half_width_answered": 2.6942553894232706,
+     "passes": false,
+     "established": false
+    },
+    "B_selective": {
+     "rule": {
+      "cutoff": 1.1228029570519082,
+      "multiplier": 2.6602840457083303,
+      "calibration_answered": 4795
+     },
+     "windows": 9884,
+     "people": 96,
+     "answered": 0.2237960339943343,
+     "answered_ci": [
+      0.16658116400942413,
+      0.2865387382718363
+     ],
+     "coverage_answered": 0.7915913200723327,
+     "coverage_answered_ci": [
+      0.7018242383607931,
+      0.8564103570027461
+     ],
+     "people_answered": 79,
+     "news2_windows": 4742,
+     "news2_answered": 0.23871784057359763,
+     "mean_half_width_answered": 2.3095687362734894,
+     "passes": false,
+     "established": true
+    },
+    "C_refit_selective": {
+     "rule": {
+      "cutoff": 1.1228029570519082,
+      "multiplier": 2.6602840457083303,
+      "calibration_answered": 4795
+     },
+     "windows": 9884,
+     "people": 96,
+     "answered": 0.2237960339943343,
+     "answered_ci": [
+      0.16658116400942413,
+      0.2865387382718363
+     ],
+     "coverage_answered": 0.7915913200723327,
+     "coverage_answered_ci": [
+      0.7018242383607931,
+      0.8564103570027461
+     ],
+     "people_answered": 79,
+     "news2_windows": 4742,
+     "news2_answered": 0.23871784057359763,
+     "mean_half_width_answered": 2.3095687362734894,
+     "passes": false,
+     "established": true
+    }
+   },
+   "perform_to_test2": {
+    "A_v6_abstain": {
+     "windows": 15983,
+     "people": 118,
+     "answered": 0.053494337733842205,
+     "answered_ci": [
+      0.03239530590590094,
+      0.07734095283210103
+     ],
+     "coverage_answered": 0.9625730994152046,
+     "coverage_answered_ci": [
+      0.9126811300976561,
+      0.9920775111534967
+     ],
+     "people_answered": 42,
+     "news2_windows": 4963,
+     "news2_answered": 0.014104372355430184,
+     "mean_half_width_answered": 2.6262222851664423,
+     "passes": false,
+     "established": true
+    },
+    "B_selective": {
+     "rule": {
+      "cutoff": 0.9425601769779053,
+      "multiplier": 3.310938193426497,
+      "calibration_answered": 1224
+     },
+     "windows": 15983,
+     "people": 118,
+     "answered": 0.18826252893699555,
+     "answered_ci": [
+      0.14008159383036323,
+      0.23891993591958025
+     ],
+     "coverage_answered": 0.9415088069125955,
+     "coverage_answered_ci": [
+      0.9062194849823716,
+      0.9681681868499878
+     ],
+     "people_answered": 79,
+     "news2_windows": 4963,
+     "news2_answered": 0.07999194035865403,
+     "mean_half_width_answered": 2.3891517252928978,
+     "passes": false,
+     "established": true
+    },
+    "C_refit_selective": {
+     "rule": {
+      "cutoff": 21.02951039530864,
+      "multiplier": 2.9909791391004394,
+      "calibration_answered": 279
+     },
+     "windows": 38410,
+     "people": 295,
+     "answered": 0.04972663368914345,
+     "answered_ci": [
+      0.030191833719978748,
+      0.07139426713686409
+     ],
+     "coverage_answered": 0.9492146596858638,
+     "coverage_answered_ci": [
+      0.9062973005062447,
+      0.9745932980034092
+     ],
+     "people_answered": 75,
+     "news2_windows": 10383,
+     "news2_answered": 0.08456130212847925,
+     "mean_half_width_answered": 2.203768817539117,
+     "passes": false,
+     "established": true
+    }
+   },
+   "passes": {
+    "A_v6_abstain": false,
+    "B_selective": false,
+    "C_refit_selective": false
+   }
+  }
+ },
+ "goes_to_fresh_test": false
+}
