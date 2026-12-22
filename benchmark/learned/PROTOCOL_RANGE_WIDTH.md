@@ -1,0 +1,87 @@
+# Range width: why v6 is wide, and whether a narrower range can keep coverage
+
+Written on 2026-12-22, after range v6 passed its MIMIC-IV test (171 people,
+89.9% coverage) at a mean half-width of ±15.0 breaths/min, and before any width
+decomposition or design below was run. Range v6 stays as recorded; the package
+keeps range v1. Nothing here changes either.
+
+## Data (development only)
+
+* VitalDB second held-out test (`test2`), spontaneous stratum: v3 fitted its
+  scale model on 60% of these cases and calibrated on the other 40%, so it is
+  development data.
+* MIMIC PERform `train_a` adults (v6 calibration data).
+* Not used for any fitting, choice or threshold: PERform `test_a` (used in the
+  v6 development check), Auricle, MIMIC-IV, VitalDB test 1, WESAD, DaLiA. The
+  MIMIC-IV coverage and width already on record may be quoted; no new number is
+  computed from it.
+
+## Width target, fixed before any design is tried
+
+A range is useful at the bedside only if it can tell the NEWS2 respiratory-rate
+bands apart (Royal College of Physicians, NEWS2, 2017: ≤8, 9–11, 12–20, 21–24,
+≥25 breaths/min). The widest band, 12–20, is 9 breaths/min wide. **Target: a
+90% range no wider than that band, a half-width of at most ±4.5 breaths/min.**
+For scale, point-estimate validations of monitor-derived breathing rate treat
+agreement within about ±2 to ±3 breaths/min as acceptable (Bergese et al.,
+Anesth Analg 2017, ±3 against capnography; Can J Anesth 2018,
+doi:10.1007/s12630-018-1214-z, ±2 limits of agreement). ±3 is reported as a
+stretch reference only; the gate uses ±4.5.
+
+## Part 1: where the v6 width comes from (descriptive)
+
+On the development data, spontaneous model:
+
+1. **Centre error.** Percentiles of the network's |error|; the 90th percentile
+   is the half-width a constant range would need even with a perfect multiplier.
+2. **Calibration step.** The multiplier from each calibration source alone
+   (test2 calibration people; PERform `train_a`) against v3 (3.58) and v6 (4.62).
+3. **Unknown breathing mode.** Coverage and width when the spontaneous range is
+   applied to ventilated (`general`) test2 windows and the reverse, and the
+   multiplier needed if one range must serve both.
+4. **A few hard people.** Share of windows outside ±4.5 contributed by the worst
+   5% and 10% of people, and the multiplier with those people left out.
+
+## Part 2: designs, each with "no reading"
+
+Every design answers a window only when its 90% half-width is at most ±4.5;
+otherwise it gives no reading. Reported for each: share of windows answered,
+coverage of answered windows, people with at least one answer, and the share
+answered among windows whose reference rate scores in NEWS2 (≤11 or ≥21).
+
+* **A. v6 with abstention.** v6 unchanged; answer when its half-width ≤ 4.5.
+* **B. Selective conformal on the v3 scale.** For a scale cut-off t, the
+  multiplier is the split-conformal 90% quantile of |error|/scale over
+  calibration windows with scale ≤ t; answer when scale ≤ t and
+  multiplier × scale ≤ 4.5. t is the value on a grid of 50 calibration-scale
+  percentiles that answers the most calibration windows.
+* **C. As B, with the scale model refitted** (v3 inputs and settings) on the
+  calibration side's data, people split 60/40 between fitting and calibration
+  (seed 20261215).
+
+## Development gate (cross-source, both directions)
+
+Direction 1: calibrate (and for C, fit) on test2; evaluate on PERform `train_a`.
+Direction 2: calibrate (and fit) on PERform `train_a`; evaluate on the test2
+calibration people (for C, all test2 people). A design passes only if, in both
+directions, all hold:
+
+* coverage of answered windows ≥ 85%;
+* at least 40% of windows answered;
+* at least 25% of NEWS2-scoring windows (reference ≤11 or ≥21) answered;
+* at least 20 people with an answer.
+
+Person-bootstrap 95% intervals (2,000 draws) are reported for coverage and
+share answered; the gate uses point values, as the v6 development check did.
+
+## Branches
+
+* **Pass:** freeze the passing design and a fresh test on data BreathLens has
+  never read, named in a dated amendment before any download. Unseen data are
+  needed; `test_a`, Auricle and MIMIC-IV are spent.
+* **Fail:** no fresh test. Report why with the Part 1 numbers, and state the
+  next move that changes the centre or the data, not the calibration.
+* **Not established:** fewer than 20 people answered in a direction.
+
+Code: `benchmark/learned/range_width.py`; results
+`benchmark/results/learned/range_width_dev.json`.
