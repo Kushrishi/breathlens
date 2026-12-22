@@ -133,7 +133,7 @@ resampled patients, then dropped those two patients
 windows from run 49427772061,
 [test2_patient_sensitivity.json](../benchmark/results/learned/test2_patient_sensitivity.json)).
 For patients breathing on their own the range held 73.3% (69.6 to 76.9) by
-patient and 73.6% (69.9 to 77.3) on the 277 patients with no training case;
+patient and 73.5% (69.9 to 77.3) on the 277 patients with no training case;
 every pre-set outcome kept its verdict in both groups and both segments. The
 pre-set result above stays the primary one.
 
