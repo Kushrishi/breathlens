@@ -26,7 +26,7 @@
     0.07820072429353306
    ],
    "v6_mean_half_width": 14.95916128362162,
-   "v3_mean_half_width": 11.577316052720676,
+   "v3_mean_half_width": 11.577316052720674,
    "width_ratio_v6_over_v3": 1.2921096060175545,
    "v6_share_people_at_least_80": 0.8421052631578947,
    "v3_share_people_at_least_80": 0.7368421052631579
@@ -48,8 +48,8 @@
     0.0,
     0.0
    ],
-   "v6_mean_half_width": 4.2542197796219305,
-   "v3_mean_half_width": 4.2542197796219305,
+   "v6_mean_half_width": 4.254219779621931,
+   "v3_mean_half_width": 4.254219779621931,
    "width_ratio_v6_over_v3": 1.0,
    "v6_share_people_at_least_80": 0.17543859649122806,
    "v3_share_people_at_least_80": 0.17543859649122806

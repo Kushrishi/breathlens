@@ -1684,8 +1684,7 @@
 "pleth_missing": 0.0,
 "resp_missing": 0.0,
 "usable": true,
-"windows": 164,
-"retried_after": "HTTP Error 502 (network) in the first pass"
+"windows": 164
 },
 {
 "patient": "p15651262",
