@@ -1,0 +1,1587 @@
+{
+ "note": "Post hoc, descriptive; not a test. Frozen models, no refit. The pooled pre-set result in mimic4_summary.json stays primary.",
+ "protocol": "benchmark/learned/PROTOCOL_RANGE_V6.md",
+ "reproduced": {
+  "people": 171,
+  "windows": 14690,
+  "v6_coverage": 0.898638529611981,
+  "v3_coverage": 0.8339006126616746,
+  "v6_share_people_at_least_80": 0.8421052631578947,
+  "v3_share_people_at_least_80": 0.7368421052631579
+ },
+ "v6_per_person": {
+  "quantiles": {
+   "p10": 0.7051282051282052,
+   "p25": 0.9107954545454545,
+   "p50": 0.981651376146789,
+   "p75": 1.0,
+   "p90": 1.0
+  },
+  "min": 0.04040404040404041,
+  "max": 1.0,
+  "share_at_least_50": 0.9415204678362573,
+  "share_at_least_80": 0.8421052631578947,
+  "share_at_least_90": 0.7602339181286549,
+  "mean_of_people": 0.8995831825984446
+ },
+ "v3_per_person": {
+  "quantiles": {
+   "p10": 0.4880952380952381,
+   "p25": 0.7876733921815888,
+   "p50": 0.9130434782608695,
+   "p75": 1.0,
+   "p90": 1.0
+  },
+  "share_at_least_80": 0.7368421052631579,
+  "share_at_least_90": 0.5497076023391813,
+  "mean_of_people": 0.8373848590076758
+ },
+ "windows_per_person": {
+  "p10": 38.0,
+  "p25": 58.5,
+  "p50": 84.0,
+  "p75": 109.0,
+  "p90": 136.0
+ },
+ "people": [
+  {
+   "person": "p14260018",
+   "windows": 99,
+   "v6_coverage": 0.04040404040404041,
+   "v3_coverage": 0.030303030303030304,
+   "v6_mean_half_width": 2.5172724390591226,
+   "network_mae": 5.591625352087598,
+   "hybrid_mae": 5.563649445011368
+  },
+  {
+   "person": "p19772551",
+   "windows": 72,
+   "v6_coverage": 0.06944444444444445,
+   "v3_coverage": 0.0,
+   "v6_mean_half_width": 9.117168097782043,
+   "network_mae": 15.253055800277837,
+   "hybrid_mae": 16.731950341881777
+  },
+  {
+   "person": "p12567919",
+   "windows": 100,
+   "v6_coverage": 0.08,
+   "v3_coverage": 0.02,
+   "v6_mean_half_width": 9.169868919691204,
+   "network_mae": 25.301511029223935,
+   "hybrid_mae": 26.31818834943876
+  },
+  {
+   "person": "p18109577",
+   "windows": 103,
+   "v6_coverage": 0.30097087378640774,
+   "v3_coverage": 0.21359223300970873,
+   "v6_mean_half_width": 9.326968929233965,
+   "network_mae": 10.125962676163061,
+   "hybrid_mae": 10.393180714807158
+  },
+  {
+   "person": "p13216117",
+   "windows": 63,
+   "v6_coverage": 0.3333333333333333,
+   "v3_coverage": 0.1746031746031746,
+   "v6_mean_half_width": 14.02101156952662,
+   "network_mae": 12.440647455019038,
+   "hybrid_mae": 12.314431619769318
+  },
+  {
+   "person": "p17325001",
+   "windows": 91,
+   "v6_coverage": 0.3626373626373626,
+   "v3_coverage": 0.1978021978021978,
+   "v6_mean_half_width": 6.871167393401514,
+   "network_mae": 9.110745199607587,
+   "hybrid_mae": 7.549540216207517
+  },
+  {
+   "person": "p10019003",
+   "windows": 38,
+   "v6_coverage": 0.3684210526315789,
+   "v3_coverage": 0.21052631578947367,
+   "v6_mean_half_width": 7.289063598653496,
+   "network_mae": 8.00175621548525,
+   "hybrid_mae": 9.43995648859727
+  },
+  {
+   "person": "p13909615",
+   "windows": 75,
+   "v6_coverage": 0.37333333333333335,
+   "v3_coverage": 0.24,
+   "v6_mean_half_width": 7.469293062573735,
+   "network_mae": 7.840657421336075,
+   "hybrid_mae": 9.499002576364614
+  },
+  {
+   "person": "p13724605",
+   "windows": 132,
+   "v6_coverage": 0.45454545454545453,
+   "v3_coverage": 0.3787878787878788,
+   "v6_mean_half_width": 16.7521113303431,
+   "network_mae": 17.39668383493596,
+   "hybrid_mae": 15.8659771674982
+  },
+  {
+   "person": "p10560354",
+   "windows": 57,
+   "v6_coverage": 0.49122807017543857,
+   "v3_coverage": 0.45614035087719296,
+   "v6_mean_half_width": 20.960565706027197,
+   "network_mae": 13.774686245666043,
+   "hybrid_mae": 14.875310726764166
+  },
+  {
+   "person": "p14751132",
+   "windows": 73,
+   "v6_coverage": 0.5068493150684932,
+   "v3_coverage": 0.4794520547945205,
+   "v6_mean_half_width": 9.874587945371111,
+   "network_mae": 10.280370896175096,
+   "hybrid_mae": 13.240741212401302
+  },
+  {
+   "person": "p19979360",
+   "windows": 29,
+   "v6_coverage": 0.5172413793103449,
+   "v3_coverage": 0.4827586206896552,
+   "v6_mean_half_width": 5.63619658213136,
+   "network_mae": 3.212422758053304,
+   "hybrid_mae": 1.9522251230556338
+  },
+  {
+   "person": "p15465960",
+   "windows": 121,
+   "v6_coverage": 0.5454545454545454,
+   "v3_coverage": 0.5206611570247934,
+   "v6_mean_half_width": 19.7251546714149,
+   "network_mae": 12.254298436990346,
+   "hybrid_mae": 9.739738954950184
+  },
+  {
+   "person": "p15855446",
+   "windows": 125,
+   "v6_coverage": 0.552,
+   "v3_coverage": 0.368,
+   "v6_mean_half_width": 10.82580395119529,
+   "network_mae": 9.97292431453584,
+   "hybrid_mae": 11.306257376817056
+  },
+  {
+   "person": "p18881392",
+   "windows": 65,
+   "v6_coverage": 0.5846153846153846,
+   "v3_coverage": 0.5230769230769231,
+   "v6_mean_half_width": 10.048152141946343,
+   "network_mae": 8.356563632611778,
+   "hybrid_mae": 8.580126889318715
+  },
+  {
+   "person": "p16818396",
+   "windows": 84,
+   "v6_coverage": 0.6428571428571429,
+   "v3_coverage": 0.4880952380952381,
+   "v6_mean_half_width": 6.28501833737761,
+   "network_mae": 4.657206195131463,
+   "hybrid_mae": 4.996466157315447
+  },
+  {
+   "person": "p15312343",
+   "windows": 52,
+   "v6_coverage": 0.6538461538461539,
+   "v3_coverage": 0.5384615384615384,
+   "v6_mean_half_width": 3.822048323401575,
+   "network_mae": 3.0147581478353667,
+   "hybrid_mae": 2.971906018584364
+  },
+  {
+   "person": "p15685201",
+   "windows": 78,
+   "v6_coverage": 0.7051282051282052,
+   "v3_coverage": 0.46153846153846156,
+   "v6_mean_half_width": 5.941941072251582,
+   "network_mae": 4.615707381866382,
+   "hybrid_mae": 5.830060262973765
+  },
+  {
+   "person": "p14931547",
+   "windows": 72,
+   "v6_coverage": 0.7083333333333334,
+   "v3_coverage": 0.4861111111111111,
+   "v6_mean_half_width": 5.5863623942321965,
+   "network_mae": 4.866670756098751,
+   "hybrid_mae": 7.805255109910757
+  },
+  {
+   "person": "p16224237",
+   "windows": 156,
+   "v6_coverage": 0.7115384615384616,
+   "v3_coverage": 0.28205128205128205,
+   "v6_mean_half_width": 8.94851459417526,
+   "network_mae": 7.82280844962968,
+   "hybrid_mae": 7.9147718762210655
+  },
+  {
+   "person": "p14781701",
+   "windows": 43,
+   "v6_coverage": 0.7209302325581395,
+   "v3_coverage": 0.5116279069767442,
+   "v6_mean_half_width": 9.570104361408179,
+   "network_mae": 6.743717515462354,
+   "hybrid_mae": 7.48473407730678
+  },
+  {
+   "person": "p14025287",
+   "windows": 53,
+   "v6_coverage": 0.7547169811320755,
+   "v3_coverage": 0.4528301886792453,
+   "v6_mean_half_width": 14.242469381954647,
+   "network_mae": 11.0189783633649,
+   "hybrid_mae": 11.155605686109261
+  },
+  {
+   "person": "p17738824",
+   "windows": 42,
+   "v6_coverage": 0.7619047619047619,
+   "v3_coverage": 0.7142857142857143,
+   "v6_mean_half_width": 22.442576174288856,
+   "network_mae": 5.717104373803463,
+   "hybrid_mae": 5.178670911076072
+  },
+  {
+   "person": "p11013146",
+   "windows": 115,
+   "v6_coverage": 0.7652173913043478,
+   "v3_coverage": 0.6260869565217392,
+   "v6_mean_half_width": 9.005782296442767,
+   "network_mae": 4.427115538451291,
+   "hybrid_mae": 8.49060369986327
+  },
+  {
+   "person": "p14504374",
+   "windows": 127,
+   "v6_coverage": 0.7795275590551181,
+   "v3_coverage": 0.5275590551181102,
+   "v6_mean_half_width": 7.764004720688716,
+   "network_mae": 5.916411566695828,
+   "hybrid_mae": 4.649466016753483
+  },
+  {
+   "person": "p10112163",
+   "windows": 96,
+   "v6_coverage": 0.78125,
+   "v3_coverage": 0.7604166666666666,
+   "v6_mean_half_width": 38.36928849810507,
+   "network_mae": 13.263994696969114,
+   "hybrid_mae": 12.793918700864305
+  },
+  {
+   "person": "p16074364",
+   "windows": 112,
+   "v6_coverage": 0.7857142857142857,
+   "v3_coverage": 0.7589285714285714,
+   "v6_mean_half_width": 18.982817629369062,
+   "network_mae": 6.635238181403153,
+   "hybrid_mae": 6.238936655144092
+  },
+  {
+   "person": "p18466737",
+   "windows": 63,
+   "v6_coverage": 0.8095238095238095,
+   "v3_coverage": 0.5396825396825397,
+   "v6_mean_half_width": 9.463077822080445,
+   "network_mae": 5.3749490606632655,
+   "hybrid_mae": 5.702151300501884
+  },
+  {
+   "person": "p15030787",
+   "windows": 160,
+   "v6_coverage": 0.8125,
+   "v3_coverage": 0.7125,
+   "v6_mean_half_width": 20.548865473984808,
+   "network_mae": 7.686648899601677,
+   "hybrid_mae": 7.402315266471635
+  },
+  {
+   "person": "p14141512",
+   "windows": 78,
+   "v6_coverage": 0.8205128205128205,
+   "v3_coverage": 0.7692307692307693,
+   "v6_mean_half_width": 6.299252594061935,
+   "network_mae": 2.4391267665969214,
+   "hybrid_mae": 2.814754189565841
+  },
+  {
+   "person": "p19498855",
+   "windows": 58,
+   "v6_coverage": 0.8448275862068966,
+   "v3_coverage": 0.6724137931034483,
+   "v6_mean_half_width": 7.7897186122573565,
+   "network_mae": 4.683067401726206,
+   "hybrid_mae": 6.2083062820156645
+  },
+  {
+   "person": "p10882818",
+   "windows": 52,
+   "v6_coverage": 0.8461538461538461,
+   "v3_coverage": 0.7884615384615384,
+   "v6_mean_half_width": 7.696825112541185,
+   "network_mae": 2.988858300048801,
+   "hybrid_mae": 3.201782447371422
+  },
+  {
+   "person": "p17818849",
+   "windows": 106,
+   "v6_coverage": 0.8490566037735849,
+   "v3_coverage": 0.8018867924528302,
+   "v6_mean_half_width": 11.38633128648289,
+   "network_mae": 3.762555519300586,
+   "hybrid_mae": 4.063475208976425
+  },
+  {
+   "person": "p17488284",
+   "windows": 84,
+   "v6_coverage": 0.8690476190476191,
+   "v3_coverage": 0.7857142857142857,
+   "v6_mean_half_width": 5.6540688996797,
+   "network_mae": 2.1668257827569293,
+   "hybrid_mae": 3.423315973478509
+  },
+  {
+   "person": "p17107892",
+   "windows": 93,
+   "v6_coverage": 0.8709677419354839,
+   "v3_coverage": 0.8602150537634409,
+   "v6_mean_half_width": 5.043810706447332,
+   "network_mae": 2.077008807538338,
+   "hybrid_mae": 3.254135328442083
+  },
+  {
+   "person": "p17701063",
+   "windows": 136,
+   "v6_coverage": 0.8823529411764706,
+   "v3_coverage": 0.8529411764705882,
+   "v6_mean_half_width": 15.469318607768745,
+   "network_mae": 7.269334362283005,
+   "hybrid_mae": 9.129435043399695
+  },
+  {
+   "person": "p17973277",
+   "windows": 72,
+   "v6_coverage": 0.8888888888888888,
+   "v3_coverage": 0.6388888888888888,
+   "v6_mean_half_width": 7.297825598067771,
+   "network_mae": 3.708707387551633,
+   "hybrid_mae": 10.269061512406433
+  },
+  {
+   "person": "p11392990",
+   "windows": 173,
+   "v6_coverage": 0.8901734104046243,
+   "v3_coverage": 0.6705202312138728,
+   "v6_mean_half_width": 6.831643278154241,
+   "network_mae": 3.9240883276191085,
+   "hybrid_mae": 5.103336474987062
+  },
+  {
+   "person": "p10680081",
+   "windows": 116,
+   "v6_coverage": 0.896551724137931,
+   "v3_coverage": 0.75,
+   "v6_mean_half_width": 6.797717735610295,
+   "network_mae": 3.9369765668145313,
+   "hybrid_mae": 7.797276263467406
+  },
+  {
+   "person": "p19305085",
+   "windows": 118,
+   "v6_coverage": 0.8983050847457628,
+   "v3_coverage": 0.8813559322033898,
+   "v6_mean_half_width": 31.42000952748175,
+   "network_mae": 13.131545368901115,
+   "hybrid_mae": 13.112199226493985
+  },
+  {
+   "person": "p15552902",
+   "windows": 139,
+   "v6_coverage": 0.8992805755395683,
+   "v3_coverage": 0.8705035971223022,
+   "v6_mean_half_width": 7.72741369204819,
+   "network_mae": 3.289290834427077,
+   "hybrid_mae": 5.675720841231693
+  },
+  {
+   "person": "p18768904",
+   "windows": 114,
+   "v6_coverage": 0.9035087719298246,
+   "v3_coverage": 0.7280701754385965,
+   "v6_mean_half_width": 20.919707786463746,
+   "network_mae": 10.687360999268495,
+   "hybrid_mae": 12.589483821565736
+  },
+  {
+   "person": "p19290410",
+   "windows": 77,
+   "v6_coverage": 0.9090909090909091,
+   "v3_coverage": 0.7662337662337663,
+   "v6_mean_half_width": 29.600242075204974,
+   "network_mae": 10.141415093999273,
+   "hybrid_mae": 11.84560699567108
+  },
+  {
+   "person": "p18790258",
+   "windows": 80,
+   "v6_coverage": 0.9125,
+   "v3_coverage": 0.8,
+   "v6_mean_half_width": 10.922131489242787,
+   "network_mae": 3.7359149650520713,
+   "hybrid_mae": 4.30642224232156
+  },
+  {
+   "person": "p14071752",
+   "windows": 23,
+   "v6_coverage": 0.9130434782608695,
+   "v3_coverage": 0.782608695652174,
+   "v6_mean_half_width": 5.748391998933159,
+   "network_mae": 2.872689149572287,
+   "hybrid_mae": 3.090404971776635
+  },
+  {
+   "person": "p13687171",
+   "windows": 81,
+   "v6_coverage": 0.9135802469135802,
+   "v3_coverage": 0.8395061728395061,
+   "v6_mean_half_width": 36.13155494414369,
+   "network_mae": 8.538043672689733,
+   "hybrid_mae": 10.437788236758994
+  },
+  {
+   "person": "p15524470",
+   "windows": 47,
+   "v6_coverage": 0.9148936170212766,
+   "v3_coverage": 0.6595744680851063,
+   "v6_mean_half_width": 14.611320949178623,
+   "network_mae": 6.99375139518197,
+   "hybrid_mae": 9.95364364487734
+  },
+  {
+   "person": "p16971339",
+   "windows": 109,
+   "v6_coverage": 0.9174311926605505,
+   "v3_coverage": 0.8073394495412844,
+   "v6_mean_half_width": 12.977058497700387,
+   "network_mae": 7.540143838567672,
+   "hybrid_mae": 5.230334103545402
+  },
+  {
+   "person": "p12168037",
+   "windows": 122,
+   "v6_coverage": 0.9180327868852459,
+   "v3_coverage": 0.9098360655737705,
+   "v6_mean_half_width": 9.23583219560309,
+   "network_mae": 2.9750187614069143,
+   "hybrid_mae": 14.451710861274579
+  },
+  {
+   "person": "p18423403",
+   "windows": 123,
+   "v6_coverage": 0.9186991869918699,
+   "v3_coverage": 0.8455284552845529,
+   "v6_mean_half_width": 26.855120105188906,
+   "network_mae": 10.548833340517962,
+   "hybrid_mae": 12.103140842641922
+  },
+  {
+   "person": "p16450343",
+   "windows": 74,
+   "v6_coverage": 0.918918918918919,
+   "v3_coverage": 0.7162162162162162,
+   "v6_mean_half_width": 8.72413003185651,
+   "network_mae": 5.42721183739937,
+   "hybrid_mae": 3.974768959067283
+  },
+  {
+   "person": "p17744715",
+   "windows": 77,
+   "v6_coverage": 0.922077922077922,
+   "v3_coverage": 0.9090909090909091,
+   "v6_mean_half_width": 9.534008721012647,
+   "network_mae": 2.1272312635580874,
+   "hybrid_mae": 3.3828987818227123
+  },
+  {
+   "person": "p10126957",
+   "windows": 104,
+   "v6_coverage": 0.9230769230769231,
+   "v3_coverage": 0.8461538461538461,
+   "v6_mean_half_width": 3.4354394146347453,
+   "network_mae": 1.5091037537720489,
+   "hybrid_mae": 4.217487008979456
+  },
+  {
+   "person": "p18111015",
+   "windows": 117,
+   "v6_coverage": 0.9230769230769231,
+   "v3_coverage": 0.8034188034188035,
+   "v6_mean_half_width": 4.902960897433121,
+   "network_mae": 1.9171978977025845,
+   "hybrid_mae": 4.546209508358141
+  },
+  {
+   "person": "p17802132",
+   "windows": 93,
+   "v6_coverage": 0.9247311827956989,
+   "v3_coverage": 0.8172043010752689,
+   "v6_mean_half_width": 8.956112509462956,
+   "network_mae": 4.5603104031805834,
+   "hybrid_mae": 6.014727139436715
+  },
+  {
+   "person": "p16848565",
+   "windows": 91,
+   "v6_coverage": 0.9340659340659341,
+   "v3_coverage": 0.8901098901098901,
+   "v6_mean_half_width": 36.18843026165924,
+   "network_mae": 10.76033727421708,
+   "hybrid_mae": 9.00570637455496
+  },
+  {
+   "person": "p16644640",
+   "windows": 122,
+   "v6_coverage": 0.9344262295081968,
+   "v3_coverage": 0.7868852459016393,
+   "v6_mean_half_width": 6.412384709981757,
+   "network_mae": 2.4781359067823803,
+   "hybrid_mae": 3.6358344571205157
+  },
+  {
+   "person": "p17229504",
+   "windows": 93,
+   "v6_coverage": 0.9354838709677419,
+   "v3_coverage": 0.8602150537634409,
+   "v6_mean_half_width": 19.805015629140946,
+   "network_mae": 3.587240978492736,
+   "hybrid_mae": 3.3421459153010846
+  },
+  {
+   "person": "p11552552",
+   "windows": 101,
+   "v6_coverage": 0.9405940594059405,
+   "v3_coverage": 0.8910891089108911,
+   "v6_mean_half_width": 10.076631136376848,
+   "network_mae": 4.579446908634575,
+   "hybrid_mae": 5.151399392925211
+  },
+  {
+   "person": "p17549883",
+   "windows": 72,
+   "v6_coverage": 0.9444444444444444,
+   "v3_coverage": 0.7638888888888888,
+   "v6_mean_half_width": 10.799931230138474,
+   "network_mae": 5.499669618904753,
+   "hybrid_mae": 3.797147248107663
+  },
+  {
+   "person": "p15649186",
+   "windows": 164,
+   "v6_coverage": 0.9451219512195121,
+   "v3_coverage": 0.8536585365853658,
+   "v6_mean_half_width": 10.289213669655362,
+   "network_mae": 4.100508462331183,
+   "hybrid_mae": 7.519074151493314
+  },
+  {
+   "person": "p15342703",
+   "windows": 19,
+   "v6_coverage": 0.9473684210526315,
+   "v3_coverage": 0.8421052631578947,
+   "v6_mean_half_width": 4.642300241011658,
+   "network_mae": 1.0108322726975973,
+   "hybrid_mae": 2.4292925939205317
+  },
+  {
+   "person": "p16820602",
+   "windows": 102,
+   "v6_coverage": 0.9509803921568627,
+   "v3_coverage": 0.8823529411764706,
+   "v6_mean_half_width": 17.407178516396836,
+   "network_mae": 5.8389024019023505,
+   "hybrid_mae": 8.64863671607616
+  },
+  {
+   "person": "p10020306",
+   "windows": 85,
+   "v6_coverage": 0.9529411764705882,
+   "v3_coverage": 0.8,
+   "v6_mean_half_width": 9.26044867248664,
+   "network_mae": 3.5065083160136923,
+   "hybrid_mae": 5.974031235809847
+  },
+  {
+   "person": "p13620446",
+   "windows": 88,
+   "v6_coverage": 0.9545454545454546,
+   "v3_coverage": 0.875,
+   "v6_mean_half_width": 37.11597772217642,
+   "network_mae": 10.043986993515755,
+   "hybrid_mae": 10.961149045504452
+  },
+  {
+   "person": "p17413562",
+   "windows": 91,
+   "v6_coverage": 0.9560439560439561,
+   "v3_coverage": 0.9120879120879121,
+   "v6_mean_half_width": 34.82247163956723,
+   "network_mae": 9.034541844823593,
+   "hybrid_mae": 8.810365464152913
+  },
+  {
+   "person": "p15857793",
+   "windows": 46,
+   "v6_coverage": 0.9565217391304348,
+   "v3_coverage": 0.9130434782608695,
+   "v6_mean_half_width": 11.060474596414464,
+   "network_mae": 4.115695302731006,
+   "hybrid_mae": 3.5167848114447064
+  },
+  {
+   "person": "p15315368",
+   "windows": 144,
+   "v6_coverage": 0.9583333333333334,
+   "v3_coverage": 0.9166666666666666,
+   "v6_mean_half_width": 16.13917492835949,
+   "network_mae": 5.791702708358421,
+   "hybrid_mae": 6.015817645265437
+  },
+  {
+   "person": "p12246674",
+   "windows": 49,
+   "v6_coverage": 0.9591836734693877,
+   "v3_coverage": 0.8979591836734694,
+   "v6_mean_half_width": 9.70839734300124,
+   "network_mae": 2.694154729418011,
+   "hybrid_mae": 3.050856294086539
+  },
+  {
+   "person": "p13496169",
+   "windows": 98,
+   "v6_coverage": 0.9591836734693877,
+   "v3_coverage": 0.8979591836734694,
+   "v6_mean_half_width": 8.06629551511754,
+   "network_mae": 2.27585765521632,
+   "hybrid_mae": 3.450664420684126
+  },
+  {
+   "person": "p18455165",
+   "windows": 99,
+   "v6_coverage": 0.9595959595959596,
+   "v3_coverage": 0.8787878787878788,
+   "v6_mean_half_width": 18.48958771673821,
+   "network_mae": 5.3378129835002515,
+   "hybrid_mae": 3.4775993124036724
+  },
+  {
+   "person": "p10079700",
+   "windows": 50,
+   "v6_coverage": 0.96,
+   "v3_coverage": 0.88,
+   "v6_mean_half_width": 7.681874832118409,
+   "network_mae": 3.205216314895191,
+   "hybrid_mae": 4.755536991265878
+  },
+  {
+   "person": "p11320864",
+   "windows": 100,
+   "v6_coverage": 0.96,
+   "v3_coverage": 0.91,
+   "v6_mean_half_width": 12.291776216082928,
+   "network_mae": 3.0225528203444356,
+   "hybrid_mae": 2.845946962667444
+  },
+  {
+   "person": "p18981843",
+   "windows": 61,
+   "v6_coverage": 0.9672131147540983,
+   "v3_coverage": 0.9508196721311475,
+   "v6_mean_half_width": 21.39509532946332,
+   "network_mae": 2.9679444907619614,
+   "hybrid_mae": 6.104666713790158
+  },
+  {
+   "person": "p13840756",
+   "windows": 64,
+   "v6_coverage": 0.96875,
+   "v3_coverage": 0.796875,
+   "v6_mean_half_width": 13.104489196782254,
+   "network_mae": 4.396216959943425,
+   "hybrid_mae": 5.098015065565341
+  },
+  {
+   "person": "p17459141",
+   "windows": 98,
+   "v6_coverage": 0.9693877551020408,
+   "v3_coverage": 0.9285714285714286,
+   "v6_mean_half_width": 35.552173486720626,
+   "network_mae": 8.043281435305897,
+   "hybrid_mae": 6.606107609838406
+  },
+  {
+   "person": "p13791821",
+   "windows": 131,
+   "v6_coverage": 0.9694656488549618,
+   "v3_coverage": 0.9694656488549618,
+   "v6_mean_half_width": 6.629474742810811,
+   "network_mae": 1.610309757712881,
+   "hybrid_mae": 3.471860811304623
+  },
+  {
+   "person": "p12424398",
+   "windows": 134,
+   "v6_coverage": 0.9701492537313433,
+   "v3_coverage": 0.8582089552238806,
+   "v6_mean_half_width": 11.751579766558633,
+   "network_mae": 2.9888218320328086,
+   "hybrid_mae": 4.649241533324851
+  },
+  {
+   "person": "p18667552",
+   "windows": 67,
+   "v6_coverage": 0.9701492537313433,
+   "v3_coverage": 0.9104477611940298,
+   "v6_mean_half_width": 12.826981329269092,
+   "network_mae": 5.198736684827462,
+   "hybrid_mae": 7.353700595051015
+  },
+  {
+   "person": "p14356077",
+   "windows": 137,
+   "v6_coverage": 0.9708029197080292,
+   "v3_coverage": 0.9124087591240876,
+   "v6_mean_half_width": 7.3821736767096535,
+   "network_mae": 2.9447301434208093,
+   "hybrid_mae": 4.578646644736801
+  },
+  {
+   "person": "p16442963",
+   "windows": 90,
+   "v6_coverage": 0.9777777777777777,
+   "v3_coverage": 0.7777777777777778,
+   "v6_mean_half_width": 9.473374174094104,
+   "network_mae": 5.056024842630053,
+   "hybrid_mae": 5.283005539130969
+  },
+  {
+   "person": "p12882754",
+   "windows": 98,
+   "v6_coverage": 0.9795918367346939,
+   "v3_coverage": 0.9081632653061225,
+   "v6_mean_half_width": 8.233066688864692,
+   "network_mae": 2.5791836237818684,
+   "hybrid_mae": 4.073556255854109
+  },
+  {
+   "person": "p10494990",
+   "windows": 100,
+   "v6_coverage": 0.98,
+   "v3_coverage": 0.95,
+   "v6_mean_half_width": 10.590116195970163,
+   "network_mae": 3.141299275672381,
+   "hybrid_mae": 5.527838371198348
+  },
+  {
+   "person": "p12807320",
+   "windows": 101,
+   "v6_coverage": 0.9801980198019802,
+   "v3_coverage": 0.9306930693069307,
+   "v6_mean_half_width": 14.61231697827905,
+   "network_mae": 5.294377895445808,
+   "hybrid_mae": 7.317082565512699
+  },
+  {
+   "person": "p18824975",
+   "windows": 53,
+   "v6_coverage": 0.9811320754716981,
+   "v3_coverage": 0.8679245283018868,
+   "v6_mean_half_width": 10.952197080722378,
+   "network_mae": 2.6360953537813927,
+   "hybrid_mae": 4.63221372629318
+  },
+  {
+   "person": "p12545470",
+   "windows": 109,
+   "v6_coverage": 0.981651376146789,
+   "v3_coverage": 0.9357798165137615,
+   "v6_mean_half_width": 9.156169610475951,
+   "network_mae": 2.556092192908703,
+   "hybrid_mae": 4.642435632637045
+  },
+  {
+   "person": "p12933208",
+   "windows": 109,
+   "v6_coverage": 0.981651376146789,
+   "v3_coverage": 0.8807339449541285,
+   "v6_mean_half_width": 8.57817217162314,
+   "network_mae": 3.624345649578446,
+   "hybrid_mae": 4.421637075014406
+  },
+  {
+   "person": "p12563752",
+   "windows": 111,
+   "v6_coverage": 0.9819819819819819,
+   "v3_coverage": 0.918918918918919,
+   "v6_mean_half_width": 11.655024877449865,
+   "network_mae": 4.808491455263303,
+   "hybrid_mae": 7.039516389663215
+  },
+  {
+   "person": "p13386985",
+   "windows": 57,
+   "v6_coverage": 0.9824561403508771,
+   "v3_coverage": 0.8947368421052632,
+   "v6_mean_half_width": 23.475627509304992,
+   "network_mae": 7.416422241189112,
+   "hybrid_mae": 8.395045349382478
+  },
+  {
+   "person": "p13090274",
+   "windows": 181,
+   "v6_coverage": 0.9834254143646409,
+   "v3_coverage": 0.9668508287292817,
+   "v6_mean_half_width": 3.787795346703159,
+   "network_mae": 0.8041534167100197,
+   "hybrid_mae": 1.167831020135483
+  },
+  {
+   "person": "p18080257",
+   "windows": 181,
+   "v6_coverage": 0.9834254143646409,
+   "v3_coverage": 0.9502762430939227,
+   "v6_mean_half_width": 8.798022911942118,
+   "network_mae": 2.0091459951989528,
+   "hybrid_mae": 8.029031450427665
+  },
+  {
+   "person": "p13559368",
+   "windows": 63,
+   "v6_coverage": 0.9841269841269841,
+   "v3_coverage": 0.873015873015873,
+   "v6_mean_half_width": 30.576884727991512,
+   "network_mae": 8.957073695037796,
+   "hybrid_mae": 9.999915701882127
+  },
+  {
+   "person": "p12408438",
+   "windows": 69,
+   "v6_coverage": 0.9855072463768116,
+   "v3_coverage": 0.927536231884058,
+   "v6_mean_half_width": 11.586898207264005,
+   "network_mae": 5.408977754182577,
+   "hybrid_mae": 8.971280899540544
+  },
+  {
+   "person": "p19313794",
+   "windows": 71,
+   "v6_coverage": 0.9859154929577465,
+   "v3_coverage": 0.9577464788732394,
+   "v6_mean_half_width": 28.719009862281823,
+   "network_mae": 4.283531936628866,
+   "hybrid_mae": 5.161051716200196
+  },
+  {
+   "person": "p17708869",
+   "windows": 146,
+   "v6_coverage": 0.9863013698630136,
+   "v3_coverage": 0.910958904109589,
+   "v6_mean_half_width": 26.481736977418702,
+   "network_mae": 8.967960786405417,
+   "hybrid_mae": 7.776441099230792
+  },
+  {
+   "person": "p16662288",
+   "windows": 83,
+   "v6_coverage": 0.9879518072289156,
+   "v3_coverage": 0.9397590361445783,
+   "v6_mean_half_width": 5.18173568022922,
+   "network_mae": 2.6211967170006383,
+   "hybrid_mae": 3.957656344648368
+  },
+  {
+   "person": "p16547220",
+   "windows": 89,
+   "v6_coverage": 0.9887640449438202,
+   "v3_coverage": 0.9550561797752809,
+   "v6_mean_half_width": 17.061709177318985,
+   "network_mae": 3.927784942849917,
+   "hybrid_mae": 2.9558199284657696
+  },
+  {
+   "person": "p15461634",
+   "windows": 95,
+   "v6_coverage": 0.9894736842105263,
+   "v3_coverage": 0.8842105263157894,
+   "v6_mean_half_width": 13.941360732864936,
+   "network_mae": 6.862720764141937,
+   "hybrid_mae": 7.3015821202455164
+  },
+  {
+   "person": "p12789108",
+   "windows": 100,
+   "v6_coverage": 0.99,
+   "v3_coverage": 0.96,
+   "v6_mean_half_width": 20.39129860554483,
+   "network_mae": 1.3423249350938502,
+   "hybrid_mae": 2.1629740681174465
+  },
+  {
+   "person": "p12290932",
+   "windows": 102,
+   "v6_coverage": 0.9901960784313726,
+   "v3_coverage": 0.9705882352941176,
+   "v6_mean_half_width": 21.089408000894068,
+   "network_mae": 1.9036731690116737,
+   "hybrid_mae": 2.5958016615316035
+  },
+  {
+   "person": "p14057060",
+   "windows": 102,
+   "v6_coverage": 0.9901960784313726,
+   "v3_coverage": 0.9705882352941176,
+   "v6_mean_half_width": 37.99670403680976,
+   "network_mae": 11.681363590667956,
+   "hybrid_mae": 13.909731837206971
+  },
+  {
+   "person": "p10014354",
+   "windows": 130,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 37.81929100853374,
+   "network_mae": 4.460648892205664,
+   "hybrid_mae": 5.822394063364078
+  },
+  {
+   "person": "p10039708",
+   "windows": 70,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.9714285714285714,
+   "v6_mean_half_width": 6.721777788286946,
+   "network_mae": 2.0965455754147624,
+   "hybrid_mae": 3.6428441349364746
+  },
+  {
+   "person": "p10100546",
+   "windows": 28,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 26.234001587094202,
+   "network_mae": 4.800745510864287,
+   "hybrid_mae": 4.529004394833021
+  },
+  {
+   "person": "p10209410",
+   "windows": 58,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.8793103448275862,
+   "v6_mean_half_width": 7.7120092661331,
+   "network_mae": 2.103433427979718,
+   "hybrid_mae": 3.6100130665589285
+  },
+  {
+   "person": "p10303080",
+   "windows": 105,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.9428571428571428,
+   "v6_mean_half_width": 9.54000074611603,
+   "network_mae": 3.5039770807164246,
+   "hybrid_mae": 5.503176126333602
+  },
+  {
+   "person": "p10952189",
+   "windows": 82,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 4.102006443069638,
+   "network_mae": 0.4810121781971583,
+   "hybrid_mae": 1.589498255345018
+  },
+  {
+   "person": "p11109975",
+   "windows": 26,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 8.550034682201357,
+   "network_mae": 0.9417133179081119,
+   "hybrid_mae": 1.7540312721939957
+  },
+  {
+   "person": "p11558369",
+   "windows": 119,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.9747899159663865,
+   "v6_mean_half_width": 16.466719990022984,
+   "network_mae": 3.56413408665165,
+   "hybrid_mae": 4.6549695542025775
+  },
+  {
+   "person": "p11573811",
+   "windows": 79,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 24.4292400223263,
+   "network_mae": 1.2662065605738446,
+   "hybrid_mae": 2.5166319515336677
+  },
+  {
+   "person": "p11596691",
+   "windows": 96,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.9895833333333334,
+   "v6_mean_half_width": 21.769328611581212,
+   "network_mae": 2.8456981390796443,
+   "hybrid_mae": 2.693171701495734
+  },
+  {
+   "person": "p11699665",
+   "windows": 61,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 15.145951358081264,
+   "network_mae": 1.5976129759611497,
+   "hybrid_mae": 1.8402705644887347
+  },
+  {
+   "person": "p12173569",
+   "windows": 36,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 4.825210582971694,
+   "network_mae": 0.5174701806567086,
+   "hybrid_mae": 0.40043221508330107
+  },
+  {
+   "person": "p12188288",
+   "windows": 15,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 7.69243070070324,
+   "network_mae": 0.3606839052687858,
+   "hybrid_mae": 0.593130337277143
+  },
+  {
+   "person": "p12295067",
+   "windows": 128,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.984375,
+   "v6_mean_half_width": 17.59604654970093,
+   "network_mae": 3.1040647563850907,
+   "hybrid_mae": 4.111791866010364
+  },
+  {
+   "person": "p12872596",
+   "windows": 19,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 8.06141234987947,
+   "network_mae": 0.5352218476901367,
+   "hybrid_mae": 1.205242130207193
+  },
+  {
+   "person": "p13016481",
+   "windows": 135,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.9777777777777777,
+   "v6_mean_half_width": 22.151563140237023,
+   "network_mae": 5.761630695474285,
+   "hybrid_mae": 8.475482260367661
+  },
+  {
+   "person": "p13080738",
+   "windows": 54,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.9444444444444444,
+   "v6_mean_half_width": 10.283520235048359,
+   "network_mae": 3.0485064745513806,
+   "hybrid_mae": 3.7920264179861842
+  },
+  {
+   "person": "p13184012",
+   "windows": 58,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.9482758620689655,
+   "v6_mean_half_width": 23.8430389507427,
+   "network_mae": 3.626848419334571,
+   "hybrid_mae": 6.309804395216982
+  },
+  {
+   "person": "p13208026",
+   "windows": 70,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.9857142857142858,
+   "v6_mean_half_width": 14.834228123698086,
+   "network_mae": 4.292129108011498,
+   "hybrid_mae": 5.472732822380908
+  },
+  {
+   "person": "p13240081",
+   "windows": 39,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 5.594431824766255,
+   "network_mae": 0.9799559495880987,
+   "hybrid_mae": 2.6668237697507333
+  },
+  {
+   "person": "p13364831",
+   "windows": 83,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 19.588740539534047,
+   "network_mae": 2.7425937744128643,
+   "hybrid_mae": 4.7374187652710775
+  },
+  {
+   "person": "p13457656",
+   "windows": 139,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 24.80471996872079,
+   "network_mae": 1.9776378449012921,
+   "hybrid_mae": 4.162207484228035
+  },
+  {
+   "person": "p13624686",
+   "windows": 181,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 3.128853058595445,
+   "network_mae": 0.09490136389333073,
+   "hybrid_mae": 0.27117880506425607
+  },
+  {
+   "person": "p14043090",
+   "windows": 93,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 30.577362577007523,
+   "network_mae": 3.8986598425882493,
+   "hybrid_mae": 6.3198113777554745
+  },
+  {
+   "person": "p14191565",
+   "windows": 37,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 9.803707638640532,
+   "network_mae": 0.5357424495681409,
+   "hybrid_mae": 1.7786343284384551
+  },
+  {
+   "person": "p14285792",
+   "windows": 26,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 30.116255734170004,
+   "network_mae": 0.32747841006409395,
+   "hybrid_mae": 1.640720763244464
+  },
+  {
+   "person": "p14363499",
+   "windows": 155,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 12.977541835540864,
+   "network_mae": 1.1169729368146009,
+   "hybrid_mae": 2.710642263681775
+  },
+  {
+   "person": "p14573205",
+   "windows": 38,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 30.55458877628447,
+   "network_mae": 4.904743338850889,
+   "hybrid_mae": 7.9104898351479065
+  },
+  {
+   "person": "p14629329",
+   "windows": 69,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 17.547337627310377,
+   "network_mae": 2.3455254640982957,
+   "hybrid_mae": 3.2852788349058555
+  },
+  {
+   "person": "p14678292",
+   "windows": 167,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 5.257508460886365,
+   "network_mae": 0.3186563245027531,
+   "hybrid_mae": 1.4608124657994317
+  },
+  {
+   "person": "p14695840",
+   "windows": 34,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 9.772890296796538,
+   "network_mae": 0.31530453844569506,
+   "hybrid_mae": 1.6159602316332315
+  },
+  {
+   "person": "p14739057",
+   "windows": 52,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 17.5075112583863,
+   "network_mae": 2.4190744114195017,
+   "hybrid_mae": 3.2849805501355007
+  },
+  {
+   "person": "p14782379",
+   "windows": 57,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 24.639666386961185,
+   "network_mae": 2.9135688169444727,
+   "hybrid_mae": 2.989176714979301
+  },
+  {
+   "person": "p14811560",
+   "windows": 73,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 14.814768590890324,
+   "network_mae": 2.9457630969296122,
+   "hybrid_mae": 4.005345499574269
+  },
+  {
+   "person": "p15174162",
+   "windows": 124,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.9516129032258065,
+   "v6_mean_half_width": 20.20447310741304,
+   "network_mae": 4.962092704540443,
+   "hybrid_mae": 8.874114636610333
+  },
+  {
+   "person": "p15450741",
+   "windows": 45,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 36.57803726209085,
+   "network_mae": 7.263099620863808,
+   "hybrid_mae": 6.3000909244907515
+  },
+  {
+   "person": "p15651262",
+   "windows": 16,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 13.912947367987286,
+   "network_mae": 2.5286404459925214,
+   "hybrid_mae": 3.6667873285236197
+  },
+  {
+   "person": "p15738617",
+   "windows": 75,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 27.19364915659161,
+   "network_mae": 3.4873840813825896,
+   "hybrid_mae": 3.372215907427792
+  },
+  {
+   "person": "p15858229",
+   "windows": 58,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.9827586206896551,
+   "v6_mean_half_width": 28.17712822879383,
+   "network_mae": 5.8698493891179515,
+   "hybrid_mae": 6.317730443865848
+  },
+  {
+   "person": "p15865327",
+   "windows": 42,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 14.173145392565656,
+   "network_mae": 2.4162131792840307,
+   "hybrid_mae": 1.2719185087596767
+  },
+  {
+   "person": "p15896656",
+   "windows": 138,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 7.531626803743071,
+   "network_mae": 0.8009942679880325,
+   "hybrid_mae": 2.385691278721405
+  },
+  {
+   "person": "p15920699",
+   "windows": 11,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 3.3890684422855952,
+   "network_mae": 0.44638963262978654,
+   "hybrid_mae": 0.30072511361697174
+  },
+  {
+   "person": "p16034243",
+   "windows": 82,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 7.860981534630731,
+   "network_mae": 1.8877788933640514,
+   "hybrid_mae": 3.1007860398334848
+  },
+  {
+   "person": "p16096029",
+   "windows": 73,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 18.876817108710224,
+   "network_mae": 1.373902050651151,
+   "hybrid_mae": 2.40367212213074
+  },
+  {
+   "person": "p16331109",
+   "windows": 114,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.956140350877193,
+   "v6_mean_half_width": 25.310199883992514,
+   "network_mae": 4.975715265602026,
+   "hybrid_mae": 4.754756872849555
+  },
+  {
+   "person": "p16566444",
+   "windows": 112,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 18.876759180415366,
+   "network_mae": 4.613602248068537,
+   "hybrid_mae": 8.914637471025419
+  },
+  {
+   "person": "p16587972",
+   "windows": 29,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 41.12113799487401,
+   "network_mae": 13.29951612341811,
+   "hybrid_mae": 16.1631638012961
+  },
+  {
+   "person": "p16601928",
+   "windows": 80,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.9375,
+   "v6_mean_half_width": 8.526467938960721,
+   "network_mae": 3.529427363521955,
+   "hybrid_mae": 4.815371883433409
+  },
+  {
+   "person": "p16645935",
+   "windows": 106,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.9716981132075472,
+   "v6_mean_half_width": 5.526128957601354,
+   "network_mae": 1.3190694108460295,
+   "hybrid_mae": 4.659889415510229
+  },
+  {
+   "person": "p16683551",
+   "windows": 105,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.8857142857142857,
+   "v6_mean_half_width": 8.388355837953078,
+   "network_mae": 3.6095982628514705,
+   "hybrid_mae": 4.754138889104101
+  },
+  {
+   "person": "p16709726",
+   "windows": 37,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 14.777279264211735,
+   "network_mae": 0.7835963631312645,
+   "hybrid_mae": 2.5671305180961093
+  },
+  {
+   "person": "p16715341",
+   "windows": 148,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 6.7672140880703155,
+   "network_mae": 1.4033190969952434,
+   "hybrid_mae": 2.203384042963398
+  },
+  {
+   "person": "p16846280",
+   "windows": 78,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.9871794871794872,
+   "v6_mean_half_width": 15.574220942302173,
+   "network_mae": 2.54526523890653,
+   "hybrid_mae": 3.524912778815768
+  },
+  {
+   "person": "p16949991",
+   "windows": 61,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 26.292162187614533,
+   "network_mae": 2.81631073546569,
+   "hybrid_mae": 3.0604520666330224
+  },
+  {
+   "person": "p17032851",
+   "windows": 21,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.9523809523809523,
+   "v6_mean_half_width": 12.803761237272457,
+   "network_mae": 4.864488907273791,
+   "hybrid_mae": 9.013865116101794
+  },
+  {
+   "person": "p17490822",
+   "windows": 84,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 8.355095807333337,
+   "network_mae": 2.4776370821723837,
+   "hybrid_mae": 5.820340468866415
+  },
+  {
+   "person": "p18011649",
+   "windows": 78,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 16.082993137210323,
+   "network_mae": 3.0150852147198144,
+   "hybrid_mae": 4.6478738385699785
+  },
+  {
+   "person": "p18034077",
+   "windows": 144,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.9930555555555556,
+   "v6_mean_half_width": 35.46330339121506,
+   "network_mae": 5.640672211733562,
+   "hybrid_mae": 5.823165547599081
+  },
+  {
+   "person": "p18195790",
+   "windows": 59,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 39.54086251421955,
+   "network_mae": 6.060976983443588,
+   "hybrid_mae": 5.760745064545516
+  },
+  {
+   "person": "p18324626",
+   "windows": 89,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 7.909112404376618,
+   "network_mae": 0.3315381681184216,
+   "hybrid_mae": 1.3014482771381846
+  },
+  {
+   "person": "p18573443",
+   "windows": 90,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 26.915507855818266,
+   "network_mae": 3.7528142104617372,
+   "hybrid_mae": 5.901763609685402
+  },
+  {
+   "person": "p18709273",
+   "windows": 74,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 5.711936162805185,
+   "network_mae": 0.8306869343253068,
+   "hybrid_mae": 2.1256134582838424
+  },
+  {
+   "person": "p18790977",
+   "windows": 86,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 38.380529303247414,
+   "network_mae": 3.3419784146859604,
+   "hybrid_mae": 4.32355509377298
+  },
+  {
+   "person": "p19126489",
+   "windows": 11,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 17.479939091776448,
+   "network_mae": 0.5964395706534972,
+   "hybrid_mae": 1.2029395983214588
+  },
+  {
+   "person": "p19504755",
+   "windows": 86,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 25.756504552256043,
+   "network_mae": 4.033457539708992,
+   "hybrid_mae": 4.319056158014148
+  },
+  {
+   "person": "p19619764",
+   "windows": 44,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 8.682572643854387,
+   "network_mae": 0.44746256284373137,
+   "hybrid_mae": 0.704420836178676
+  },
+  {
+   "person": "p19664876",
+   "windows": 52,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 12.149249533934839,
+   "network_mae": 1.1881746230993875,
+   "hybrid_mae": 1.3275196247670982
+  },
+  {
+   "person": "p19706392",
+   "windows": 94,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 12.70686940311938,
+   "network_mae": 2.6548401456167876,
+   "hybrid_mae": 3.1633834959384948
+  },
+  {
+   "person": "p19918916",
+   "windows": 64,
+   "v6_coverage": 1.0,
+   "v3_coverage": 0.9375,
+   "v6_mean_half_width": 19.585086410693897,
+   "network_mae": 2.6018322908422955,
+   "hybrid_mae": 3.268688959983238
+  },
+  {
+   "person": "p19994379",
+   "windows": 90,
+   "v6_coverage": 1.0,
+   "v3_coverage": 1.0,
+   "v6_mean_half_width": 11.713945846023405,
+   "network_mae": 2.4180770572959682,
+   "hybrid_mae": 3.9447282884409893
+  }
+ ]
+}
