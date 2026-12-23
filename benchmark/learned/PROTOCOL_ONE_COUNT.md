@@ -97,3 +97,6 @@ The corrected arm passes only if all of the following hold in both directions:
 
 Code: `benchmark/learned/one_count.py`. Result:
 `benchmark/results/learned/one_count_dev.json`.
+
+## Result (2026-12-23, run after 967feee)
+Fails in both directions; stopped as the Fail branch requires. Against v6 the share of people at 80% or more changed by -6.4 points (-11.7 to -2.1) and -3.5 (-9.6 to +2.6). The hand count carried forward with no pulse signal was narrower than the corrected range (width ratio 1.21 [1.06, 1.37] and 1.53 [1.37, 1.70]) and narrower than v6 (±7.0 and ±6.6 against ±11.8 and ±9.6), at 91.2% and 89.7% coverage. On these short development recordings one recent count carries more information than the PPG range. Records are about 10 minutes, so this says nothing about counts taken hours earlier.
