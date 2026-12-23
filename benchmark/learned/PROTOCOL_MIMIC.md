@@ -127,6 +127,11 @@ downloaded.
   breaths per minute, too wide to be useful. The guard is therefore withdrawn (see
   above), and the stated limit "not for irregular heart rhythm" stays in place
   whatever MIMIC shows.
+* 2026-12-23: guard v2 (5-minute median ibi_cv) also failed the non-AF bar on
+  development data (19.7% withheld); not frozen. Reopen only with a guard
+  developed on a patient-wise development split of MIMIC-III-Ext-PPG's own AF
+  patients. Script and result: `af_guard2_dev.py`,
+  `benchmark/results/learned/af_guard2_dev.json`.
 
 ## Not retested
 
