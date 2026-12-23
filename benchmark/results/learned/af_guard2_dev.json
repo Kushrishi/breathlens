@@ -1,0 +1,220 @@
+{
+ "note": "Development check on spent data (MIMIC PERform AF); not a test.",
+ "score": "median ibi_cv over the trailing 300 s",
+ "span_seconds": 300.0,
+ "person_median_ibi_cv": {
+  "af": {
+   "af_mimic_perform_af_001": 0.16886307141803042,
+   "af_mimic_perform_af_003": 0.29216868993875017,
+   "af_mimic_perform_af_004": 0.33098435673902277,
+   "af_mimic_perform_af_008": 0.32209423611280186,
+   "af_mimic_perform_af_009": 0.2770549724914513,
+   "af_mimic_perform_af_010": 0.2807491933914734,
+   "af_mimic_perform_af_011": 0.2749740293216856,
+   "af_mimic_perform_af_012": 0.21558225664803968,
+   "af_mimic_perform_af_013": 0.315148851317137,
+   "af_mimic_perform_af_014": 0.18161025753008253,
+   "af_mimic_perform_af_015": 0.2621137238282125,
+   "af_mimic_perform_af_016": 0.21403333910618658,
+   "af_mimic_perform_af_018": 0.24295545767171794,
+   "af_mimic_perform_af_019": 0.20778836121175887
+  },
+  "non_af": {
+   "non_af_mimic_perform_non_af_001": 0.09101444839824567,
+   "non_af_mimic_perform_non_af_002": 0.04138708859412915,
+   "non_af_mimic_perform_non_af_003": 0.07992386869452642,
+   "non_af_mimic_perform_non_af_004": 0.08849249056495509,
+   "non_af_mimic_perform_non_af_005": 0.0123487010617978,
+   "non_af_mimic_perform_non_af_006": 0.07168745274218466,
+   "non_af_mimic_perform_non_af_007": 0.054841950927630195,
+   "non_af_mimic_perform_non_af_009": 0.029655333511628572,
+   "non_af_mimic_perform_non_af_010": 0.053021433428316556,
+   "non_af_mimic_perform_non_af_013": 0.019683574106257876,
+   "non_af_mimic_perform_non_af_014": 0.3360716734693654,
+   "non_af_mimic_perform_non_af_016": 0.041771177504547424
+  },
+  "auroc": 0.9166666666666666
+ },
+ "thresholds": {
+  "0.1": {
+   "af": {
+    "people": 14,
+    "windows": 3461,
+    "withheld_share": 1.0,
+    "people_mostly_withheld": 14,
+    "coverage_unguarded": 0.7312915342386593,
+    "coverage_shown": null,
+    "shown_windows": 0
+   },
+   "non_af": {
+    "people": 12,
+    "windows": 2287,
+    "withheld_share": 0.26716222125054656,
+    "people_mostly_withheld": 2,
+    "coverage_unguarded": 0.915172715347617,
+    "coverage_shown": 0.9015513126491647,
+    "shown_windows": 1676
+   }
+  },
+  "0.12": {
+   "af": {
+    "people": 14,
+    "windows": 3461,
+    "withheld_share": 1.0,
+    "people_mostly_withheld": 14,
+    "coverage_unguarded": 0.7312915342386593,
+    "coverage_shown": null,
+    "shown_windows": 0
+   },
+   "non_af": {
+    "people": 12,
+    "windows": 2287,
+    "withheld_share": 0.24836029733275033,
+    "people_mostly_withheld": 2,
+    "coverage_unguarded": 0.915172715347617,
+    "coverage_shown": 0.9040139616055847,
+    "shown_windows": 1719
+   }
+  },
+  "0.14": {
+   "af": {
+    "people": 14,
+    "windows": 3461,
+    "withheld_share": 1.0,
+    "people_mostly_withheld": 14,
+    "coverage_unguarded": 0.7312915342386593,
+    "coverage_shown": null,
+    "shown_windows": 0
+   },
+   "non_af": {
+    "people": 12,
+    "windows": 2287,
+    "withheld_share": 0.20113686051595978,
+    "people_mostly_withheld": 1,
+    "coverage_unguarded": 0.915172715347617,
+    "coverage_shown": 0.8949096880131363,
+    "shown_windows": 1827
+   }
+  },
+  "0.15": {
+   "af": {
+    "people": 14,
+    "windows": 3461,
+    "withheld_share": 1.0,
+    "people_mostly_withheld": 14,
+    "coverage_unguarded": 0.7312915342386593,
+    "coverage_shown": null,
+    "shown_windows": 0
+   },
+   "non_af": {
+    "people": 12,
+    "windows": 2287,
+    "withheld_share": 0.19720157411456055,
+    "people_mostly_withheld": 1,
+    "coverage_unguarded": 0.915172715347617,
+    "coverage_shown": 0.894880174291939,
+    "shown_windows": 1836
+   }
+  },
+  "0.16": {
+   "af": {
+    "people": 14,
+    "windows": 3461,
+    "withheld_share": 0.9930655879803525,
+    "people_mostly_withheld": 14,
+    "coverage_unguarded": 0.7312915342386593,
+    "coverage_shown": 0.041666666666666664,
+    "shown_windows": 24
+   },
+   "non_af": {
+    "people": 12,
+    "windows": 2287,
+    "withheld_share": 0.19326628771316134,
+    "people_mostly_withheld": 1,
+    "coverage_unguarded": 0.915172715347617,
+    "coverage_shown": 0.8953929539295393,
+    "shown_windows": 1845
+   }
+  },
+  "0.18": {
+   "af": {
+    "people": 14,
+    "windows": 3461,
+    "withheld_share": 0.9037850332273909,
+    "people_mostly_withheld": 12,
+    "coverage_unguarded": 0.7312915342386593,
+    "coverage_shown": 0.34534534534534533,
+    "shown_windows": 333
+   },
+   "non_af": {
+    "people": 12,
+    "windows": 2287,
+    "withheld_share": 0.18976825535636205,
+    "people_mostly_withheld": 1,
+    "coverage_unguarded": 0.915172715347617,
+    "coverage_shown": 0.8958445763626551,
+    "shown_windows": 1853
+   }
+  },
+  "0.2": {
+   "af": {
+    "people": 14,
+    "windows": 3461,
+    "withheld_share": 0.8142155446402773,
+    "people_mostly_withheld": 11,
+    "coverage_unguarded": 0.7312915342386593,
+    "coverage_shown": 0.48833592534992226,
+    "shown_windows": 643
+   },
+   "non_af": {
+    "people": 12,
+    "windows": 2287,
+    "withheld_share": 0.1845212068211631,
+    "people_mostly_withheld": 1,
+    "coverage_unguarded": 0.915172715347617,
+    "coverage_shown": 0.896514745308311,
+    "shown_windows": 1865
+   }
+  },
+  "0.25": {
+   "af": {
+    "people": 14,
+    "windows": 3461,
+    "withheld_share": 0.5897139555041896,
+    "people_mostly_withheld": 8,
+    "coverage_unguarded": 0.7312915342386593,
+    "coverage_shown": 0.6922535211267605,
+    "shown_windows": 1420
+   },
+   "non_af": {
+    "people": 12,
+    "windows": 2287,
+    "withheld_share": 0.1665937909925667,
+    "people_mostly_withheld": 1,
+    "coverage_unguarded": 0.915172715347617,
+    "coverage_shown": 0.8982161594963274,
+    "shown_windows": 1906
+   }
+  },
+  "0.3": {
+   "af": {
+    "people": 14,
+    "windows": 3461,
+    "withheld_share": 0.25541750939034963,
+    "people_mostly_withheld": 3,
+    "coverage_unguarded": 0.7312915342386593,
+    "coverage_shown": 0.7272021730694607,
+    "shown_windows": 2577
+   },
+   "non_af": {
+    "people": 12,
+    "windows": 2287,
+    "withheld_share": 0.12767818102317446,
+    "people_mostly_withheld": 1,
+    "coverage_unguarded": 0.915172715347617,
+    "coverage_shown": 0.9027568922305764,
+    "shown_windows": 1995
+   }
+  }
+ }
+}
