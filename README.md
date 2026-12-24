@@ -12,7 +12,7 @@ Breathing changes a fingertip pulse signal (PPG) in three ways. BreathLens estim
 
 ![Dot chart of four held-out tests. The learned 90% range held the reference rate 87.2% of the time in the first test (93 patients, mostly ventilated) and 88.7% in a second test of 149 patients under general anaesthesia (assumed ventilated), both above a dashed 85% target. For 292 cases (279 patients) breathing on their own it held 73.3%, below the target. A fixed-width range, 1.5 to 1.8 times as wide, held 90.6%, 91.5% and 81.2%. A fourth row shows the range rebuilt around the neural network on 67 adults at rest from a new dataset: it held 87.6%, above the target, where a wider fixed range held 79.0%.](docs/assets/overview.png)
 
-*Share of readings whose 90% range held the reference rate, in patients no model had seen (VitalDB, then Auricle for the rebuilt range).*
+*Share of readings whose 90% range held the reference rate, in unseen patients.*
 
 ## Result
 
