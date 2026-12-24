@@ -1,0 +1,306 @@
+{
+ "note": "synthetic assumptions only; sims and bootstrap draws reduced for speed; the 900-patient rows were run separately (same code, seed 20261225, --people 900)",
+ "sims": 100,
+ "draws": 500,
+ "p1_p2": [
+  {
+   "people": 150,
+   "windows_each": 40,
+   "fast_bias": -12.0,
+   "last_people_with_10_fast": 40,
+   "share": {
+    "not_established|not_established": 1.0
+   }
+  },
+  {
+   "people": 150,
+   "windows_each": 40,
+   "fast_bias": -5.0,
+   "last_people_with_10_fast": 49,
+   "share": {
+    "not_established|not_established": 1.0
+   }
+  },
+  {
+   "people": 150,
+   "windows_each": 40,
+   "fast_bias": -1.0,
+   "last_people_with_10_fast": 48,
+   "share": {
+    "not_established|not_established": 1.0
+   }
+  },
+  {
+   "people": 300,
+   "windows_each": 40,
+   "fast_bias": -12.0,
+   "last_people_with_10_fast": 94,
+   "share": {
+    "confirmed|confirmed": 0.44,
+    "confirmed|not_established": 0.11,
+    "not_established|not_established": 0.45
+   }
+  },
+  {
+   "people": 300,
+   "windows_each": 40,
+   "fast_bias": -5.0,
+   "last_people_with_10_fast": 103,
+   "share": {
+    "confirmed|confirmed": 0.41,
+    "confirmed|not_established": 0.1,
+    "not_established|not_established": 0.49
+   }
+  },
+  {
+   "people": 300,
+   "windows_each": 40,
+   "fast_bias": -1.0,
+   "last_people_with_10_fast": 96,
+   "share": {
+    "not_established|not_established": 0.45,
+    "refuted|not_established": 0.1,
+    "refuted|refuted": 0.45
+   }
+  },
+  {
+   "people": 600,
+   "windows_each": 40,
+   "fast_bias": -12.0,
+   "last_people_with_10_fast": 211,
+   "share": {
+    "confirmed|confirmed": 1.0
+   }
+  },
+  {
+   "people": 600,
+   "windows_each": 40,
+   "fast_bias": -5.0,
+   "last_people_with_10_fast": 201,
+   "share": {
+    "confirmed|confirmed": 1.0
+   }
+  },
+  {
+   "people": 600,
+   "windows_each": 40,
+   "fast_bias": -1.0,
+   "last_people_with_10_fast": 186,
+   "share": {
+    "refuted|refuted": 1.0
+   }
+  },
+  {
+   "people": 900,
+   "windows_each": 40,
+   "fast_bias": -12.0,
+   "last_people_with_10_fast": 305,
+   "share": {
+    "confirmed|confirmed": 1.0
+   }
+  },
+  {
+   "people": 900,
+   "windows_each": 40,
+   "fast_bias": -5.0,
+   "last_people_with_10_fast": 294,
+   "share": {
+    "confirmed|confirmed": 1.0
+   }
+  },
+  {
+   "people": 900,
+   "windows_each": 40,
+   "fast_bias": -1.0,
+   "last_people_with_10_fast": 276,
+   "share": {
+    "refuted|refuted": 1.0
+   }
+  }
+ ],
+ "p3": [
+  {
+   "people": 150,
+   "tracking": 0.0,
+   "ratio": 1.06,
+   "mean_coverage_gap": 0.001918333333333372,
+   "share": {
+    "constant_preferred": 0.8,
+    "non_inferior_coverage_width_advantage_not_shown": 0.03,
+    "not_shown": 0.17
+   }
+  },
+  {
+   "people": 150,
+   "tracking": -0.5,
+   "ratio": 1.43,
+   "mean_coverage_gap": -0.04651666666666663,
+   "share": {
+    "not_shown": 1.0
+   }
+  },
+  {
+   "people": 150,
+   "tracking": 0.0,
+   "ratio": 1.43,
+   "mean_coverage_gap": -0.10054666666666665,
+   "share": {
+    "not_shown": 1.0
+   }
+  },
+  {
+   "people": 150,
+   "tracking": 1.0,
+   "ratio": 1.0,
+   "mean_coverage_gap": 0.01573500000000003,
+   "share": {
+    "non_inferior_coverage_width_advantage_not_shown": 0.74,
+    "not_shown": 0.26
+   }
+  },
+  {
+   "people": 150,
+   "tracking": 1.0,
+   "ratio": 1.43,
+   "mean_coverage_gap": -0.1049233333333333,
+   "share": {
+    "not_shown": 1.0
+   }
+  },
+  {
+   "people": 300,
+   "tracking": 0.0,
+   "ratio": 1.06,
+   "mean_coverage_gap": 0.001734166666666699,
+   "share": {
+    "constant_preferred": 1.0
+   }
+  },
+  {
+   "people": 300,
+   "tracking": -0.5,
+   "ratio": 1.43,
+   "mean_coverage_gap": -0.04689833333333329,
+   "share": {
+    "not_shown": 1.0
+   }
+  },
+  {
+   "people": 300,
+   "tracking": 0.0,
+   "ratio": 1.43,
+   "mean_coverage_gap": -0.10068499999999997,
+   "share": {
+    "not_shown": 1.0
+   }
+  },
+  {
+   "people": 300,
+   "tracking": 1.0,
+   "ratio": 1.0,
+   "mean_coverage_gap": 0.015879166666666698,
+   "share": {
+    "non_inferior_coverage_width_advantage_not_shown": 1.0
+   }
+  },
+  {
+   "people": 300,
+   "tracking": 1.0,
+   "ratio": 1.43,
+   "mean_coverage_gap": -0.10506833333333329,
+   "share": {
+    "not_shown": 1.0
+   }
+  },
+  {
+   "people": 600,
+   "tracking": 0.0,
+   "ratio": 1.06,
+   "mean_coverage_gap": 0.0017987499999999644,
+   "share": {
+    "constant_preferred": 1.0
+   }
+  },
+  {
+   "people": 600,
+   "tracking": -0.5,
+   "ratio": 1.43,
+   "mean_coverage_gap": -0.046566250000000024,
+   "share": {
+    "not_shown": 1.0
+   }
+  },
+  {
+   "people": 600,
+   "tracking": 0.0,
+   "ratio": 1.43,
+   "mean_coverage_gap": -0.10115875000000002,
+   "share": {
+    "not_shown": 1.0
+   }
+  },
+  {
+   "people": 600,
+   "tracking": 1.0,
+   "ratio": 1.0,
+   "mean_coverage_gap": 0.016222083333333304,
+   "share": {
+    "non_inferior_coverage_width_advantage_not_shown": 1.0
+   }
+  },
+  {
+   "people": 600,
+   "tracking": 1.0,
+   "ratio": 1.43,
+   "mean_coverage_gap": -0.10498333333333335,
+   "share": {
+    "not_shown": 1.0
+   }
+  },
+  {
+   "people": 900,
+   "tracking": 0.0,
+   "ratio": 1.06,
+   "mean_coverage_gap": 0.001958611111111058,
+   "share": {
+    "constant_preferred": 1.0
+   }
+  },
+  {
+   "people": 900,
+   "tracking": -0.5,
+   "ratio": 1.43,
+   "mean_coverage_gap": -0.04670444444444449,
+   "share": {
+    "not_shown": 1.0
+   }
+  },
+  {
+   "people": 900,
+   "tracking": 0.0,
+   "ratio": 1.43,
+   "mean_coverage_gap": -0.10089972222222228,
+   "share": {
+    "not_shown": 1.0
+   }
+  },
+  {
+   "people": 900,
+   "tracking": 1.0,
+   "ratio": 1.0,
+   "mean_coverage_gap": 0.015709722222222174,
+   "share": {
+    "non_inferior_coverage_width_advantage_not_shown": 1.0
+   }
+  },
+  {
+   "people": 900,
+   "tracking": 1.0,
+   "ratio": 1.43,
+   "mean_coverage_gap": -0.1038819444444445,
+   "share": {
+    "not_shown": 1.0
+   }
+  }
+ ]
+}
