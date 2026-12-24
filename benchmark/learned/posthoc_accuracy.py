@@ -233,7 +233,12 @@ def fixed(b, c):
                 constant_coverage_ci=boot(rec, lambda i: np.mean(err[i] <= h)),
                 learned_coverage=float(np.mean(err <= w)), learned_mean_half_width=float(w.mean()),
                 constant_share_people_at_least_80=share(np.full(len(err), h)),
-                learned_share_people_at_least_80=share(w))
+                learned_share_people_at_least_80=share(w),
+                learned_minus_constant_coverage=float(np.mean(err <= w)-np.mean(err <= h)),
+                learned_minus_constant_coverage_ci=boot(rec, lambda i: np.mean(err[i] <= w[i])-np.mean(err[i] <= h)),
+                width_ratio_learned_over_constant=float(w.mean()/h),
+                width_ratio_ci=boot(rec, lambda i: w[i].mean()/h),
+                note='paired patient bootstrap on the same windows; constant from calibration windows only')
 
 
 def main(argv=None):
