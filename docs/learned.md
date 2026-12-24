@@ -141,9 +141,9 @@ pre-set result above stays the primary one.
 
 The v2 multipliers are fitted ([range_v2_calibration.json](../benchmark/results/learned/range_v2_calibration.json)).
 For patients breathing on their own the 90% multiplier is 2.75, against 1.50 in
-v1 and 1.65 for ventilated patients, so their ranges are about 80% wider. A
+v1 and 1.65 under general anaesthesia, so their ranges are about 80% wider. A
 split-half check inside these same windows (development evidence, not a test)
-gave 93.3% coverage for spontaneous breathing and 89.8% for ventilated. The
+gave 93.3% coverage for spontaneous breathing and 89.8% under general anaesthesia. The
 real test is still the fresh one. Full numbers:
 [test2_summary.json](../benchmark/results/learned/test2_summary.json), case
 list [test2_selection.json](../benchmark/results/learned/test2_selection.json).
@@ -354,9 +354,9 @@ coverage appears, it is added here and ranked on the same data.
 
 - Coverage is an average over windows, not a promise for each patient. On the
   second test (post hoc, [test2_posthoc.json](../benchmark/results/learned/test2_posthoc.json)),
-  the shipped 90% range covered a median ventilated patient 94% of the time, but
-  22% of ventilated and 57% of spontaneously breathing patients were covered
-  less than 80% of the time.
+  the shipped 90% range covered a median general-anaesthesia case (assumed
+  ventilated) 94% of the time, but 22% of general-anaesthesia and 57% of
+  spontaneously breathing cases were covered less than 80% of the time.
 - The 90% range covered only 73% for patients breathing on their own (second
   test above).
 - The range does not hold in atrial fibrillation: 73.1% coverage in AF against
@@ -369,6 +369,12 @@ coverage appears, it is added here and ranked on the same data.
   failed its fresh test (59.9% against 85%). Both open wrist sets with a breathing
   reference are now spent, so wrist range work is parked as a stated limit, not
   continued. It reopens only with an unseen wrist dataset and a new method.
+- The network reads abnormal breathing rates as closer to normal: on development
+  data its median error was −8.3 breaths/min when the reference rate was 21 to
+  24, −12.2 at 25 or more and +6.3 at 8 or less, so fast and slow breathing are
+  under-reported; whether the pulse signal or the reference is at fault was not
+  separated ([range_width_ceiling.json](../benchmark/results/learned/range_width_ceiling.json),
+  VitalDB Test 2 calibration cases breathing on their own).
 - A research output, not a clinical alarm limit.
 - Against an established quality index (withhold a reading when the modulation
   estimates disagree by an SD above 4 breaths/min, after Karlen et al. 2013),
