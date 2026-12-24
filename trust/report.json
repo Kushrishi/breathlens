@@ -163,7 +163,7 @@
       "id": "reading-range-coverage",
       "question": "Does each reading's 90% range contain the reference rate about 90% of the time on unseen patients?",
       "status": "shown",
-      "answer": "Close to it on ventilated surgical patients: 87.2% on 93 patients no model had seen (88.7% on 149 more), with ranges narrower than a fixed-width range (±3.3 against ±5.8 breaths/min), which covered more often (90.6%). Not for patients breathing on their own (73%).",
+      "answer": "Close to it on surgical patients, mostly under general anaesthesia: 87.2% on 93 patients no model had seen (88.7% on 149 more), with ranges narrower than a fixed-width range (±3.3 against ±5.8 breaths/min), which covered more often (90.6%). Not for patients breathing on their own (73%).",
       "measure": "share of one-minute windows whose learned 90% range contained the capnography reference",
       "unit": "%",
       "value": {
@@ -236,7 +236,7 @@
         "plan_fixed_first": true
       },
       "limits": [
-        "Most test patients were on a ventilator with a steady rate",
+        "Most test patients were under general anaesthesia, so probably ventilated with a steady rate (ventilation assumed from the anaesthesia type)",
         "Smaller gain for patients breathing on their own (1.65 against 2.76)",
         "No range is calibrated for the network's estimate yet"
       ],
@@ -281,7 +281,7 @@
         "A fixed-width range also under-covered here (81%)",
         "Not refitted on these patients",
         "Next: range v3, centred on the network, passed on 67 Auricle adults (interim); main test MIMIC-III-Ext-PPG",
-        "Only 51% of one-minute windows had a consistent reference and were scored, against 93% to 99% in ventilated surgical patients",
+        "Only 51% of one-minute windows had a consistent reference and were scored, against 93% to 99% in surgical patients under general anaesthesia",
         "292 cases from 279 patients; 2 of the 427 patients in the second test also had a case used in training"
       ],
       "details": "docs/learned.md"
@@ -327,7 +327,7 @@
         "Interim test; the planned main test is MIMIC-III-Ext-PPG",
         "Does not hold in atrial fibrillation (see range-af)",
         "Range v3 is a research range, not in the package (which ships v1)",
-        "Only 25% of one-minute windows had a consistent reference and were scored, against 93% to 99% in ventilated surgical patients"
+        "Only 25% of one-minute windows had a consistent reference and were scored, against 93% to 99% in surgical patients under general anaesthesia"
       ],
       "details": "docs/learned.md"
     },
@@ -408,7 +408,7 @@
         "Groups differ in more than heart rhythm; all are ICU patients",
         "Reference counted automatically from impedance breathing",
         "14 and 12 patients; wide intervals",
-        "Only 58% of one-minute windows had a consistent reference and were scored, against 93% to 99% in ventilated surgical patients"
+        "Only 58% of one-minute windows had a consistent reference and were scored, against 93% to 99% in surgical patients under general anaesthesia"
       ],
       "details": "docs/learned.md"
     },
@@ -478,7 +478,7 @@
         "Ventilation not recorded; spontaneous-breathing range used",
         "10 minutes per person",
         "Range v3 is a research range, not in the package (which ships v1)",
-        "Only 56% of one-minute windows had a consistent reference and were scored, against 93% to 99% in ventilated surgical patients"
+        "Only 56% of one-minute windows had a consistent reference and were scored, against 93% to 99% in surgical patients under general anaesthesia"
       ],
       "details": "docs/learned.md"
     },
@@ -523,7 +523,7 @@
         "Calibrated partly on MIMIC PERform recordings from the same hospital; patient overlap with this set cannot be excluded",
         "Breathing mode is not recorded; the ventilated-mode range applied to all windows covered only 50.3%, which is not a test on ventilated patients",
         "The 123-patient first run (89.0%) is a partial result, not this test",
-        "Only 47% of one-minute windows had a consistent reference and were scored, against 93% to 99% in ventilated surgical patients"
+        "Only 47% of one-minute windows had a consistent reference and were scored, against 93% to 99% in surgical patients under general anaesthesia"
       ],
       "details": "benchmark/learned/PROTOCOL_RANGE_V6.md"
     },
