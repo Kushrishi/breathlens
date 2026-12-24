@@ -1,0 +1,47 @@
+{
+ "note": "Post hoc S5 sensitivity (plan: posthoc-plan-2026-12-24.md, Analysis C). Test 4 re-extracted with detector agreement 1, 2 (frozen, control) and 3 breaths/min; v3 spontaneous, people with >=10 windows.",
+ "rules": {
+  "1": {
+   "af": {
+    "windows": 2409,
+    "people": 14,
+    "coverage": 0.680365296803653,
+    "share80": 0.5
+   },
+   "non_af": {
+    "windows": 1546,
+    "people": 12,
+    "coverage": 0.9282018111254852,
+    "share80": 0.8333333333333334
+   }
+  },
+  "2": {
+   "af": {
+    "windows": 3461,
+    "people": 14,
+    "coverage": 0.7312915342386593,
+    "share80": 0.5714285714285714
+   },
+   "non_af": {
+    "windows": 2287,
+    "people": 12,
+    "coverage": 0.915172715347617,
+    "share80": 0.8333333333333334
+   }
+  },
+  "3": {
+   "af": {
+    "windows": 4064,
+    "people": 14,
+    "coverage": 0.7519685039370079,
+    "share80": 0.5714285714285714
+   },
+   "non_af": {
+    "windows": 2800,
+    "people": 12,
+    "coverage": 0.9146428571428571,
+    "share80": 0.8333333333333334
+   }
+  }
+ }
+}
