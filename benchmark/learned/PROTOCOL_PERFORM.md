@@ -85,3 +85,17 @@ the AF set.
 `perform_test.py`, `tests/test_perform.py`, `.github/workflows/perform-test.yml`
 (started by hand after this protocol is merged; pushes `perform_summary.json`
 and `perform_records.json` to a branch).
+
+## Amendment, 24 December 2026: whole-subject removal replaces segment hashes
+
+Made before any MIMIC-III-Ext-PPG file was downloaded (credentialed access still
+pending), in the same commit as `PROTOCOL_EXT_PPG_RATE.md`. The same amendment
+is made in `PROTOCOL_MIMIC.md`, `PROTOCOL_AF.md` and `PROTOCOL_PERFORM.md`.
+
+The segment-hash half of the overlap rule cannot be applied. The PERform and AF
+hashes are of 10 s windows z-scored over each 10-minute record, which cannot
+align with Ext-PPG's 30 s segments. It is replaced by whole-subject removal:
+every Ext-PPG subject that is mapped (117 subjects, `perform_subjects.json`), or
+that has any record whose waveform record number matches one of the 234 PERform
+or AF source records, is removed with all its records and counted. If either
+match count is zero, `ext_ppg_rate.py` stops until a dated note explains it.

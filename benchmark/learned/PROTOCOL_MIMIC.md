@@ -172,3 +172,21 @@ test's headers do give subjects (for example p000946). So:
   therefore reported as "new recordings; patient overlap with the calibration
   set not excluded", not as a confirmatory test on new patients. Ranges v1 to
   v3 were not calibrated on PERform, so this limit applies to v6 only.
+
+## Amendment, 24 December 2026: whole-subject removal replaces segment hashes
+
+Made before any MIMIC-III-Ext-PPG file was downloaded (credentialed access still
+pending), in the same commit as `PROTOCOL_EXT_PPG_RATE.md`. The same amendment
+is made in `PROTOCOL_MIMIC.md`, `PROTOCOL_AF.md` and `PROTOCOL_PERFORM.md`.
+
+The segment-hash half of the overlap rule cannot be applied. The PERform and AF
+hashes are of 10 s windows z-scored over each 10-minute record, which cannot
+align with Ext-PPG's 30 s segments. It is replaced by whole-subject removal:
+every Ext-PPG subject that is mapped (117 subjects, `perform_subjects.json`), or
+that has any record whose waveform record number matches one of the 234 PERform
+or AF source records, is removed with all its records and counted. If either
+match count is zero, `ext_ppg_rate.py` stops until a dated note explains it.
+
+The published comparator's "folds 9 and 10" (and "folds 1 to 7", "fold 8") use
+1-to-10 numbering; in the dataset's own 0-to-9 `strat_fold` they are folds 8 and
+9 (0 to 6, 7). The test set is `strat_fold` 8 and 9.

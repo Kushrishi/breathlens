@@ -59,3 +59,12 @@ Fresh tests: Auricle (interim, `PROTOCOL_AURICLE.md`) and MIMIC-III-Ext-PPG
 (when access is granted). Nothing is refitted on either. v3 replaces v2 in the
 package only if it passes all three on MIMIC-III-Ext-PPG; Auricle results are
 reported either way and a fail there is not overturned.
+
+## Amendment, 24 December 2026: windows and test set on MIMIC-III-Ext-PPG
+
+Made before any MIMIC-III-Ext-PPG file was downloaded, in the same commit as
+`PROTOCOL_EXT_PPG_RATE.md`. Ext-PPG is distributed as 30 s segments, not
+continuous records, so its windows are 60 s pairs of contiguous segments without
+overlap, not windows every 3 s. The test set is the patients of `strat_fold` 8
+and 9 (0-to-9 numbering) after whole-subject removal of patients already seen
+(`PROTOCOL_EXT_PPG_RATE.md`). Each outcome's rule is otherwise unchanged.
