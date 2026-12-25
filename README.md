@@ -14,6 +14,36 @@ Breathing changes a fingertip pulse signal (PPG) in three ways. BreathLens estim
 
 *Share of readings whose 90% range held the reference rate, in unseen patients.*
 
+## Try it
+
+### From the command line
+
+Python 3.11 or newer:
+
+```sh
+python -m venv .venv
+. .venv/bin/activate          # Windows: .venv\Scripts\Activate.ps1
+python -m pip install .
+breathlens-modulation demo --minutes 8 --out example-run
+breathlens-modulation ppg web/example-bidmc_01.csv --fs 125 --column PLETH --estimator hybrid --out ppg-review
+```
+
+Open `index.html` in the output folder. With `--estimator hybrid` each minute also gets its learned 90% range and the neural network's estimate. The second command runs on the BIDMC hospital recording included in the repository. `ppg` takes any CSV with a header row, the sampling rate and the PPG column name. To start from signals you already extracted, use `breathlens-modulation inspect channels.csv --out review` ([format](docs/input-format.md)).
+
+![The lab at the fourth minute: three breathing signals, their rates and the held-back agreement estimate](docs/modulation-lab.png)
+
+### With your phone's camera
+
+[Open kushrishi.com/breathe](https://kushrishi.com/breathe) on a phone, rest a fingertip on the back camera and light for about a minute, and get a breathing rate with a 90% range. It runs on the phone and nothing is uploaded. A breathing guide lets you check it against a known rate. How it was built and tested, including where the range falls short: [docs/camera.md](docs/camera.md). A real-phone test is planned: [docs/camera_self_test.md](docs/camera_self_test.md).
+
+### On your own recording, in the browser
+
+[Open BreathLens](https://kushrishi.com/examples/breathlens/), choose a CSV of fingertip pulse (PPG) samples and get the breathing rate for each minute, with the lab below for every minute. Or press **Try a public recording** to run it on a BIDMC hospital recording next to its reference. The file is read in the browser and not uploaded ([source](web/)).
+
+### The lab on a worked example
+
+Open the [example](https://kushrishi.com/examples/breathlens/modulation-lab.html) (or [examples/Modulation_Lab.html](examples/Modulation_Lab.html) from a download, which works offline). Select **Next exception** to jump to the minute ending at 04:00: two signals say 20 breaths/min and one says 40, so the agreement estimate is held back. Click a trace to compare all three at one instant, add a note and **Export investigation**.
+
 ## Result
 
 On three public datasets with an independent breathing reference, the hybrid estimator's median error per recording on 64-second windows was:
@@ -36,36 +66,6 @@ Two learned parts were tested once, on 93 VitalDB surgical patients that no mode
 
 - Every hybrid reading gets a 90% range from a small tree model that reads 30 signal-quality measures of each minute. The ranges contained the reference 87.2% of the time (95% interval 82.6 to 91.2) and were narrower on average than a fixed-width range (±3.3 against ±5.8 breaths/min), which covered more often (90.6%). After the test, the learned 95% range covered more often than the fixed 90% range (94.8% against 90.6%) and was still about a fifth narrower (±4.5 against ±5.8). On a second test of 292 cases (279 patients) breathing on their own they held only 73.3% of the time. That failed the pre-set target of 85%, so the range is not reliable for spontaneous breathing yet. A new range centred on the neural network's estimate ([range v3](benchmark/learned/PROTOCOL_RANGE_V3.md)) then passed all its pre-set tests on 67 adults at rest from an open dataset BreathLens had not used before (Auricle): it held 87.6% of the time (83.6 to 90.9), a little under its 90% target, with ranges less than half as wide as range v2. That is an interim test with an automatic belt reference; the main test, on MIMIC-III-Ext-PPG, is still to come, and the package still ships range v1. On 194 ICU adults from another open set (MIMIC PERform) it held only 79.8% of the time (75.1 to 83.9), failing the same 85% target, though the network again beat the hybrid ([details](docs/learned.md)). On wrist PPG from 15 people in WESAD, which it had never seen, the range held (91.8%) but was wide, and the network ranked 5th of 8 against published networks that were trained on WESAD ([details](docs/learned.md)). A narrower wrist range built on WESAD then failed its one fresh test on PPG-DaLiA (59.9% against the 85% target), and on that daily-life data the network ranked 7th of 8. The half of readings it trusted most had half the error of those picked by the old agreement rule (0.68 against 1.47 breaths/min). It does not carry over to simulated phone-camera signals. Only readings with a consistent reference were scored: 93% to 99% of one-minute windows in ventilated surgical patients, but 25% to 58% in every other set (VitalDB breathing on their own 51%, Auricle 25%, PERform AF 58%, PERform adults 56%, MIMIC-IV 47%), so coverage figures describe the clearer readings.
 - A small convolutional network estimates the rate from the three breathing signals directly. Its accuracy depends on how the patient breathes. Median per-patient error, network against hybrid: 0.18 against 1.28 for 149 cases under general anaesthesia (assumed ventilated; ventilation is not recorded) and 1.65 against 2.76 for 292 cases (279 patients) breathing on their own (second held-out test). It was more accurate for 143 of 149 and 216 of 292 cases. The first test's 0.19 against 1.60 (93 patients) was mostly ventilated patients. At abnormal rates the network's estimate is pulled toward normal (median error −8 to −12 breaths/min at 21 or more on development data), so it under-reports fast breathing ([details](docs/learned.md#limits)).
-
-## Try it
-
-### With your phone's camera
-
-[Open kushrishi.com/breathe](https://kushrishi.com/breathe) on a phone, rest a fingertip on the back camera and light for about a minute, and get a breathing rate with a 90% range. It runs on the phone and nothing is uploaded. A breathing guide lets you check it against a known rate. How it was built and tested, including where the range falls short: [docs/camera.md](docs/camera.md). A real-phone test is planned: [docs/camera_self_test.md](docs/camera_self_test.md).
-
-### On your own recording, in the browser
-
-[Open BreathLens](https://kushrishi.com/examples/breathlens/), choose a CSV of fingertip pulse (PPG) samples and get the breathing rate for each minute, with the lab below for every minute. Or press **Try a public recording** to run it on a BIDMC hospital recording next to its reference. The file is read in the browser and not uploaded ([source](web/)).
-
-### The lab on a worked example
-
-Open the [example](https://kushrishi.com/examples/breathlens/modulation-lab.html) (or [examples/Modulation_Lab.html](examples/Modulation_Lab.html) from a download, which works offline). Select **Next exception** to jump to the minute ending at 04:00: two signals say 20 breaths/min and one says 40, so the agreement estimate is held back. Click a trace to compare all three at one instant, add a note and **Export investigation**.
-
-### From the command line
-
-Python 3.11 or newer:
-
-```sh
-python -m venv .venv
-. .venv/bin/activate          # Windows: .venv\Scripts\Activate.ps1
-python -m pip install .
-breathlens-modulation demo --minutes 8 --out example-run
-breathlens-modulation ppg web/example-bidmc_01.csv --fs 125 --column PLETH --estimator hybrid --out ppg-review
-```
-
-Open `index.html` in the output folder. With `--estimator hybrid` each minute also gets its learned 90% range and the neural network's estimate. The second command runs on the BIDMC hospital recording included in the repository. `ppg` takes any CSV with a header row, the sampling rate and the PPG column name. To start from signals you already extracted, use `breathlens-modulation inspect channels.csv --out review` ([format](docs/input-format.md)).
-
-![The lab at the fourth minute: three breathing signals, their rates and the held-back agreement estimate](docs/modulation-lab.png)
 
 ## How it works
 
