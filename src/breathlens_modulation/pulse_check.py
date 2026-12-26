@@ -2,18 +2,19 @@
 """Does a recording look like a pulse at all? A warning for users, not part of any estimate.
 
 The estimators always answer, so random noise also gets a rate and a range. This check
-looks at each 10-second piece, using BreathLens's own beats. The rules are modelled on the
-beat-timing and template-matching checks of Orphanidou et al. (IEEE J. Biomed. Health
-Inform. 2015, doi:10.1109/JBHI.2014.2338351); the limits below are design choices, not
-fitted or validated here:
+looks at each 10-second piece, using BreathLens's own beats. The four rules and their
+limits are those of Orphanidou et al. (IEEE J. Biomed. Health Inform. 2015,
+doi:10.1109/JBHI.2014.2338351), who used a different beat detector:
 
 1. mean pulse rate 40 to 180 beats/min;
 2. no gap between beats over 3 s;
 3. longest over shortest beat interval below 2.2;
 4. beats look alike: their mean correlation with the average beat is at least 0.86.
 
-A minute is unclear when fewer than half of its pieces pass. An irregular heartbeat can
-fail rule 3 with a good sensor signal, so the result is a reason to look, not a verdict.
+A minute is unclear when fewer than half of its pieces pass; that step is a choice made
+here. This version is a guard against unusable input and has not been validated: its
+sensitivity and false-alarm rate are unknown. An irregular heartbeat can fail rule 3 with
+a good sensor signal, so the result is a reason to look, not a verdict.
 Rates, ranges and saved results do not depend on it.
 """
 import numpy as np
