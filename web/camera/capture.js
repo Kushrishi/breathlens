@@ -59,18 +59,30 @@ export class Camera {
     const video = deviceId
       ? { deviceId: { exact: deviceId }, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 } }
       : { facingMode: { ideal: "environment" }, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 } };
-    this.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video });
+    this.checkStopped();
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: false, video });
+    this.stream = stream;
+    this.checkStopped(); // Stop was pressed while the camera was opening
     this.track = this.stream.getVideoTracks()[0];
     this.video.srcObject = this.stream;
     this.video.muted = true;
     this.video.setAttribute("playsinline", "");
     await this.video.play();
+    this.checkStopped();
     const s = this.track.getSettings ? this.track.getSettings() : {};
     this.info.deviceId = s.deviceId || deviceId || "";
     this.info.label = this.track.label || "";
     this.info.width = s.width || this.video.videoWidth;
     this.info.height = s.height || this.video.videoHeight;
     this.info.torch = await this.setTorch(true);
+    this.checkStopped();
+  }
+
+  /** After stop(), a camera that was still opening is closed again instead of staying on. */
+  checkStopped() {
+    if (!this.stopped) return;
+    this.close();
+    throw new Error("The camera was stopped while it was starting.");
   }
 
   close() {
@@ -200,6 +212,7 @@ export class Camera {
   }
 
   stop() {
+    this.stopped = true;
     this.running = false;
     this.close();
     this.video.srcObject = null;

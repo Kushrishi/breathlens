@@ -111,7 +111,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem}
 </div>
 </section>
 <div class="row start-row">
-<button id="start" type="button">Start</button>
+<button id="start" type="button" disabled>Start</button>
 <label for="pace">Breathing guide</label>
 <select id="pace" aria-describedby="pace-help">
 <option value="off">Off (breathe normally)</option>
@@ -121,6 +121,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem}
 <option value="20">20 breaths/min</option>
 </select>
 </div>
+<p id="loading" class="note" style="margin-top:8px">Loading. Start works in a moment.</p>
 <div id="intro-error" class="fix" role="alert" hidden></div>
 <p id="no-camera" class="note" style="margin-top:8px" hidden>This browser cannot use a camera here. Open the page on a phone, or try the stored example.</p>
 <p class="note" style="margin-top:10px">Runs on your phone. No video is recorded or sent anywhere.</p>
@@ -135,7 +136,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.85rem}
 </details>
 <p class="note" style="margin-top:8px"><b>The light gets warm.</b> Lift your finger if it feels hot. The page turns the light off after 3 minutes, or after 30 seconds without a finger.</p>
 <p id="pace-help" class="note" style="margin-top:8px">The guide lets you check the reading yourself: breathe with it for a minute and see whether its rate falls inside the range.</p>
-<p><button id="example" type="button" class="secondary">Try a stored example</button></p>
+<p><button id="example" type="button" class="secondary" disabled>Try a stored example</button></p>
 <section id="checks" class="panel" hidden>
 <p id="checks-summary" style="margin:0 0 8px"></p>
 <a id="checks-download" class="button secondary" download="breathlens-guided-checks.json" href="#">Download my checks</a>

@@ -16,6 +16,7 @@ import numpy as np
 
 from .count_advanced import estimates
 from . import plateau
+from . import pulse_check
 from . import spectral
 
 CHANNELS = ('floor', 'amplitude', 'interval')
@@ -99,19 +100,41 @@ def study(times,traces,references,name,origin,estimator=estimates):
     return dict(schema='breathlens.modulation.v1',name=name,source=origin,fs=4,intervals=blocks)
 
 
+def is_number(text):
+    try:
+        float(text)
+    except ValueError:
+        return False
+    return True
+
+
+def decode_csv(blob):
+    try:
+        return blob.decode('utf-8-sig')
+    except UnicodeDecodeError:
+        raise ValueError('This is not a plain-text CSV file. In a spreadsheet, export the sheet as CSV (UTF-8).') from None
+
+
 def read_ppg(blob,column):
     """One PPG column from a CSV with a header row. Returns a float array."""
-    with io.StringIO(blob.decode('utf-8-sig'),newline='') as handle:
+    with io.StringIO(decode_csv(blob),newline='') as handle:
         reader=csv.DictReader(handle)
         names=[n.strip() for n in reader.fieldnames or ()]
         reader.fieldnames=names
+        if not names:
+            raise ValueError('The file is empty.')
+        if len(names)==1 and (';' in names[0] or '\t' in names[0]):
+            raise ValueError('The columns are separated by semicolons or tabs. Save the file with commas between columns '
+                             'and points as decimal marks.')
         if column is None:
             candidates=[n for n in names if n.lower() not in ('seconds','time','time [s]','t')]
             if len(candidates)!=1:
                 raise ValueError('Name the PPG column with --column. Found: '+', '.join(names))
             column=candidates[0]
         if column not in names:
-            raise ValueError(f'Column {column!r} not found. Found: '+', '.join(names))
+            numeric=all(is_number(n) for n in names)
+            raise ValueError(f'Column {column!r} not found. Found: '+', '.join(names)+
+                             ('. The first row must be column names, not data.' if numeric else ''))
         values=[]
         for i,row in enumerate(reader):
             text=(row.get(column) or '').strip()
@@ -130,7 +153,7 @@ TIME_COLUMNS=('seconds','time','time [s]','t','time_s','timestamp')
 
 def sampling_rate_from_time(blob):
     """Sampling rate implied by a time column in seconds (median step of the first rows), or None."""
-    with io.StringIO(blob.decode('utf-8-sig'),newline='') as handle:
+    with io.StringIO(decode_csv(blob),newline='') as handle:
         reader=csv.reader(handle)
         header=[n.strip().lower() for n in next(reader,[])]
         index=next((i for i,n in enumerate(header) if n in TIME_COLUMNS),None)
@@ -209,7 +232,7 @@ def main(argv=None):
         p.print_help(sys.stderr)
         p.exit(2)
     try:
-        if args.out.exists():raise ValueError('Choose a new output directory.')
+        if args.out.exists():raise ValueError(f'{args.out} already exists. Choose a new output directory.')
         if args.merge_plateaus:
             if args.estimator not in ('count-advanced','plateau'):
                 raise ValueError('Choose either --merge-plateaus or --estimator.')
@@ -232,9 +255,17 @@ def main(argv=None):
             if minutes<1:raise ValueError('The PPG must contain at least one complete minute.')
             t,x=t[:minutes*SAMPLES],x[:,:minutes*SAMPLES]
             refs=[None]*minutes
+            unclear=pulse_check.unclear_minutes(beats,args.fs,minutes)
+            if unclear:
+                which='all' if len(unclear)==minutes else f'{len(unclear)} of'
+                print(f'Warning: no clear pulse in {which} {minutes} minute{"s" if minutes>1 else ""}'
+                      +('' if len(unclear)==minutes else ' ('+', '.join(str(m+1) for m in unclear)+')')+
+                      '. Do not rely on those rates: noise also gets a rate and a range. Check the column, --fs and the '
+                      'sensor contact. An irregular heartbeat can also cause this.',file=sys.stderr)
             name=args.csv.stem
             origin={'type':'Channels derived from raw PPG','sha256':sha256(blob).hexdigest(),'column':column,
-                    'fs':args.fs,'extraction':'breathlens-ppg-features-v1','beats':int(len(beats['peaks']))}
+                    'fs':args.fs,'extraction':'breathlens-ppg-features-v1','beats':int(len(beats['peaks'])),
+                    'unclear_minutes':unclear}
             buffer=io.StringIO(newline='')
             w=csv.writer(buffer,lineterminator='\n');w.writerow(FIELDS)
             for i in range(x.shape[1]):w.writerow([repr(float(t[i])),*(repr(float(v)) for v in x[:,i])])
@@ -273,6 +304,8 @@ def main(argv=None):
             if channels_csv is not None:(result/'channels.csv').write_text(channels_csv,encoding='utf-8')
             if args.out.exists():raise ValueError('Destination already exists.')
             result.rename(args.out)
+    except FileNotFoundError as exc:
+        p.exit(2,f'Could not build view. File not found: {exc.filename}\n')
     except (ValueError,OSError,csv.Error) as exc:
         p.exit(2,f'Could not build view. {exc}\n')
     print(args.out/'index.html')

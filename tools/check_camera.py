@@ -91,6 +91,59 @@ def check_reading(page, label, failures):
     print(label, json.dumps(result))
 
 
+TRACK_STREAMS = """
+window.__streams = [];
+const open = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+navigator.mediaDevices.getUserMedia = async (wanted) => {
+  await new Promise((resolve) => setTimeout(resolve, 500));  // a slow camera, or a question on screen
+  const stream = await open(wanted);
+  window.__streams.push(stream);
+  return stream;
+};
+"""
+
+
+def check_stopping(pw, exe, base):
+    """Stop must leave no camera on, whenever it is pressed; a refused camera must say how to fix it."""
+    failures = []
+    browser = pw.chromium.launch(**exe, args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"])
+    for label, wait in (("while the camera opens", 100), ("just after it opens", 520), ("while measuring", 2500)):
+        ctx = browser.new_context(viewport={"width": 390, "height": 844})
+        ctx.grant_permissions(["camera"], origin=base.rstrip("/"))
+        page = ctx.new_page()
+        page.add_init_script(TRACK_STREAMS)
+        f, _ = run(page, base, "index.html", 30000)
+        page.click("#start")
+        page.wait_for_timeout(wait)
+        page.click("#stop")
+        page.wait_for_timeout(2000)
+        live = page.evaluate("window.__streams.flatMap((s) => s.getTracks()).filter((t) => t.readyState === 'live').length")
+        if live:
+            f.append(f"stop {label}: {live} camera track(s) still on")
+        if "Stopped before the first reading" not in page.text_content("#guide"):
+            f.append(f"stop {label}: guide said {page.text_content('#guide')!r}")
+        failures += f
+        ctx.close()
+    page = browser.new_page()
+    page.add_init_script("navigator.mediaDevices.getUserMedia = async () => "
+                         "{ throw new DOMException('denied', 'NotAllowedError'); };")
+    f, _ = run(page, base, "index.html", 30000)
+    page.click("#start")
+    page.wait_for_selector("#intro-error:not([hidden])", timeout=5000)
+    if "blocked" not in page.text_content("#intro-error") or not page.is_visible("#start"):
+        f.append(f"refused camera: {page.text_content('#intro-error')!r}")
+    failures += f
+    # Until its files are loaded, Start is visibly off instead of ignoring taps.
+    page = browser.new_page()
+    page.route("**/range-model.json", lambda route: route.abort())
+    page.goto(base+"index.html")
+    page.wait_for_selector("#intro-error:not([hidden])", timeout=10000)
+    if page.is_enabled("#start") or "reload" not in page.text_content("#intro-error"):
+        failures.append("missing model file: Start is on, or the message does not say to reload")
+    browser.close()
+    return failures
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("folder", type=Path)
@@ -115,6 +168,7 @@ def main(argv=None):
         page.screenshot(path=str(args.folder.parent/"camera-check-example.png"), full_page=True)
         failures += f + ([f"example: non-GET requests {posts}"] if posts else [])
         browser.close()
+        failures += check_stopping(pw, exe, base)
 
         if args.camera:
             example = json.loads((args.folder/"example-signal.json").read_text())["brightness"]
