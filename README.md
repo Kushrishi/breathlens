@@ -4,13 +4,13 @@
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 
-**Can a fingertip pulse sensor measure breathing rate and show its work?**
+**Can a fingertip sensor measure breathing rate?**
 
 Breathing changes a fingertip pulse signal (PPG) in three ways. BreathLens estimates a rate from each, combines them, shows why each reading was given or held back, and puts a 90% range on it. Research software, not for clinical use.
 
 [Try it](https://kushrishi.com/examples/breathlens/) · [Write-up](https://kushrishi.com/research/breathlens) · [Benchmark](docs/benchmark.md) · [How far to trust this](trust/README.md)
 
-![A glowing fingertip pulse trace across 46 seconds, with a dotted slow wave from breathing in the clean first part and an orange bracket under the disturbed rest of the minute, where the breathing-rate range missed.](docs/assets/overview.png)
+![A glowing fingertip pulse trace across 46 seconds, teal and clean at first, with a dotted slow wave from breathing, then orange where the signal is disturbed and the breathing-rate reading failed.](docs/assets/overview.png)
 
 *46 seconds of the first BIDMC recording (PhysioNet, ODC-BY 1.0): the worked example, not a test.*
 
