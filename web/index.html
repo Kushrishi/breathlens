@@ -186,12 +186,13 @@ def run(fs, column, estimator, name, refs_json):
         "hybrid": estimator == "hybrid",
         "channels": (out / "channels.csv").read_text(encoding="utf-8"),
         "beats": body["source"]["beats"],
+        "unclear": body["source"].get("unclear_minutes", []),
         "minutes": minutes,
     })
 `;
 
 let pyodide = null, bytes = null, reference = null, fileName = "recording.csv";
-let worker = null, pending = null;
+let worker = null, pending = null, problem = "", chosen = false;
 function boot() {
   try {
     const src = new Blob([$("worker-src").textContent], {type: "text/javascript"});
@@ -208,11 +209,12 @@ function boot() {
       pyodide = true;
       $("progress").value = 4; $("progress").hidden = true;
       $("example").disabled = false;
-      if (bytes) $("run").disabled = false;
-      status("Ready. Choose a file or try the public recording.");
+      $("run").disabled = !bytes || !!problem;
+      if (problem) status(problem, true);
+      else status(chosen ? `${fileName} is ready. Press Estimate.` : "Ready. Choose a file or try the public recording.");
     } else if (m.type === "boot-error") {
       $("progress").hidden = true;
-      status("Python could not load in this browser: " + m.message, true);
+      status("Python could not load. Check your connection, then reload the page. (" + m.message + ")", true);
     } else if (pending) {
       const done = pending; pending = null;
       if (m.type === "result") done.resolve(m.json); else done.reject(new Error(m.message));
@@ -224,6 +226,19 @@ function boot() {
 function runInWorker(args) {
   return new Promise((resolve, reject) => { pending = {resolve, reject}; worker.postMessage({type: "run", ...args}); });
 }
+
+// What is wrong with a chosen file, in words for this page, or "" when it can be read.
+function fileProblem(data, header) {
+  if (!data.length) return "This file is empty.";
+  if (data.subarray(0, 4096).includes(0)) return "This is not a plain-text CSV file. In a spreadsheet, export the sheet as CSV.";
+  if (header.length === 1 && /[;\t]/.test(header[0])) return "The columns are separated by semicolons or tabs. Save the file with commas between columns and points as decimal marks.";
+  if (header.every((h) => h !== "" && Number.isFinite(Number(h)))) return "The first row must be column names (such as time,ppg), not data.";
+  if (!header.some((h) => h && !TIME.test(h))) return "No pulse column found. The file needs a header row with a PPG column.";
+  return "";
+}
+
+// A new file: whatever is on screen belongs to the old one, so take it away.
+function clearResults() { $("results").hidden = true; status(""); }
 
 function prepare(data) {
   bytes = data;
@@ -244,14 +259,15 @@ function prepare(data) {
       $("fs").value = String(Math.round(1000 / step) / 1000);
     }
   }
-  $("run").disabled = !pyodide || options.length === 0;
+  problem = fileProblem(data, header);
+  $("run").disabled = !pyodide || !!problem;
 }
 
 async function estimate() {
   const fs = parseFloat($("fs").value);
   if (!bytes) { status("Choose a file first.", true); return; }
   if (!(fs > 0)) { status("Enter the sampling rate in Hz.", true); return; }
-  $("run").disabled = $("example").disabled = true;
+  setBusy(true);
   $("results").hidden = true;
   status("Estimating... this takes a few seconds on a computer and longer on a phone.");
   try {
@@ -263,8 +279,12 @@ async function estimate() {
     const lines = String(error.message || error).trim().split("\n");
     status("Could not estimate: " + lines[lines.length - 1].replace(/^\w+Error: /, ""), true);
   } finally {
-    $("run").disabled = false; $("example").disabled = false;
+    setBusy(false);
   }
+}
+// The inputs stay fixed while a run is on, so its result always belongs to the file shown.
+function setBusy(busy) {
+  for (const id of ["run", "example", "file", "column", "fs", "estimator"]) $(id).disabled = busy;
 }
 
 const rate = (v) => v === null || v === undefined ? "withheld" : v.toFixed(1);
@@ -279,7 +299,7 @@ function show(r) {
     const [a, b, c, med, agree] = m.rates;
     const ref = withRef ? reference[i] : undefined;
     const wide = m.range && m.range.high - m.range.low > 6;
-    return `<tr><td>${i + 1}</td><td class="num">${rate(a)}</td><td class="num">${rate(b)}</td><td class="num">${rate(c)}</td><td class="num">${rate(med)}</td><td class="num${agree === null ? " off" : ""}">${rate(agree)}</td>` +
+    return `<tr><td>${i + 1}${r.unclear.includes(i) ? " (unclear pulse)" : ""}</td><td class="num">${rate(a)}</td><td class="num">${rate(b)}</td><td class="num">${rate(c)}</td><td class="num">${rate(med)}</td><td class="num${agree === null ? " off" : ""}">${rate(agree)}</td>` +
       (learned ? `<td class="num${wide ? " off" : ""}">${m.range ? m.range.low.toFixed(1) + "–" + m.range.high.toFixed(1) + (wide ? " check" : "") : "none"}</td><td class="num">${rate(m.neural)}</td>` : "") +
       (withRef ? `<td class="num">${ref === null || ref === undefined ? "excluded" : ref.toFixed(1)}</td>` : "") + "</tr>";
   }).join("");
@@ -313,6 +333,14 @@ function headline(r, medName) {
     $("headline-note").textContent = "See the table for why.";
     return;
   }
+  // Noise also gets rates and ranges, so do not lead with a number the signal cannot support.
+  const unclear = r.unclear.length, all = r.minutes.length;
+  if (2 * unclear > all) {
+    $("headline-value").textContent = "No clear pulse";
+    $("headline-range").textContent = `In ${unclear} of ${all} minutes the signal does not look like a steady pulse.`;
+    $("headline-note").textContent = "Do not rely on the rates in the table. Check the column, the sampling rate and the sensor contact. An irregular heartbeat can also cause this.";
+    return;
+  }
   const mid = vals.length / 2, med = vals.length % 2 ? vals[Math.floor(mid)] : (vals[mid - 1] + vals[mid]) / 2;
   $("headline-value").textContent = `${med.toFixed(1)} breaths/min`;
   $("headline-range").textContent = vals.length > 1
@@ -320,7 +348,8 @@ function headline(r, medName) {
     : "One minute with a reading";
   const ranges = r.minutes.filter((m) => m.range);
   $("headline-note").textContent = `The middle of ${vals.length} minute readings (${medName.toLowerCase()} column), not a reading of its own.` +
-    (ranges.length ? " Each minute's 90% range is in the table." : "");
+    (ranges.length ? " Each minute's 90% range is in the table." : "") +
+    (unclear ? ` The pulse was unclear in ${unclear} of ${all} minutes, marked in the table.` : "");
 }
 
 // The review frame reports its height; grow the frame to fit (bounded).
@@ -332,17 +361,37 @@ window.addEventListener("message", (e) => {
 $("file").addEventListener("change", async () => {
   const f = $("file").files[0];
   reference = null;
-  if (f) fileName = f.name;
-  if (f) prepare(new Uint8Array(await f.arrayBuffer()));
+  chosen = false;
+  clearResults();
+  if (!f) { bytes = null; problem = ""; $("run").disabled = true; return; }
+  fileName = f.name;
+  prepare(new Uint8Array(await f.arrayBuffer()));
+  chosen = true;
+  if (problem) status(problem, true);
+  else status(pyodide ? `${fileName} is ready. Press Estimate.` : `${fileName} is chosen. Python is still loading...`);
 });
 $("run").addEventListener("click", estimate);
 $("example").addEventListener("click", async () => {
+  clearResults();
   status("Fetching the public recording...");
-  const [csv, ref] = await Promise.all([fetch(new URL("example-bidmc_01.csv", HERE)), fetch(new URL("example-reference.json", HERE))]);
-  $("file").value = "";
-  fileName = "bidmc_01.csv";
-  prepare(new Uint8Array(await csv.arrayBuffer()));
-  reference = (await ref.json()).per_minute;
+  setBusy(true);
+  try {
+    const [csv, ref] = await Promise.all(["example-bidmc_01.csv", "example-reference.json"].map(async (name) => {
+      const response = await fetch(new URL(name, HERE));
+      if (!response.ok) throw new Error(name);
+      return response;
+    }));
+    $("file").value = "";
+    fileName = "bidmc_01.csv";
+    chosen = false;
+    prepare(new Uint8Array(await csv.arrayBuffer()));
+    reference = (await ref.json()).per_minute;
+  } catch {
+    setBusy(false);
+    $("run").disabled = !bytes || !!problem;
+    status("The public recording could not be downloaded. Check your connection and try again.", true);
+    return;
+  }
   await estimate();
 });
 boot();

@@ -18,17 +18,19 @@ Breathing changes a fingertip pulse signal (PPG) in three ways. BreathLens estim
 
 ### From the command line
 
-Python 3.11 or newer:
+Python 3.11 or newer, and Git:
 
 ```sh
-python -m venv .venv
+git clone https://github.com/Kushrishi/breathlens
+cd breathlens
+python3 -m venv .venv         # Windows: py -m venv .venv
 . .venv/bin/activate          # Windows: .venv\Scripts\Activate.ps1
 python -m pip install .
 breathlens-modulation demo --minutes 8 --out example-run
 breathlens-modulation ppg web/example-bidmc_01.csv --fs 125 --column PLETH --estimator hybrid --out ppg-review
 ```
 
-Open `index.html` in the output folder. With `--estimator hybrid` each minute also gets its learned 90% range and the neural network's estimate. The second command runs on the BIDMC hospital recording included in the repository. `ppg` takes any CSV with a header row, the sampling rate and the PPG column name. To start from signals you already extracted, use `breathlens-modulation inspect channels.csv --out review` ([format](docs/input-format.md)).
+Open `index.html` in the output folder. With `--estimator hybrid` each minute also gets its learned 90% range and the neural network's estimate. The second command runs on the BIDMC hospital recording included in the repository. `ppg` takes any CSV with a header row, the sampling rate and the PPG column name, and warns about minutes without a clear pulse. To start from signals you already extracted, use `breathlens-modulation inspect channels.csv --out review` ([format](docs/input-format.md)).
 
 ![The lab at the fourth minute: three breathing signals, their rates and the held-back agreement estimate](docs/modulation-lab.png)
 

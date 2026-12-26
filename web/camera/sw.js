@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Keeps the page usable offline once installed. Network first, so updates arrive when online.
-const CACHE = "breathlens-camera-v5";
+const CACHE = "breathlens-camera-v6";
 const FILES = ["./index.html", "./app.js", "./capture.js", "./core.js", "./filters.js", "./quality.js", "./qr.js",
   "./quality-model.json", "./range-model.json", "./evidence.json", "./example-signal.json",
   "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];

@@ -8,6 +8,7 @@ CHROME_PATH uses an installed Chrome instead of Playwright's.
 import functools
 import http.server
 import os
+import random
 import sys
 import threading
 from pathlib import Path
@@ -55,6 +56,32 @@ def main(dist):
         page.wait_for_selector("#status.error", timeout=60000)
         if not page.text_content("#status").startswith("Could not estimate"):
             failures.append("bad file not reported")
+        # Choosing another file takes the old message and results away.
+        page.click("#example")
+        page.wait_for_selector("#results:not([hidden])", timeout=120000)
+        noise = "ppg\n" + "\n".join(f"{random.Random(i).gauss(0, 1):.4f}" for i in range(50*130)) + "\n"
+        page.set_input_files("#file", files=[{"name": "noise.csv", "mimeType": "text/csv", "buffer": noise.encode()}])
+        page.wait_for_function("document.getElementById('status').textContent.includes('noise.csv is ready')")
+        if page.is_visible("#results"):
+            failures.append("old results stay on screen beside a new file")
+        page.fill("#fs", "50")
+        page.click("#run")
+        if page.is_enabled("#file"):
+            failures.append("the file can be changed while it is being estimated")
+        page.wait_for_selector("#results:not([hidden])", timeout=120000)
+        if page.text_content("#headline-value") != "No clear pulse":
+            failures.append(f"random noise got a headline reading: {page.text_content('#headline-value')}")
+        for name, content, expect in (("photo.jpg", bytes(range(256)), "not a plain-text CSV"),
+                                      ("empty.csv", b"", "empty"),
+                                      ("semicolons.csv", b"time;ppg\n0;1\n", "semicolons"),
+                                      ("no-header.csv", b"0.0,1.5\n0.1,1.6\n", "column names")):
+            page.set_input_files("#file", files=[{"name": name, "mimeType": "text/csv", "buffer": content}])
+            try:
+                page.wait_for_function(f"document.getElementById('status').textContent.includes({expect!r})", timeout=5000)
+            except Exception:
+                failures.append(f"{name}: status said {page.text_content('#status')!r}")
+            if page.is_enabled("#run"):
+                failures.append(f"{name}: Estimate is enabled")
         if posts:
             failures.append(f"non-GET requests: {posts}")
         page.screenshot(path=str(Path(dist).parent / "web-check.png"))

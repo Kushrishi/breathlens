@@ -18,6 +18,7 @@ const whole = (v) => String(Math.round(v));
 
 let model = null, ranges = null, evidence = null;
 let source = null, state = null, pacer = null, wakeLock = null;
+let run = 0; // goes up on every start and stop, so a start that was overtaken can tell
 
 const ua = navigator.userAgent;
 const IOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -56,6 +57,7 @@ function freshState(paced) {
 // ---------- start / stop ----------
 async function start(kind) {
   stop();
+  const mine = run;
   const paced = kind !== "example" && $("pace").value !== "off" ? Number($("pace").value) : null;
   state = freshState(paced);
   clearError();
@@ -66,6 +68,7 @@ async function start(kind) {
   try {
     if (kind === "example") {
       const data = await fetch(new URL("example-signal.json", import.meta.url)).then((r) => r.json());
+      if (mine !== run) return;
       source = new Playback(data.brightness, SPEED);
       state.example = data;
       $("live-source").textContent = "Stored example: a hospital pulse recording made to look like a phone camera. Reference about 22 breaths/min.";
@@ -74,9 +77,11 @@ async function start(kind) {
       $("live-source").textContent = "";
       holdScreen();
       await startMotion();
+      if (mine !== run) return;
     }
     source.onFrame(onFrame);
     const info = await source.start();
+    if (mine !== run) return;
     $("detail-camera").textContent = info.label || "camera";
   $("lens-name").textContent = info.label ? `Using: ${info.label}. ` : "";
     showCamera(info, kind);
@@ -87,6 +92,7 @@ async function start(kind) {
     setGuide(first);
     announce(kind === "example" ? "Playing the stored example." : "Camera on. " + first);
   } catch (error) {
+    if (mine !== run) return; // stopped while the camera was starting: not an error
     stop();
     show("intro");
     showError(error);
@@ -94,6 +100,7 @@ async function start(kind) {
 }
 
 function stop() {
+  run += 1;
   if (source) source.stop();
   source = null;
   stopPacer();
@@ -166,16 +173,18 @@ function showCamera(info, kind) {
 
 async function switchCamera() {
   if (!(source instanceof Camera)) return;
+  const mine = run;
   $("switch").disabled = true;
   try {
     const info = await source.next();
+    if (mine !== run) return;
     showCamera(info, "camera");
     const paced = state.paced;
     state = freshState(paced);
     setGuide("Switched camera. Cover the lens whose preview turns evenly red.");
     announce("Switched camera.");
   } catch (error) {
-    setGuide("Could not switch camera: " + (error.message || error));
+    if (mine === run) setGuide("Could not switch camera: " + (error.message || error));
   } finally { $("switch").disabled = false; }
 }
 
@@ -192,6 +201,7 @@ async function startMotion() {
       await DeviceMotionEvent.requestPermission(); // iPhone asks once; must follow a tap
     }
   } catch { /* declined: readings go ahead without the motion check */ }
+  if (!source) return; // stopped while the question was on screen
   window.addEventListener("devicemotion", onMotion);
 }
 function stopMotion() { window.removeEventListener("devicemotion", onMotion); }
@@ -495,16 +505,20 @@ function startPacer(rate) {
 }
 function stopPacer() { if (pacer) cancelAnimationFrame(pacer); pacer = null; $("pacer").hidden = true; }
 
+/** Saved checks, or none when this browser blocks storage (some private modes). */
+function savedChecks() {
+  try { return JSON.parse(localStorage.getItem("breathlens-checks") || "[]"); } catch { return []; }
+}
 function saveCheck(r, paced) {
-  const log = JSON.parse(localStorage.getItem("breathlens-checks") || "[]");
+  const log = savedChecks();
   log.push({ when: new Date().toISOString(), guided: paced, value: Number(fmt(r.value)),
     low: r.range ? Number(fmt(r.range[0])) : null, high: r.range ? Number(fmt(r.range[1])) : null,
     channel: state.channel, torch: $("detail-torch").textContent, ua: navigator.userAgent });
-  localStorage.setItem("breathlens-checks", JSON.stringify(log));
+  try { localStorage.setItem("breathlens-checks", JSON.stringify(log)); } catch { /* storage blocked */ }
   renderChecks();
 }
 function renderChecks() {
-  const log = JSON.parse(localStorage.getItem("breathlens-checks") || "[]");
+  const log = savedChecks();
   $("checks").hidden = log.length === 0;
   if (!log.length) return;
   const inside = log.filter((c) => c.low !== null && c.low <= c.guided && c.guided <= c.high).length;
@@ -614,8 +628,11 @@ function drawHistory() {
 // ---------- wiring ----------
 async function main() {
   try { await loadModels(); } catch (error) {
-    $("intro-error").textContent = "The page could not load its model files: " + error.message; $("intro-error").hidden = false; return;
+    $("intro-error").textContent = "Part of this page did not load. Check your connection, then reload the page.";
+    $("intro-error").hidden = false; $("loading").hidden = true; return;
   }
+  $("loading").hidden = true;
+  $("example").disabled = false;
   const canCamera = Camera.supported() && window.isSecureContext;
   $("start").disabled = !canCamera;
   if (!canCamera) $("no-camera").hidden = false;
@@ -623,7 +640,8 @@ async function main() {
   $("example").addEventListener("click", () => start("example"));
   $("switch").addEventListener("click", switchCamera);
   $("stop").addEventListener("click", () => {
-    if (source) finish("Stopped. This is the last reading before you stopped.");
+    if (source) finish(state.latest ? "Stopped. This is the last reading before you stopped."
+      : "Stopped before the first reading, which takes about 70 seconds. Press Start over to try again.");
     else backToStart();
   });
   $("again").addEventListener("click", backToStart);
@@ -636,7 +654,8 @@ async function main() {
   });
   // Leaving the page turns the camera off, but the reading so far stays on screen.
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden && source instanceof Camera) finish("Stopped because the page went to the background. This is the last reading before that.");
+    if (document.hidden && source instanceof Camera) finish("Stopped because the page went to the background. " +
+      (state.latest ? "This is the last reading before that." : "There was no reading yet. Press Start over to try again."));
   });
   if (DESKTOP) showHandoff();
   renderChecks();
