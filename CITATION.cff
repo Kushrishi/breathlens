@@ -14,4 +14,4 @@ keywords:
   - reproducible software
 abstract: "Open software that estimates breathing rate from a pulse oximeter (PPG) signal, shows which signal features each reading came from, and gives each reading a 90% range."
 repository-code: "https://github.com/Kushrishi/breathlens"
-url: "https://kushrishi.com"
+url: "https://kushrishi.com/research/breathlens"
