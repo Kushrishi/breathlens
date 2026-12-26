@@ -10,9 +10,9 @@ Breathing changes a fingertip pulse signal (PPG) in three ways. BreathLens estim
 
 [Try it](https://kushrishi.com/examples/breathlens/) · [Write-up](https://kushrishi.com/research/breathlens) · [Benchmark](docs/benchmark.md) · [How far to trust this](trust/README.md)
 
-![Eight minutes of a fingertip pulse recording and the 90% breathing-rate range each minute against the reference; minute 2 is missed.](docs/assets/overview.png)
+![A glowing fingertip pulse trace across 46 seconds, with a dotted slow wave from breathing in the clean first part and an orange bracket under the disturbed rest of the minute, where the breathing-rate range missed.](docs/assets/overview.png)
 
-*First BIDMC recording (PhysioNet, ODC-BY 1.0); used in development, so not a test.*
+*46 seconds of the first BIDMC recording (PhysioNet, ODC-BY 1.0): the worked example, not a test.*
 
 ## Try it
 
