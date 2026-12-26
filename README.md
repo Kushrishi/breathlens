@@ -46,9 +46,9 @@ Open `index.html` in the output folder. With `--estimator hybrid` each minute al
 
 Open the [example](https://kushrishi.com/examples/breathlens/modulation-lab.html) (or [examples/Modulation_Lab.html](examples/Modulation_Lab.html) from a download, which works offline). Select **Next exception** to jump to the minute ending at 04:00: two signals say 20 breaths/min and one says 40, so the agreement estimate is held back. Click a trace to compare all three at one instant, add a note and **Export investigation**.
 
-## Result
+## Results
 
-On three public datasets with an independent breathing reference, the hybrid estimator's median error per recording on 64-second windows was:
+Median error per recording on 64-second windows, against an independent breathing reference:
 
 | Dataset | Recordings | Median error (breaths/min) | Role |
 | --- | ---: | ---: | --- |
@@ -56,18 +56,23 @@ On three public datasets with an independent breathing reference, the hybrid est
 | BIDMC | 53 | 1.83 | Seen before the method was fixed |
 | VitalDB (surgical) | 35 | 1.88 | Held out, opened after the method was fixed |
 
-It gave an estimate in every window. For context, Pimentel et al. (IEEE TBME 2017) report 1.9 and 2.7 breaths/min on CapnoBase and BIDMC for their own autoregressive method with a quality index. They processed the reference differently, so this is a rough comparison, not a head-to-head one. On BIDMC the hybrid was not better than BreathLens's default estimator, and on CapnoBase it tied a reimplementation of Pimentel et al.'s autoregressive method (0.51 each), so it does not beat that method there. Against published networks trained on BIDMC, the hybrid ranks last of six, and BreathLens's own network, never trained on BIDMC, ranks first by mean per-patient error (1.23 against 1.66 breaths/min for RRWaveNet), with limits listed in the [benchmark](docs/benchmark.md).
+How often the 90% range held the reference rate, against a target of 85% set before each test:
 
-In the form cleared pulse oximeters state accuracy, the held-out root-mean-square error was 2.74 breaths/min (95% interval 2.22 to 3.31), with a mean error of −0.25. A cleared hospital device states 3 and 1, so meeting that figure is not yet shown ([details](docs/benchmark.md#against-a-cleared-devices-accuracy-figures)).
+| Held-out test | Range held | Target met |
+| --- | ---: | --- |
+| 93 surgical patients, mostly ventilated | 87.2% | Yes |
+| 149 cases under general anaesthesia (assumed ventilated) | 88.7% | Yes |
+| 292 cases (279 patients) breathing on their own | 73.3% | No |
+| 67 adults at rest, range rebuilt around the neural network | 87.6% | Yes |
+| 194 ICU adults, same rebuilt range | 79.8% | No |
+| Wrist signals in daily life (PPG-DaLiA), a separate wrist range | 59.9% | No |
 
-Paired comparisons, all methods, and limits: [docs/benchmark.md](docs/benchmark.md). This is a research benchmark, not a clinical validation.
+- The range is not reliable for spontaneous breathing yet. The package ships the first version of the range, not the rebuilt one.
+- The neural network under-reports fast breathing: its median error is 8 to 12 breaths/min too low at 21 or more, on development data.
+- Only readings with a consistent reference were scored, 25% to 99% of windows depending on the dataset, so these figures describe the clearer readings.
+- Against published networks trained on BIDMC, the hybrid method ranks last of six and BreathLens's own network ranks first, with limits.
 
-### Learned components, tested on 93 new patients
-
-Two learned parts were tested once, on 93 VitalDB surgical patients that no model had seen. The protocol was committed before the data was downloaded ([details](docs/learned.md)).
-
-- Every hybrid reading gets a 90% range from a small tree model that reads 30 signal-quality measures of each minute. The ranges contained the reference 87.2% of the time (95% interval 82.6 to 91.2) and were narrower on average than a fixed-width range (±3.3 against ±5.8 breaths/min), which covered more often (90.6%). After the test, the learned 95% range covered more often than the fixed 90% range (94.8% against 90.6%) and was still about a fifth narrower (±4.5 against ±5.8). On a second test of 292 cases (279 patients) breathing on their own they held only 73.3% of the time. That failed the pre-set target of 85%, so the range is not reliable for spontaneous breathing yet. A new range centred on the neural network's estimate ([range v3](benchmark/learned/PROTOCOL_RANGE_V3.md)) then passed all its pre-set tests on 67 adults at rest from an open dataset BreathLens had not used before (Auricle): it held 87.6% of the time (83.6 to 90.9), a little under its 90% target, with ranges less than half as wide as range v2. That is an interim test with an automatic belt reference; the main test, on MIMIC-III-Ext-PPG, is still to come, and the package still ships range v1. On 194 ICU adults from another open set (MIMIC PERform) it held only 79.8% of the time (75.1 to 83.9), failing the same 85% target, though the network again beat the hybrid ([details](docs/learned.md)). On wrist PPG from 15 people in WESAD, which it had never seen, the range held (91.8%) but was wide, and the network ranked 5th of 8 against published networks that were trained on WESAD ([details](docs/learned.md)). A narrower wrist range built on WESAD then failed its one fresh test on PPG-DaLiA (59.9% against the 85% target), and on that daily-life data the network ranked 7th of 8. The half of readings it trusted most had half the error of those picked by the old agreement rule (0.68 against 1.47 breaths/min). It does not carry over to simulated phone-camera signals. Only readings with a consistent reference were scored: 93% to 99% of one-minute windows in ventilated surgical patients, but 25% to 58% in every other set (VitalDB breathing on their own 51%, Auricle 25%, PERform AF 58%, PERform adults 56%, MIMIC-IV 47%), so coverage figures describe the clearer readings.
-- A small convolutional network estimates the rate from the three breathing signals directly. Its accuracy depends on how the patient breathes. Median per-patient error, network against hybrid: 0.18 against 1.28 for 149 cases under general anaesthesia (assumed ventilated; ventilation is not recorded) and 1.65 against 2.76 for 292 cases (279 patients) breathing on their own (second held-out test). It was more accurate for 143 of 149 and 216 of 292 cases. The first test's 0.19 against 1.60 (93 patients) was mostly ventilated patients. At abnormal rates the network's estimate is pulled toward normal (median error −8 to −12 breaths/min at 21 or more on development data), so it under-reports fast breathing ([details](docs/learned.md#limits)).
+Every result, including the other wrist test: [docs/results.md](docs/results.md). Methods and paired comparisons: [docs/benchmark.md](docs/benchmark.md) and [docs/learned.md](docs/learned.md). This is a research benchmark, not a clinical validation.
 
 ## How it works
 
@@ -89,13 +94,13 @@ The counting method is checked against RRest's own code: run in GNU Octave on 23
 | `benchmark/learned/` | Training, protocol and tests for the learned range and the neural network |
 | `tests/` | Unit tests and the RRest cross-check fixtures |
 | `tools/` | Browser and release checks |
-| `docs/` | Benchmark report and input format |
+| `docs/` | Results, benchmark report and input format |
 
 ## How I work
 
 I set the question for each project, fix the test plan and the held-out data in the repository before the main results are run, and decide what the results show, including when a method fails. AI tools were used to assist with software development and technical implementation, including code generation, debugging and refinement. I decide which changes are kept, and I am responsible for every result. Reporting each measurement with its uncertainty is a habit from my training in geomatics.
 
-## Reproduce, cite and license
+## Cite and license
 
 Run `python -m unittest discover -s tests -v` after installing. The benchmark is reproducible with the scripts in [benchmark/](benchmark/README.md). Browser and release checks are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
