@@ -519,7 +519,7 @@
       },
       "limits": [
         "Experimental: range v6 is not in the package, which ships range v1",
-        "About ±15 breaths/min wide, wider than any NEWS2 band, so it shows coverage, not a range narrow enough to act on",
+        "At about ±15 breaths/min (mean half-width) it is wider than any NEWS2 band, so it shows coverage, not a range narrow enough to act on",
         "Calibrated partly on MIMIC PERform recordings from the same hospital; patient overlap with this set cannot be excluded",
         "Breathing mode is not recorded; the ventilated-mode range applied to all windows covered only 50.3%, which is not a test on ventilated patients",
         "The 123-patient first run (89.0%) is a partial result, not this test",
