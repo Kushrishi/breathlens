@@ -10,9 +10,9 @@ Breathing changes a fingertip pulse signal (PPG) in three ways. BreathLens estim
 
 [Try it](https://kushrishi.com/examples/breathlens/) · [Write-up](https://kushrishi.com/research/breathlens) · [Benchmark](docs/benchmark.md) · [How far to trust this](trust/README.md)
 
-![Eight minutes of a real fingertip pulse recording, then for each minute the breathing rate BreathLens gave with its 90% range and the reference rate counted by two people. The reference was inside the range in 7 of 8 minutes; in minute 2 the estimate was 12 breaths per minute against a reference of 22, outside the range.](docs/assets/overview.png)
+![Eight minutes of a fingertip pulse recording and the 90% breathing-rate range each minute against the reference; minute 2 is missed.](docs/assets/overview.png)
 
-*The first BIDMC recording (PhysioNet, ODC-BY 1.0), run through the range the package ships: the 90% range and estimate each minute against the reference rate; minute 2 is missed. BIDMC was used while building the method, so this shows how to read the output, not a test.*
+*First BIDMC recording (PhysioNet, ODC-BY 1.0); used in development, so not a test.*
 
 ## Try it
 
