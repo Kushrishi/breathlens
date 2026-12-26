@@ -10,9 +10,9 @@ Breathing changes a fingertip pulse signal (PPG) in three ways. BreathLens estim
 
 [Try it](https://kushrishi.com/examples/breathlens/) · [Write-up](https://kushrishi.com/research/breathlens) · [Benchmark](docs/benchmark.md) · [How far to trust this](trust/README.md)
 
-![Dot chart of five held-out results. The learned 90% range held the reference rate 87.2% of the time in the first test (93 patients, mostly ventilated) and 88.7% in a second test of 149 cases under general anaesthesia (assumed ventilated), both above a dashed 85% target. For 292 cases (279 patients) breathing on their own it held 73.3%, below the target. A fixed-width range, 1.5 to 1.8 times as wide, held 90.6%, 91.5% and 81.2%. A fourth row shows the range rebuilt around the neural network on 67 adults at rest from a new dataset: it held 87.6%, above the target, where a wider fixed range held 79.0%. A fifth row shows an experimental range on 171 new ICU recordings breathing on their own: it held 89.9%, but at ±15 breaths/min; no fixed range was scored there.](docs/assets/overview.png)
+![Eight minutes of a real fingertip pulse recording, then for each minute the breathing rate BreathLens gave with its 90% range and the reference rate counted by two people. The reference was inside the range in 7 of 8 minutes; in minute 2 the estimate was 12 breaths per minute against a reference of 22, outside the range.](docs/assets/overview.png)
 
-*Share of readings whose 90% range held the reference rate, in unseen patients.*
+*The first BIDMC recording (PhysioNet, ODC-BY 1.0), run through the range the package ships: the 90% range and estimate each minute against the reference rate; minute 2 is missed. BIDMC was used while building the method, so this shows how to read the output, not a test.*
 
 ## Try it
 
@@ -47,6 +47,10 @@ Open `index.html` in the output folder. With `--estimator hybrid` each minute al
 Open the [example](https://kushrishi.com/examples/breathlens/modulation-lab.html) (or [examples/Modulation_Lab.html](examples/Modulation_Lab.html) from a download, which works offline). Select **Next exception** to jump to the minute ending at 04:00: two signals say 20 breaths/min and one says 40, so the agreement estimate is held back. Click a trace to compare all three at one instant, add a note and **Export investigation**.
 
 ## Results
+
+![Dot chart of five held-out results. The learned 90% range held the reference rate 87.2% of the time in the first test (93 patients, mostly ventilated) and 88.7% in a second test of 149 cases under general anaesthesia (assumed ventilated), both above a dashed 85% target. For 292 cases (279 patients) breathing on their own it held 73.3%, below the target. A fixed-width range, 1.5 to 1.8 times as wide, held 90.6%, 91.5% and 81.2%. A fourth row shows the range rebuilt around the neural network on 67 adults at rest from a new dataset: it held 87.6%, above the target, where a wider fixed range held 79.0%. A fifth row shows an experimental range on 171 new ICU recordings breathing on their own: it held 89.9%, but at ±15 breaths/min; no fixed range was scored there.](docs/assets/result-chart.png)
+
+*Share of readings whose 90% range held the reference rate, in unseen patients.*
 
 Median error per recording on 64-second windows, against an independent breathing reference:
 
