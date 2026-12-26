@@ -10,7 +10,7 @@ Breathing changes a fingertip pulse signal (PPG) in three ways. BreathLens estim
 
 [Try it](https://kushrishi.com/examples/breathlens/) · [Write-up](https://kushrishi.com/research/breathlens) · [Benchmark](docs/benchmark.md) · [How far to trust this](trust/README.md)
 
-![Dot chart of four held-out tests. The learned 90% range held the reference rate 87.2% of the time in the first test (93 patients, mostly ventilated) and 88.7% in a second test of 149 cases under general anaesthesia (assumed ventilated), both above a dashed 85% target. For 292 cases (279 patients) breathing on their own it held 73.3%, below the target. A fixed-width range, 1.5 to 1.8 times as wide, held 90.6%, 91.5% and 81.2%. A fourth row shows the range rebuilt around the neural network on 67 adults at rest from a new dataset: it held 87.6%, above the target, where a wider fixed range held 79.0%.](docs/assets/overview.png)
+![Dot chart of five held-out results. The learned 90% range held the reference rate 87.2% of the time in the first test (93 patients, mostly ventilated) and 88.7% in a second test of 149 cases under general anaesthesia (assumed ventilated), both above a dashed 85% target. For 292 cases (279 patients) breathing on their own it held 73.3%, below the target. A fixed-width range, 1.5 to 1.8 times as wide, held 90.6%, 91.5% and 81.2%. A fourth row shows the range rebuilt around the neural network on 67 adults at rest from a new dataset: it held 87.6%, above the target, where a wider fixed range held 79.0%. A fifth row shows an experimental range on 171 new ICU recordings breathing on their own: it held 89.9%, but at ±15 breaths/min; no fixed range was scored there.](docs/assets/overview.png)
 
 *Share of readings whose 90% range held the reference rate, in unseen patients.*
 
@@ -65,9 +65,10 @@ How often the 90% range held the reference rate, against a target of 85% set bef
 | 292 cases (279 patients) breathing on their own | 73.3% | No |
 | 67 adults at rest, range rebuilt around the neural network | 87.6% | Yes |
 | 194 ICU adults, same rebuilt range | 79.8% | No |
+| 171 ICU adults, a wider experimental range (±15 breaths/min) | 89.9% | Yes |
 | Wrist signals in daily life (PPG-DaLiA), a separate wrist range | 59.9% | No |
 
-- The range is not reliable for spontaneous breathing yet. The package ships the first version of the range, not the rebuilt one.
+- The range is not reliable for spontaneous breathing yet. The package ships the first version of the range, not the rebuilt or experimental ones.
 - The neural network under-reports fast breathing: its median error is 8 to 12 breaths/min too low at 21 or more, on development data.
 - Only readings with a consistent reference were scored, 25% to 99% of windows depending on the dataset, so these figures describe the clearer readings.
 - Against published networks trained on BIDMC, the hybrid method ranks last of six and BreathLens's own network ranks first, with limits.
