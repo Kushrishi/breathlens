@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BreathLens: breathing rate from your fingertip</title>
 <meta name="description" content="Hold a fingertip over your phone's camera for about a minute to estimate your breathing rate. A research test, not for medical use. Runs on your phone; no video leaves it.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -26,7 +27,7 @@ h2{font:600 32px/1.12 D;letter-spacing:-.024em;margin:0;text-wrap:balance}h3{fon
 p{margin:0;text-wrap:pretty}a{color:var(--or);text-underline-offset:3px}
 .lede{font:400 24px/1.36 D;letter-spacing:-.012em;color:var(--mut);max-width:620px;margin:16px auto 0;text-align:center;text-wrap:balance}
 .note{color:var(--mut);font-size:15px;line-height:1.5}.limit{max-width:640px;margin:24px auto 0;text-align:center;font-size:15px;line-height:1.5;color:var(--mut);text-wrap:balance}.limit strong{color:var(--ink);font-weight:500}
-.obj{display:block;width:min(640px,100%);margin:8px auto 0}
+.obj{display:block;width:min(640px,100%);height:auto;margin:8px auto 0}
 button,a.button,.btn{font:500 17px/1.2 T;border:0;border-radius:999px;background:var(--btn);color:var(--btnt);min-height:50px;padding:14px 28px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:opacity .32s cubic-bezier(.4,0,.6,1)}
 button:hover,a.button:hover{opacity:.85}button.secondary,a.button.secondary{background:var(--soft);color:var(--ink)}button.link{background:none;color:var(--or);padding:8px;min-height:44px}button:disabled{opacity:.38;cursor:default}
 :focus-visible{outline:3px solid var(--orf);outline-offset:3px}h2:focus{outline:0}
