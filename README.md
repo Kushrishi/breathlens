@@ -32,7 +32,7 @@ breathlens-modulation ppg web/example-bidmc_01.csv --fs 125 --column PLETH --est
 
 Open `index.html` in the output folder. With `--estimator hybrid` each minute also gets its learned 90% range and the neural network's estimate. The second command runs on the BIDMC hospital recording included in the repository. `ppg` takes any CSV with a header row, the sampling rate and the PPG column name, and warns about minutes without a clear pulse. To start from signals you already extracted, use `breathlens-modulation inspect channels.csv --out review` ([format](docs/input-format.md)).
 
-![The lab at the fourth minute: three breathing signals, their rates and the held-back agreement estimate](docs/modulation-lab.png)
+![The report at the fourth minute: three breathing signals, the rate from each, and the strict estimate withheld](docs/modulation-lab.png)
 
 ### With your phone's camera
 
@@ -44,7 +44,7 @@ Open `index.html` in the output folder. With `--estimator hybrid` each minute al
 
 ### The lab on a worked example
 
-Open the [example](https://kushrishi.com/examples/breathlens/modulation-lab.html) (or [examples/Modulation_Lab.html](examples/Modulation_Lab.html) from a download, which works offline). Select **Next exception** to jump to the minute ending at 04:00: two signals say 20 breaths/min and one says 40, so the agreement estimate is held back. Click a trace to compare all three at one instant, add a note and **Export investigation**.
+Open the [example](https://kushrishi.com/examples/breathlens/modulation-lab.html) (or [examples/Modulation_Lab.html](examples/Modulation_Lab.html) from a download, which works offline). Select **Next minute to check** to jump to the minute ending at 04:00: two signals say 20 breaths/min and one says 40, so the strict estimate (the agreement estimate in the code and docs) is withheld. Click a trace to compare all three at one instant, add a note and select **Save this minute**.
 
 ## Results
 

@@ -2,6 +2,7 @@
 """Build self-contained research views from three modulation traces on a 4 Hz clock,
 supplied directly or derived from a raw PPG."""
 import argparse
+import base64
 import csv
 import io
 from hashlib import sha256
@@ -201,12 +202,19 @@ ESTIMATORS={'count-advanced':estimates,'plateau':plateau.estimates_plateau,'hybr
 ESTIMATOR_NAMES={'plateau':plateau.NAME,'hybrid':spectral.NAME}
 
 
+FONTS={400:'inter-regular.woff2',600:'interdisplay-semibold.woff2'}
+
+
 def render(record):
     assets=files('breathlens_modulation')/'assets'
     text=lambda n:(assets/n).read_text(encoding='utf-8')
+    # The page works offline as one file, so it carries its two fonts.
+    fonts='/* Inter, copyright The Inter Project Authors, SIL Open Font License 1.1 */'+''.join(
+        f'@font-face{{font-family:Inter;font-weight:{weight};src:url(data:font/woff2;base64,'
+        f'{base64.b64encode((assets/name).read_bytes()).decode()}) format("woff2")}}' for weight,name in FONTS.items())
     payload=json.dumps(record,ensure_ascii=True,allow_nan=False,separators=(',',':'))
     payload=payload.replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
-    return text('lab.html').replace('STYLE_SLOT',text('overview.css')+text('lab.css')).replace(
+    return text('lab.html').replace('FONT_SLOT',fonts).replace('STYLE_SLOT',text('overview.css')+text('lab.css')).replace(
         'PROGRAM_SLOT',text('overview.js')+text('lab.js')).replace('PAYLOAD_SLOT',payload)
 
 

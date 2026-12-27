@@ -50,6 +50,7 @@ def main(dist):
         if "Likely range" not in head or "Neural network" not in head:
             failures.append(f"learned columns missing from the default view: {head}")
         page.frame_locator("#lab").locator("body").wait_for()
+        page.click("#inputs-title")  # opens the "Use your own recording" section
         page.set_input_files("#file", files=[{"name": "bad.csv", "mimeType": "text/csv", "buffer": b"time,ppg\n0,1\n0.01,2\n"}])
         page.fill("#fs", "100")
         page.click("#run")

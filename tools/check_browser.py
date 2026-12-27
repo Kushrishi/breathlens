@@ -69,9 +69,9 @@ def exercise(example, browser_path=None, output=None, baseline=False):
             page.screenshot(path=str(output / "clock-workflow.png"))
             page.locator("#map").screenshot(path=str(output / "overview.png"))
         if baseline:
-            assert segments == 1 and label == "05:01 interval endpoint"
+            assert segments == 1 and label == "05:01 end of minute"
         else:
-            assert segments == 2 and label == "05:00.5 interval endpoint"
+            assert segments == 2 and label == "05:00.5 end of minute"
             assert no_other_exception and page.locator(".map-gaps").inner_text() == "1 recording gap"
             page.locator("#time").focus()
             page.keyboard.press("End")
@@ -85,7 +85,7 @@ def exercise(example, browser_path=None, output=None, baseline=False):
             assert recovered["recording"]["intervals"] == [item["intervals"][-1]]
             assert recovered["originDigest"] == wrapper["sha256"]
             page.locator("#file").set_input_files(case)
-            page.wait_for_function("document.querySelector('#metadata').textContent.startsWith('1 complete interval ·')")
+            page.wait_for_function("document.querySelector('#metadata').textContent.includes(' · 1 full minute ·')")
             assert page.locator("#time").input_value() == "239"
             assert page.locator("#note").input_value() == recovered["note"]
             assert page.locator(".map-gaps").is_hidden()
