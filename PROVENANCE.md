@@ -29,11 +29,15 @@ BreathLens 0.2.0rc1 is a research prerelease. It is self-contained.
 | BIDMC 1.0.0 (PhysioNet) | ODC-BY 1.0 |
 | VitalDB 1.0.0 (PhysioNet) | CC BY 4.0 |
 | Auricle 1.0.1 (PhysioNet) | ODC-BY 1.0 |
-| MIMIC PERform ([doi:10.5281/zenodo.6807403](https://doi.org/10.5281/zenodo.6807403), [doi:10.5281/zenodo.6950488](https://doi.org/10.5281/zenodo.6950488)) | ODbL 1.0 |
-| MIMIC-III Waveform Database Matched Subset (PhysioNet, [doi:10.13026/c2294b](https://doi.org/10.13026/c2294b)) | ODbL 1.0 |
-| MIMIC-IV Waveform Database 0.1.0 (PhysioNet, [doi:10.13026/a2mw-f949](https://doi.org/10.13026/a2mw-f949)) | ODbL 1.0 |
+| MIMIC PERform ([doi:10.5281/zenodo.6807403](https://doi.org/10.5281/zenodo.6807403), [doi:10.5281/zenodo.6950488](https://doi.org/10.5281/zenodo.6950488)) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| MIMIC-III Waveform Database Matched Subset (PhysioNet, [doi:10.13026/c2294b](https://doi.org/10.13026/c2294b)) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| MIMIC-IV Waveform Database 0.1.0 (PhysioNet, [doi:10.13026/a2mw-f949](https://doi.org/10.13026/a2mw-f949)) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | WESAD (Schmidt et al. 2018, [doi:10.1145/3242969.3242985](https://doi.org/10.1145/3242969.3242985)) | Scientific, non-commercial use, with citation |
 | PPG-DaLiA (Reiss et al. 2019, [doi:10.3390/s19143079](https://doi.org/10.3390/s19143079)) | CC BY 4.0 |
+
+The MIMIC PERform sets are extracted from the MIMIC-III Waveform Database. The AF set's rhythm labels come from Bashar's annotations ([doi:10.6084/m9.figshare.12149091](https://doi.org/10.6084/m9.figshare.12149091.v1), CC BY 4.0).
+
+**Correction, 27 December 2026.** `benchmark/learned/PROTOCOL_PERFORM.md` and `perform_test.py` say that MIMIC PERform (Zenodo 6950488) is under CC BY 4.0. That is wrong: both Zenodo records, and the licence file inside the downloads checked, say ODbL 1.0. The protocol is a dated record, so it stays as it was. No result changes.
 
 `benchmark/results/learned/range_wrist_spontaneous.json` is a range model fitted to WESAD. It failed its test and the package doesn't use it. Because WESAD is for non-commercial use, that file is not offered under the GPL and is left out of release archives. It stays in the repository as the record of the test.
 
