@@ -10,9 +10,9 @@ Breathing changes a fingertip pulse signal (PPG) in three ways. BreathLens estim
 
 [Try it](https://kushrishi.com/examples/breathlens/) · [Write-up](https://kushrishi.com/research/breathlens) · [Benchmark](docs/benchmark.md) · [How far to trust this](trust/README.md)
 
-![A glowing fingertip pulse trace across 46 seconds, teal and clean at first, with a dotted slow wave from breathing, then orange where the signal is disturbed and the breathing-rate reading failed.](docs/assets/overview.png)
+![A drawing of a fingertip pulse sensor: a white clip with a cable.](docs/assets/overview.png)
 
-*46 seconds of the first BIDMC recording (PhysioNet, ODC-BY 1.0): the worked example, not a test.*
+*A drawing of a typical fingertip sensor, not one I made.*
 
 ## Try it
 
@@ -48,9 +48,9 @@ Open the [example](https://kushrishi.com/examples/breathlens/modulation-lab.html
 
 ## Results
 
-![Dot chart of five held-out results. The learned 90% range held the reference rate 87.2% of the time in the first test (93 patients, mostly ventilated) and 88.7% in a second test of 149 cases under general anaesthesia (assumed ventilated), both above a dashed 85% target. For 292 cases (279 patients) breathing on their own it held 73.3%, below the target. A fixed-width range, 1.5 to 1.8 times as wide, held 90.6%, 91.5% and 81.2%. A fourth row shows the range rebuilt around the neural network on 67 adults at rest from a new dataset: it held 87.6%, above the target, where a wider fixed range held 79.0%. A fifth row shows an experimental range on 171 new ICU recordings breathing on their own: it held 89.9%, but at ±15 breaths/min; no fixed range was scored there.](docs/assets/result-chart.png)
+![Dot chart of seven held-out tests against a dashed 85% target. Four met it: 87.2% and 88.7% under anaesthesia, 87.6% at rest with a rebuilt range, and 89.9% in intensive care with a wider range of ±15 breaths a minute. Three missed it, in orange: 73.3% breathing on their own, 79.8% in intensive care with the rebuilt range, and 59.9% on the wrist in daily life. Lines show 95% intervals.](docs/assets/result-chart.png)
 
-*Share of readings whose 90% range held the reference rate, in unseen patients.*
+*How often the 90% range held the reference rate, in unseen patients. Lines: 95% intervals. Orange: missed the target.*
 
 Median error per recording on 64-second windows, against an independent breathing reference:
 
@@ -72,6 +72,7 @@ How often the 90% range held the reference rate, against a target of 85% set bef
 | 171 ICU adults, a wider experimental range (±15 breaths/min) | 89.9% | Yes |
 | Wrist signals in daily life (PPG-DaLiA), a separate wrist range | 59.9% | No |
 
+- A fixed-width range, 1.5 to 1.8 times as wide, held the reference rate more often in the first three tests: 90.6%, 91.5% and 81.2%.
 - The range is not reliable for spontaneous breathing yet. The package ships the first version of the range, not the rebuilt or experimental ones.
 - The neural network under-reports fast breathing: its median error is 8 to 12 breaths/min too low at 21 or more, on development data.
 - Only readings with a consistent reference were scored, 25% to 99% of windows depending on the dataset, so these figures describe the clearer readings.
