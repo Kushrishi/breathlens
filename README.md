@@ -96,7 +96,7 @@ The counting method is checked against RRest's own code: run in GNU Octave on 23
 | `src/breathlens_modulation/` | Pulse detection, rate estimators and the command-line tool |
 | `examples/` | The offline browser lab and a small test recording |
 | `benchmark/` | Dataset loaders, the benchmark protocol and saved results (data not redistributed) |
-| `benchmark/learned/` | Training, protocol and tests for the learned range and the neural network |
+| `benchmark/learned/` | Plans, training and tests for the learned range and the network ([list](benchmark/learned/README.md)) |
 | `tests/` | Unit tests and the RRest cross-check fixtures |
 | `tools/` | Browser and release checks |
 | `docs/` | Results, benchmark report and input format |
