@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the software and acknowledge RRest."
-title: "BreathLens"
+title: "BreathLens: breathing rate from a fingertip pulse signal, with a range for each reading"
 type: software
 authors:
   - family-names: Rishi
