@@ -21,7 +21,7 @@ const BreathLensOverview = (() => {
       return {
         issue: true,
         label: "Output unavailable",
-        text: held.join(" and ") + " supplied no rate for this endpoint.",
+        text: held.join(" and ") + " gave no rate for this minute.",
       };
     if (finite(row.ref)) {
       const deltas = values.map((v) => v - row.ref),
@@ -81,7 +81,7 @@ const BreathLensOverview = (() => {
   function create(root, jump) {
     const uid = "recording-endpoint-plot";
     root.innerHTML =
-      '<div class="map-heading"><h2>Recording overview</h2><button type="button" class="next-issue">Next exception →</button></div><div class="map-key"><span class="key-a"></span><span class="key-b"></span><span class="key-r">Reference</span><small class="map-gaps" hidden></small><small class="map-unit">breaths/min</small></div><svg class="map-plot" viewBox="0 0 640 66" preserveAspectRatio="none" role="img" aria-label="Respiratory rates at interval endpoints"></svg><div class="map-clock"><span></span><label>Interval endpoint <input type="range" min="1" step="1"></label><span></span></div>';
+      '<div class="map-heading"><h2>Breathing rate through the recording</h2><button type="button" class="next-issue">Next minute to check</button></div><div class="map-key"><span class="key-a"></span><span class="key-b"></span><span class="key-r">Reference</span><small class="map-gaps" hidden></small><small class="map-unit">breaths/min</small></div><svg class="map-plot" viewBox="0 0 640 66" preserveAspectRatio="none" role="img" aria-label="Breathing rate for each minute"></svg><div class="map-clock"><span></span><label>Minute <input type="range" min="1" step="1"></label><span></span></div>';
     const svg = root.querySelector("svg"),
       slider = root.querySelector("input"),
       jumpIssue = root.querySelector("button");
@@ -123,7 +123,7 @@ const BreathLensOverview = (() => {
         high += 1;
       }
       const width = Math.max(180, svg.clientWidth);
-      // Gutter wide enough for the longer tick label (11 px monospace is about 6.7 px a character).
+      // Gutter wide enough for the longer tick label (11 px digits are at most about 6.7 px each).
       const tickEnd = Math.max(30, 4 + 6.7 * Math.max(rate(low).length, rate(high).length)),
         plotLeft = tickEnd + 6;
       svg.setAttribute("viewBox", "0 0 " + width + " 66");
@@ -204,7 +204,7 @@ const BreathLensOverview = (() => {
       jumpIssue.disabled = !issues.length || (issues.length === 1 && issues[0] === index);
       slider.setAttribute(
         "aria-valuetext",
-        clock(rows[index].end) + " interval endpoint",
+        clock(rows[index].end) + " end of minute",
       );
       marker?.setAttribute("x1", xFor(rows[index].end));
       marker?.setAttribute("x2", xFor(rows[index].end));

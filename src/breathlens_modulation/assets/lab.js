@@ -3,9 +3,31 @@
 const byId = (id) => document.getElementById(id);
 const finite = Number.isFinite;
 const HYBRID = "hybrid-median6-v1";
-let names = ["Three-channel median", "Agreement mean"];
-const channels = ["Pulse floor", "Pulse amplitude", "Pulse interval"];
-const tones = ["#89e5c4", "#f1bd88", "#bccaf9"];
+const names = ["Main estimate", "Strict estimate"];
+const channels = ["Baseline", "Pulse height", "Beat timing"];
+const SECOND = ", second method";
+// The method's own name for each plain label, shown small beneath it.
+function technical(name) {
+  const hybrid = record.source.estimator === HYBRID;
+  return {
+    [names[0]]: hybrid ? "six-rate median" : "three-channel median",
+    [names[1]]: hybrid ? "agreement median" : "agreement mean",
+    [channels[0]]: "pulse floor",
+    [channels[1]]: "pulse amplitude",
+    [channels[2]]: "pulse interval",
+  }[name] || (name.endsWith(SECOND) ? "autoregressive spectrum" : "");
+}
+function label(node, name) {
+  node.textContent = name;
+  const small = document.createElement("small");
+  small.textContent = technical(name);
+  if (small.textContent) node.append(small);
+}
+const ORIGINS = {
+  "Generated analytic modulation": "Example signals made by a program",
+  "Channels derived from raw PPG": "Signals taken from a pulse recording",
+  "Imported modulation channels": "Breathing signals from a file",
+};
 const number = BreathLensOverview.rate;
 const timeLabel = BreathLensOverview.clock;
 const overview = BreathLensOverview.create(byId("map"), selectInterval);
@@ -129,22 +151,20 @@ async function openEnvelope(wrapper, version) {
   sourceDigest = excerpt ? item.originDigest : recordDigest;
   notes = new Map(excerpt ? [[0, item.note]] : []);
   const hybrid = data.source.estimator === HYBRID;
-  names = hybrid
-    ? ["Six-rate median", "Agreement median"]
-    : ["Three-channel median", "Agreement mean"];
   byId("origin").textContent =
-    data.source.type +
+    (ORIGINS[data.source.type] || data.source.type) +
     (data.source.estimator === "count-advanced-plateau-merge-v1"
       ? " · plateau-merging estimator (not RRest)"
       : hybrid
-        ? " · hybrid: RRest's Count Advanced plus AR spectra"
+        ? " · method: RRest's Count Advanced plus AR spectra (hybrid)"
         : "");
-  byId("name").textContent = data.name;
   byId("metadata").textContent =
+    data.name +
+    " · " +
     data.intervals.length +
-    " complete interval" +
+    " full minute" +
     (data.intervals.length === 1 ? "" : "s") +
-    " · 4 Hz · three modulation channels";
+    " · three breathing signals, 4 samples a second (4 Hz)";
   overview.setData(data.intervals.map(asRow), names);
   selectInterval(0, excerpt ? item.cursor : 120);
   byId("error").hidden = true;
@@ -204,7 +224,7 @@ function drawTrace(ch) {
   }
   ch.marker = svgNode("line", { class: "position", y1: 0, y2: 57 });
   ch.svg.append(
-    svgNode("path", { d: parts.join(" "), stroke: ch.color }),
+    svgNode("path", { d: parts.join(" ") }),
     ch.marker,
   );
 }
@@ -241,22 +261,22 @@ function selectInterval(index, position = 120) {
       number(Math.min(...values)) +
       "–" +
       number(Math.max(...values)) +
-      "/min. Their sample SD is " +
+      "/min. Their spread (standard deviation) is " +
       number(sd) +
       "/min. The " +
       names[1].toLowerCase() +
-      " withholds above 4/min.";
+      " is withheld above 4/min.";
   }
   if (c.range) {
     const half = (c.range.high - c.range.low) / 2;
     explanation +=
-      " Learned check: likely " +
+      " Likely range: " +
       number(c.range.low) +
       "–" +
       number(c.range.high) +
       "/min (" +
       Math.round(c.range.level * 100) +
-      "% range)" +
+      "%)" +
       (half > 3 ? ", wide, so check this minute." : ".");
   }
   byId("verdict").textContent = explanation;
@@ -271,12 +291,12 @@ function selectInterval(index, position = 120) {
     // without a reference does not read as one that failed a check.
     ...(record.intervals.some((r) => finite(r.ref)) ? [["Reference", c.ref]] : []),
     ...channels.map((n, i) => [n, c.rates[i]]),
-    ...(c.spectral || []).map((v, i) => [channels[i] + " (AR spectrum)", v]),
+    ...(c.spectral || []).map((v, i) => [channels[i] + SECOND, v]),
   ]) {
     const row = document.createElement("div"),
-      label = document.createElement("dt"),
+      term = document.createElement("dt"),
       v = document.createElement("dd");
-    label.textContent = name;
+    label(term, name);
     v.textContent =
       val && typeof val === "object"
         ? number(val.low) + "–" + number(val.high) + " /min"
@@ -285,7 +305,8 @@ function selectInterval(index, position = 120) {
           : name === "Reference"
             ? "Excluded"
             : "Withheld";
-    row.append(label, v);
+    if (v.textContent === "Withheld") v.className = "held";
+    row.append(term, v);
     byId("outputs").append(row);
   }
   byId("traces").replaceChildren();
@@ -296,16 +317,16 @@ function selectInterval(index, position = 120) {
       read = document.createElement("samp");
     section.className = "signal";
     head.className = "measure";
-    title.textContent = name;
+    label(title, name);
     const svg = svgNode("svg", {
       class: "chart",
       role: "img",
-      "aria-label": name + " signal in input amplitude units",
+      "aria-label": name + " signal, in the recording's own units",
     });
     head.append(title, read);
     section.append(head, svg);
     byId("traces").append(section);
-    const ch = { values: c.traces[k], color: tones[k], svg, read };
+    const ch = { values: c.traces[k], svg, read };
     drawTrace(ch);
     svg.onclick = (e) => {
       const bounds = svg.getBoundingClientRect();
@@ -377,6 +398,7 @@ openEnvelope(JSON.parse(byId("data").textContent), importVersion).catch((e) =>
 );
 // When embedded (the browser page), report the content height so the frame shows
 // the whole review instead of clipping it.
+if (window.parent !== window) document.documentElement.dataset.embedded = "";
 if (window.parent !== window && typeof ResizeObserver === "function")
   new ResizeObserver(() =>
     window.parent.postMessage(

@@ -9,7 +9,7 @@ description = "Offline investigation of respiratory-rate estimates from raw PPG 
 readme = "README.md"
 requires-python = ">=3.11"
 license = "GPL-3.0-or-later"
-license-files = ["LICENSE", "licenses/RRest-notice.txt"]
+license-files = ["LICENSE", "licenses/RRest-notice.txt", "licenses/Inter-OFL.txt"]
 dependencies = ["numpy>=1.24,<3", "scipy>=1.10,<2"]
 authors = [{name = "Kush Rishi"}]
 [project.scripts]
@@ -18,7 +18,7 @@ breathlens-modulation = "breathlens_modulation.cli:main"
 packages = ["breathlens_modulation"]
 package-dir = {"" = "src"}
 [tool.setuptools.package-data]
-breathlens_modulation = ["assets/overview.css","assets/overview.js","assets/lab.html","assets/lab.js","assets/lab.css","assets/confidence_model.json","assets/neural_rate.npz"]
+breathlens_modulation = ["assets/overview.css","assets/overview.js","assets/lab.html","assets/lab.js","assets/lab.css","assets/inter-regular.woff2","assets/interdisplay-semibold.woff2","assets/confidence_model.json","assets/neural_rate.npz"]
 [tool.ruff]
 target-version = "py311"
 extend-exclude = ["benchmark", "build", "examples"]

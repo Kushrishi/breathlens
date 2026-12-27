@@ -6,80 +6,96 @@
 <title>BreathLens: breathing rate from your PPG recording</title>
 <meta name="description" content="Estimate breathing rate from a fingertip pulse recording, minute by minute, in your browser. Your file is not uploaded.">
 <style>
-:root{--paper:#f7f6f2;--panel:#edeee8;--ink:#16201d;--muted:#55605b;--accent:#1f5c4f;--mark:#c0702a;--mark-text:#9a5517;--line:#d6d8d0}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Manrope,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1080px;margin:0 auto;padding:40px 20px 80px}
-h1{font:400 2.4rem/1.1 "Instrument Serif",Georgia,serif;margin:0 0 8px}
-h2{font:400 1.6rem/1.2 "Instrument Serif",Georgia,serif;margin:36px 0 10px}
-p{margin:0 0 12px;max-width:70ch}
-.lede{color:var(--muted);font-size:1.05rem}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:18px}
-.fields{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:14px}
-@media (max-width:760px){.fields{grid-template-columns:1fr 1fr}}
-label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
-input,select{width:100%;font:inherit;font-size:.9rem;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
-input[type=file]{padding:4px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
-button,a.button{font:inherit;font-weight:600;border-radius:8px;padding:9px 16px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;text-decoration:none}
-.secondary{background:transparent!important;color:var(--accent)!important}
-button:disabled{opacity:.5;cursor:default}
-#status{color:var(--muted);font-size:.92rem}
-#status.error{color:#9b2c1f;font-weight:600}
-table{border-collapse:collapse;font-size:.9rem;background:#fff;border:1px solid var(--line);min-width:420px}
-th,td{text-align:left;padding:6px 12px;border-bottom:1px solid var(--line)}
-th{background:var(--panel);font-weight:600;white-space:nowrap}
-td.num{text-align:right;font-variant-numeric:tabular-nums}
-td.off{color:var(--mark-text);font-weight:600}
-.wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;border-radius:6px}
-.wrap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-th:first-child,td:first-child{position:sticky;left:0;background:#fff}
-th:first-child{background:var(--panel)}
-.scroll-hint{display:none;font-size:.85rem;color:var(--muted);margin:4px 0 0}
-@media (max-width:760px){.scroll-hint{display:block}}
-#results{scroll-margin-top:16px}
-.headline{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:8px 0 16px;max-width:640px}
-.headline:focus{outline:none}
-.headline .big{font:400 2.6rem/1.05 "Instrument Serif",Georgia,serif}
-.headline .sub{font-weight:600;color:var(--accent);margin-top:4px}
-.headline p{margin:8px 0 0;color:var(--muted);font-size:.92rem}
-progress{width:220px;max-width:100%;height:10px;accent-color:var(--accent)}
-iframe{width:100%;height:860px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:12px}
-details{margin-top:14px}
-summary{cursor:pointer;font-weight:600}
-code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem}
-pre{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto}
+@font-face{font-family:T;font-weight:400;font-display:swap;src:url(/fonts/inter-regular.woff2) format("woff2")}
+@font-face{font-family:D;font-weight:400;font-display:swap;src:url(/fonts/inter-regular.woff2) format("woff2")}
+@font-face{font-family:D;font-weight:600;font-display:swap;src:url(/fonts/interdisplay-semibold.woff2) format("woff2")}
+/* One look for every tool. Same type, colours, tiles and spacing as the site (a.css). */
+:root{color-scheme:light dark;--ink:#1d1d1f;--mut:#6e6e73;--bg:#fff;--tile:#f5f5f7;--card:#fff;--line:#d2d2d7;--or:#c4410c;--orf:#f0641e;--soft:#e8e8ed;--btn:#1d1d1f;--btnt:#fff}
+@media(prefers-color-scheme:dark){:root{--ink:#f5f5f7;--mut:#a1a1a6;--bg:#000;--tile:#1c1c1e;--card:#2c2c2e;--line:#38383c;--or:#ff8a4c;--orf:#ff7a30;--soft:#38383c;--btn:#f5f5f7;--btnt:#1d1d1f}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 T,-apple-system,system-ui,sans-serif}
 [hidden]{display:none!important}
-footer{margin-top:48px;color:var(--muted);font-size:.85rem}
-a{color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:0 24px calc(72px + env(safe-area-inset-bottom))}
+.top{max-width:1080px;margin:0 auto;padding:17px 24px;display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}.top a{color:inherit;text-decoration:none}.top b{color:var(--ink);font-weight:600}
+h1{font:600 clamp(40px,7vw,72px)/1.05 D;letter-spacing:-.035em;margin:56px auto 0;text-align:center;text-wrap:balance}
+h2{font:600 32px/1.12 D;letter-spacing:-.024em;margin:0;text-wrap:balance}h3{font:500 21px/1.3 D;letter-spacing:-.01em;margin:0}
+p{margin:0;text-wrap:pretty}a{color:var(--or);text-underline-offset:3px}
+.lede{font:400 24px/1.36 D;letter-spacing:-.012em;color:var(--mut);max-width:620px;margin:16px auto 0;text-align:center;text-wrap:balance}
+.note{color:var(--mut);font-size:15px;line-height:1.5}.limit{max-width:640px;margin:24px auto 0;text-align:center;font-size:15px;line-height:1.5;color:var(--mut);text-wrap:balance}.limit strong{color:var(--ink);font-weight:500}
+.obj{display:block;width:min(640px,100%);margin:8px auto 0}
+button,a.button,.btn{font:500 17px/1.2 T;border:0;border-radius:999px;background:var(--btn);color:var(--btnt);min-height:50px;padding:14px 28px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:opacity .32s cubic-bezier(.4,0,.6,1)}
+button:hover,a.button:hover{opacity:.85}button.secondary,a.button.secondary{background:var(--soft);color:var(--ink)}button.link{background:none;color:var(--or);padding:8px;min-height:44px}button:disabled{opacity:.38;cursor:default}
+:focus-visible{outline:3px solid var(--orf);outline-offset:3px}h2:focus{outline:0}
+select,input[type=text],input[type=number]{font:400 17px T;color:var(--ink);background:var(--soft);border:0;border-radius:12px;min-height:44px;padding:10px 14px}
+.cta{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:28px;text-align:center}
+.tile,.panel{background:var(--tile);border-radius:28px;padding:40px;margin-top:12px}.chap{max-width:680px;margin:96px auto 0}.chap>h2{text-align:center;margin-bottom:32px}
+.fix{text-wrap:balance;max-width:560px;margin:20px auto 0;background:var(--tile);border-radius:24px;padding:28px;text-align:center}.fix .error,.error{font:500 21px/1.3 D;color:var(--ink);margin-bottom:8px}.fix p:not(.error){color:var(--mut)}.fix .error:before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:var(--orf);margin:0 auto 14px}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{list-style:none;display:flex;justify-content:space-between;align-items:center;font:500 21px/1.3 D;padding:22px 0;cursor:pointer}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--mut);font-weight:400}details[open]>summary:after{content:"–"}details>:not(summary){margin-bottom:22px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+.value{font:600 clamp(56px,11vw,96px)/1 D;letter-spacing:-.04em}
+.mk{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--ink);vertical-align:0;margin-right:8px}.mk.no{background:var(--orf)}.mk.un{background:none;border:2px solid var(--mut)}
+canvas.chart{width:100%;display:block}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.foot{border-top:1px solid var(--line);margin-top:96px;padding-top:24px;color:var(--mut);font-size:14px;line-height:1.6}
+pre{white-space:pre-wrap;background:var(--tile);border-radius:16px;padding:18px;font-size:14px;text-align:left}
+@media(max-width:700px){main{padding:0 20px 56px}.top{padding:15px 20px}h1{margin-top:36px;font-size:min(44px,11.4vw)}.lede{font-size:21px}h2{font-size:28px}.tile,.panel{padding:28px 20px;border-radius:24px}.chap{margin-top:72px}.obj{width:100%}summary{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+.work{max-width:680px;margin:40px auto 0;text-align:center}.work .actions{display:flex;justify-content:center}
+.loading{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:20px;min-height:52px}
+#status{font-size:15px;color:var(--mut);text-wrap:balance;scroll-margin:24px}#status.error{color:var(--ink);font:400 19px/1.4 T}#status.error:before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:var(--orf);margin:0 auto 12px}
+progress{appearance:none;width:220px;height:4px;border:0;border-radius:2px;background:var(--soft);overflow:hidden}progress::-webkit-progress-bar{background:var(--soft)}progress::-webkit-progress-value{background:var(--ink);border-radius:2px;transition:width .32s}progress::-moz-progress-bar{background:var(--ink)}
+.own{max-width:680px;margin:28px auto 0}.files>div{display:grid;grid-template-columns:1fr minmax(0,300px);gap:4px 20px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}.files>div:first-child{border:0;padding-top:0}.files label small{display:block;font-size:15px;color:var(--mut)}.files select,.files input{width:100%;min-width:0}select{text-overflow:ellipsis}
+input[type=file]{font:400 15px T,sans-serif;color:var(--mut)}input[type=file]::file-selector-button{font:inherit;border:0;border-radius:999px;background:var(--soft);color:var(--ink);padding:10px 18px;margin-right:12px;min-height:44px;cursor:pointer}
+.own .go{text-align:center;margin-top:12px}.fmt p{color:var(--mut);margin:0 0 14px}.fmt pre{margin:0 0 20px;overflow:auto;white-space:pre}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px}
+#results{margin-top:96px;text-align:center;scroll-margin-top:24px}#results-title{font:400 24px D,sans-serif;color:var(--mut)}.headline{margin-top:8px}.headline:focus{outline:0}.big{font:600 clamp(56px,11vw,96px)/1.05 D,sans-serif;letter-spacing:-.04em}.sub{font:400 24px/1.3 D,sans-serif;color:var(--mut);margin:12px auto 0;max-width:640px;text-wrap:balance}.headline p{color:var(--mut);max-width:560px;margin:14px auto 0;text-wrap:balance}
+.wrap{overflow-x:auto;background:var(--tile);border-radius:28px;padding:16px 28px;margin-top:40px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}th{color:var(--mut)}th small,td small{display:block;font-size:12px}tr:last-child td{border:0}td.num{font-variant-numeric:tabular-nums;white-space:nowrap}td.off{color:var(--or)}th:first-child,td:first-child{position:sticky;left:0;background:var(--tile)}
+.scroll-hint{display:none;font-size:14px;color:var(--mut);margin-top:12px}#summary,.sec{color:var(--mut);max-width:680px;margin:20px auto 0;text-wrap:pretty}#summary{font-size:15px}.why{margin-top:96px}.why .row{margin-top:24px}
+iframe{display:block;width:100%;height:860px;border:0;background:var(--bg);margin-top:32px}
+@media(max-width:900px){.scroll-hint{display:block}}
+@media(max-width:700px){.files>div{grid-template-columns:1fr}#results,.why{margin-top:72px}.wrap{padding:8px 16px;border-radius:24px}.big{font-size:min(56px,12.2vw)}.sub{font-size:21px}#results h2#results-title{font-size:21px}}
 </style>
 </head>
 <body>
+<div class="top"><a href="https://kushrishi.com/"><b>Kush Rishi</b></a><a href="https://kushrishi.com/research/breathlens">BreathLens</a></div>
 <main>
-<h1>BreathLens</h1>
-<p class="lede">Estimate breathing rate, minute by minute, from a fingertip pulse recording (PPG), and see why each estimate was given or withheld. It runs in this browser; your file is not uploaded. Research software, not a medical device.</p>
+<h1>Breathing rate from a pulse recording</h1>
+<p class="lede">A rate for each minute, and why each one was given or withheld.</p>
 
-<section class="panel" aria-labelledby="inputs-title">
-<h2 id="inputs-title" style="margin-top:0">Your recording</h2>
-<div class="fields">
-<div><label for="file">PPG file (CSV with a header row)</label><input id="file" type="file" accept=".csv,text/csv"></div>
+<section class="work" aria-label="Run an estimate">
+<div class="actions"><button id="example" type="button" disabled>Try a public recording</button></div>
+<div class="loading">
+<progress id="progress" max="4" value="0" aria-label="Loading Python"></progress>
+<span id="status" role="status" aria-live="polite">Loading Python in the browser (about 30 MB the first time)...</span>
+</div>
+</section>
+<p class="limit"><strong>Research software, not a medical device.</strong> It runs in this browser; your file is not uploaded.</p>
+
+<section class="own" aria-labelledby="inputs-title">
+<details>
+<summary id="inputs-title">Use your own recording</summary>
+<div>
+<div class="files">
+<div><label for="file">PPG file <small>CSV with a header row</small></label><input id="file" type="file" accept=".csv,text/csv"></div>
 <div><label for="column">PPG column</label><select id="column" disabled><option>Choose a file</option></select></div>
 <div><label for="fs">Sampling rate (Hz)</label><input id="fs" type="number" min="1" step="any" placeholder="e.g. 125"></div>
 <div><label for="estimator">Method</label><select id="estimator"><option value="hybrid" selected>Hybrid, with learned range and neural network</option><option value="count-advanced">Count Advanced only (RRest)</option></select></div>
 </div>
-<div class="actions">
-<button id="run" type="button" disabled>Estimate</button>
-<button id="example" type="button" class="secondary" disabled>Try a public recording</button>
-<span id="status" role="status" aria-live="polite">Loading Python in the browser (about 30 MB the first time)...</span>
-<progress id="progress" max="4" value="0" aria-label="Loading Python"></progress>
+<div class="go"><button id="run" type="button" disabled>Estimate</button></div>
 </div>
+</details>
 <details>
 <summary>File format</summary>
+<div class="fmt">
 <p>A CSV with a header row and at least one full minute of PPG. A time column is optional; if it is there, the sampling rate is filled in from it. Gaps must be trimmed or interpolated first. Example:</p>
 <pre>Time [s],PLETH
 0,0.43597
 0.008,0.43206</pre>
-<p>The same tool runs offline from the command line: <code>breathlens-modulation ppg recording.csv --fs 125 --column PLETH --out review</code>. <a href="https://github.com/Kushrishi/breathlens/blob/main/docs/input-format.md">Input format</a> · <a href="https://github.com/Kushrishi/breathlens/blob/main/docs/benchmark.md">How accurate it is</a></p>
+<p>The same tool runs offline from the command line:</p>
+<pre>breathlens-modulation ppg recording.csv --fs 125 --column PLETH --out review</pre>
+<p><a href="https://github.com/Kushrishi/breathlens/blob/main/docs/input-format.md">Input format</a> · <a href="https://github.com/Kushrishi/breathlens/blob/main/docs/benchmark.md">How accurate it is</a></p>
+</div>
 </details>
 </section>
 
@@ -90,19 +106,21 @@ a{color:var(--accent)}
 <div id="headline-range" class="sub"></div>
 <p id="headline-note"></p>
 </div>
-<p id="summary"></p>
 <div class="wrap" role="region" aria-labelledby="results-title" tabindex="0"><table><thead id="thead"></thead><tbody id="rates"></tbody></table></div>
 <p class="scroll-hint">Scroll the table sideways for more columns.</p>
+<p id="summary"></p>
+<div class="why">
 <h2>Why each minute got its estimate</h2>
-<p>Three breathing signals are taken from the pulse: the baseline, the pulse height and the beat-to-beat timing. Select a minute to see each signal and its rate.</p>
-<div class="actions">
+<p class="sec">Three breathing signals are taken from the pulse: the baseline, the pulse height and the beat-to-beat timing. Select a minute to see each signal and its rate.</p>
+<iframe id="lab" title="BreathLens review of the recording" sandbox="allow-scripts allow-downloads"></iframe>
+<div class="row">
 <a id="download" class="button secondary" download="breathlens-review.html" href="#">Download this view</a>
 <a id="channels" class="button secondary" download="channels.csv" href="#">Download the three signals (CSV)</a>
 </div>
-<iframe id="lab" title="BreathLens review of the recording" sandbox="allow-scripts allow-downloads"></iframe>
+</div>
 </section>
 
-<footer>Method: Count Advanced from Charlton and colleagues' RRest, checked against RRest's own code; the hybrid adds autoregressive spectra, a learned range for each minute and a small neural network (BIDMC record 01 was among the network's training data). Public example: BIDMC PPG and Respiration Dataset, record 01 (PhysioNet, ODC-BY 1.0). <a href="https://github.com/Kushrishi/breathlens">Source</a> · GPL-3.0-or-later.</footer>
+<footer class="foot">Method: Count Advanced from Charlton and colleagues' RRest, checked against RRest's own code; the hybrid adds autoregressive spectra, a learned range for each minute and a small neural network (BIDMC record 01 was among the network's training data). Public example: BIDMC PPG and Respiration Dataset, record 01 (PhysioNet, ODC-BY 1.0). <a href="https://github.com/Kushrishi/breathlens">Source</a> · GPL-3.0-or-later.</footer>
 </main>
 <script id="worker-src" type="text/plain">
 // Python runs here, off the page's main thread, so the page stays responsive while it works.
@@ -143,7 +161,11 @@ const WHEEL = "breathlens_modulation-0.2.0rc1-py3-none-any.whl";
 const $ = (id) => document.getElementById(id);
 // Resolve bundled files against this page's folder, also when served without a trailing slash.
 const HERE = new URL(/\/$|\.html$/.test(location.pathname) ? location.pathname : location.pathname + "/", location.origin);
-const status = (text, error = false) => { $("status").textContent = text; $("status").className = error ? "error" : ""; };
+const status = (text, error = false) => {
+  $("status").textContent = text;
+  $("status").className = error ? "error" : "";
+  if (error) $("status").scrollIntoView({block: "nearest"});  // the file panel can push it off a phone screen
+};
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const TIME = /^(time|seconds|t|time \[s\]|time_s|timestamp)$/i;
 
@@ -214,7 +236,8 @@ function boot() {
       else status(chosen ? `${fileName} is ready. Press Estimate.` : "Ready. Choose a file or try the public recording.");
     } else if (m.type === "boot-error") {
       $("progress").hidden = true;
-      status("Python could not load. Check your connection, then reload the page. (" + m.message + ")", true);
+      console.error(m.message);
+      status("Python could not load. Check your connection, then reload the page.", true);
     } else if (pending) {
       const done = pending; pending = null;
       if (m.type === "result") done.resolve(m.json); else done.reject(new Error(m.message));
@@ -270,6 +293,7 @@ async function estimate() {
   setBusy(true);
   $("results").hidden = true;
   status("Estimating... this takes a few seconds on a computer and longer on a phone.");
+  $("status").scrollIntoView({block: "nearest"});
   try {
     const json = await runInWorker({bytes: bytes.slice(), fs, column: $("column").value, estimator: $("estimator").value,
       name: fileName, refs: JSON.stringify(reference)});
@@ -292,23 +316,27 @@ function show(r) {
   const withRef = Array.isArray(reference);
   const learned = r.minutes.some((m) => m.neural !== undefined && m.neural !== null);
   // Same names as the review view below, so one number has one name.
-  const [medName, agreeName] = r.hybrid ? ["Six-rate median", "Agreement median"] : ["Three-channel median", "Agreement mean"];
-  $("thead").innerHTML = `<tr><th>Minute</th><th>Baseline</th><th>Height</th><th>Timing</th><th>${medName}</th><th>${agreeName}</th>` +
-    (learned ? "<th>Likely range (90%)</th><th>Neural network</th>" : "") + (withRef ? "<th>Reference</th>" : "") + "</tr>";
+  const [medName, agreeName] = ["Main estimate", "Strict estimate"];
+  const [medTech, agreeTech] = r.hybrid ? ["six-rate median", "agreement median"] : ["three-channel median", "agreement mean"];
+  $("thead").innerHTML = `<tr><th>Minute</th><th>${medName}<small>${medTech}</small></th>${learned ? "<th>Likely range (90%)</th>" : ""}<th>${agreeName}<small>${agreeTech}</small></th>` +
+    (learned ? "<th>Neural network</th>" : "") + (withRef ? "<th>Reference</th>" : "") + "<th>Baseline</th><th>Height</th><th>Timing</th></tr>";
   $("rates").innerHTML = r.minutes.map((m, i) => {
     const [a, b, c, med, agree] = m.rates;
     const ref = withRef ? reference[i] : undefined;
     const wide = m.range && m.range.high - m.range.low > 6;
-    return `<tr><td>${i + 1}${r.unclear.includes(i) ? " (unclear pulse)" : ""}</td><td class="num">${rate(a)}</td><td class="num">${rate(b)}</td><td class="num">${rate(c)}</td><td class="num">${rate(med)}</td><td class="num${agree === null ? " off" : ""}">${rate(agree)}</td>` +
-      (learned ? `<td class="num${wide ? " off" : ""}">${m.range ? m.range.low.toFixed(1) + "–" + m.range.high.toFixed(1) + (wide ? " check" : "") : "none"}</td><td class="num">${rate(m.neural)}</td>` : "") +
-      (withRef ? `<td class="num">${ref === null || ref === undefined ? "excluded" : ref.toFixed(1)}</td>` : "") + "</tr>";
+    return `<tr><td>${i + 1}${r.unclear.includes(i) ? " (unclear pulse)" : ""}</td><td class="num">${rate(med)}</td>` +
+      (learned ? `<td class="num${wide ? " off" : ""}">${m.range ? m.range.low.toFixed(1) + "–" + m.range.high.toFixed(1) + (wide ? " <small>check</small>" : "") : "none"}</td>` : "") +
+      `<td class="num${agree === null ? " off" : ""}">${rate(agree)}</td>` +
+      (learned ? `<td class="num">${rate(m.neural)}</td>` : "") +
+      (withRef ? `<td class="num">${ref === null || ref === undefined ? "excluded" : ref.toFixed(1)}</td>` : "") +
+      `<td class="num">${rate(a)}</td><td class="num">${rate(b)}</td><td class="num">${rate(c)}</td></tr>`;
   }).join("");
   const given = r.minutes.filter((m) => m.rates[4] !== null).length;
-  $("summary").textContent = `${r.minutes.length} full minutes, ${r.beats} pulses found. Breaths per minute from each signal, then ` +
+  $("summary").textContent = `${r.minutes.length} full minutes, ${r.beats} pulses found. All rates are in breaths per minute. ` +
     (r.hybrid
-      ? "the median of six rates (these three plus an autoregressive-spectrum rate from each signal) and the agreement median, which is given only when the six rates have a standard deviation of at most 4 breaths/min"
-      : "their median and the agreement mean, which is given only when the three rates have a standard deviation of at most 4 breaths/min") +
-    ` (given in ${given} of ${r.minutes.length} minutes).` +
+      ? "The main estimate is the median of six rates: one each from the baseline, height and timing, and a second from each using an autoregressive spectrum. The strict estimate is that same median (the agreement median), given only when the six rates have a standard deviation of at most 4 breaths/min"
+      : "The main estimate is the median of the baseline, height and timing rates. The strict estimate is their mean (the agreement mean), given only when the three have a standard deviation of at most 4 breaths/min") +
+    ` (${given} of ${r.minutes.length} minutes).` +
     (learned ? " The likely range comes from a model that reads the signal quality of each minute; a wide range means check that minute. The neural network reads the three signals directly and was the most accurate method on unseen patients." : "") +
     (withRef ? " The reference is the mean of two people's breath counts from a separate breathing sensor." : "");
   $("lab").srcdoc = r.html;
