@@ -670,7 +670,9 @@ main();
 function showHandoff() {
   const here = location.origin + location.pathname.replace(/index\.html$/, "");
   $("handoff-url").href = here;
-  $("handoff-url").textContent = here.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  // Break only after a slash, never inside a word.
+  const shown = here.replace(/^https?:\/\//, "").replace(/\/$/, "").split("/");
+  $("handoff-url").replaceChildren(...shown.flatMap((part, i) => i ? [document.createElement("wbr"), "/" + part] : [part]));
   if (drawQr($("qr"), here)) { $("qr").hidden = false; $("handoff-qr-hint").hidden = false; }
   $("handoff").hidden = false;
 }

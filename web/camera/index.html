@@ -51,7 +51,7 @@ pre{white-space:pre-wrap;background:var(--tile);border-radius:16px;padding:18px;
 .guide-row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .steps{list-style:none;padding:0;margin:0;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:22px 0;border-top:1px solid var(--line)}.steps li:first-child{border:0}.steps li:before{content:counter(s);font:500 21px/1.35 D;color:var(--mut)}.steps b{display:block;font:500 21px/1.3 D;letter-spacing:-.01em;margin-bottom:4px}.steps p{color:var(--mut);font-size:16px}
 .lens-map{display:block;width:100%;max-width:420px;height:auto;margin:20px 0 4px}
-.handoff{max-width:560px;margin:28px auto 0;text-align:center}#qr{width:184px;height:184px;background:#fff;border-radius:20px;padding:14px;image-rendering:pixelated;margin:20px auto 16px;display:block}.handoff .url{font-weight:500;word-break:break-all}
+.handoff{max-width:560px;margin:28px auto 0;text-align:center}#qr{width:184px;height:184px;background:#fff;border-radius:20px;padding:14px;image-rendering:pixelated;margin:20px auto 16px;display:block}.handoff .url{font-weight:500}
 #live{max-width:560px;margin:0 auto}.band{text-align:center;padding:40px 0 0;display:flex;flex-direction:column;align-items:center}
 .live-top{display:contents}.live-top>div{order:5;margin-top:20px;font-size:15px;color:var(--mut)}.live-top>div>div{display:inline;margin-left:14px}.pulse{color:var(--ink);font-weight:500}.chip:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid var(--mut);margin-right:7px}.chip[data-level=good]:before{background:var(--ink);border-color:var(--ink)}.chip[data-level=weak]:before{background:var(--orf);border-color:var(--orf)}
 .ring{order:1;width:220px;height:220px}.ring circle{fill:none;stroke-width:4;stroke:var(--soft)}#ring-arc{stroke:var(--orf)}.ring text{font:600 17px D;letter-spacing:-.03em;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
@@ -80,7 +80,7 @@ pre{white-space:pre-wrap;background:var(--tile);border-radius:16px;padding:18px;
 <section id="handoff" class="handoff" aria-labelledby="handoff-title" hidden>
 <h2 id="handoff-title" class="sr-only">Open this on your phone</h2>
 <canvas id="qr" role="img" aria-label="QR code for this page's address" hidden></canvas>
-<p>Open this on your phone: <a id="handoff-url" class="url" href="./"></a><span id="handoff-qr-hint" hidden>, or point its camera at the code</span>.</p>
+<p>Open this on your phone<span id="handoff-qr-hint" hidden>, or point its camera at the code</span>:<br><a id="handoff-url" class="url" href="./"></a></p>
 <p class="note" style="margin-top:8px">It needs a phone’s back camera and light. Start also works with this computer’s webcam, but webcam readings are not reliable.</p>
 </section>
 <div class="cta"><button id="start" type="button" disabled>Start</button>
