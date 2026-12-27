@@ -74,6 +74,7 @@ How often the 90% range held the reference rate, against a target of 85% set bef
 
 - A fixed-width range, 1.5 to 1.8 times as wide, held the reference rate more often in the first three tests: 90.6%, 91.5% and 81.2%.
 - The range is not reliable for spontaneous breathing yet. The package ships the first version of the range, not the rebuilt or experimental ones.
+- The rebuilt range also failed with an irregular heart rhythm: in 14 ICU patients in atrial fibrillation it held 73.1% of the time (95% interval 56.8 to 88.2), against 91.5% for 12 without it.
 - The neural network under-reports fast breathing: its median error is 8 to 12 breaths/min too low at 21 or more, on development data.
 - Only readings with a consistent reference were scored, 25% to 99% of windows depending on the dataset, so these figures describe the clearer readings.
 - Against published networks trained on BIDMC, the hybrid method ranks last of six and BreathLens's own network ranks first, with limits.
