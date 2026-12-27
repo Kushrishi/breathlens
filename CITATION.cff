@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the software and acknowledge RRest."
-title: "BreathLens"
+title: "BreathLens: breathing rate from a fingertip pulse signal"
 type: software
 authors:
   - family-names: Rishi
@@ -12,6 +12,6 @@ keywords:
   - physiological signals
   - respiratory modulation
   - reproducible software
-abstract: "Open software that estimates breathing rate from a pulse oximeter (PPG) signal, shows which signal features each reading came from, and gives each reading a 90% range."
+abstract: "Open software that estimates breathing rate from a pulse oximeter (PPG) signal, and shows which signal features each reading came from. An optional estimator also puts a range on each reading. That range is not reliable enough to use yet: in patients breathing on their own it held the reference rate 73.3% of the time, against a target of 85% set beforehand. Research software, not for clinical use."
 repository-code: "https://github.com/Kushrishi/breathlens"
 url: "https://kushrishi.com/research/breathlens"
