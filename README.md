@@ -49,7 +49,7 @@ Open the [example](https://kushrishi.com/examples/breathlens/modulation-lab.html
 
 ## Results
 
-![Dot chart of seven held-out tests against a dashed 85% target. Four met it: 87.2% and 88.7% under anaesthesia, 87.6% at rest with a rebuilt range, and 89.9% in intensive care with a wider range of ±15 breaths a minute. Three missed it, in orange: 73.3% breathing on their own, 79.8% in intensive care with the rebuilt range, and 59.9% on the wrist in daily life. Lines show 95% intervals.](docs/assets/result-chart.png)
+![Dot chart of nine held-out tests against a dashed 85% target. Five met it: 87.2% and 88.7% under anaesthesia, 87.6% at rest with a rebuilt range, 89.9% in intensive care with a wider range of ±15 breaths a minute, and 91.8% on the wrist in a lab study with the rebuilt range. Four missed it, in orange: 73.3% breathing on their own, 79.8% in intensive care and 73.1% with an irregular heart rhythm, both with the rebuilt range, and 59.9% on the wrist in daily life. Lines show 95% intervals.](docs/assets/result-chart.png)
 
 *How often the 90% range held the reference rate, in unseen patients. Lines: 95% intervals. Orange: missed the target.*
 
@@ -70,17 +70,19 @@ How often the 90% range held the reference rate, against a target of 85% set bef
 | 292 cases (279 patients) breathing on their own | 73.3% | No |
 | 67 adults at rest, range rebuilt around the neural network | 87.6% | Yes |
 | 194 ICU adults, same rebuilt range | 79.8% | No |
+| 14 ICU adults with an irregular heart rhythm (atrial fibrillation), same rebuilt range | 73.1% | No |
 | 171 ICU adults, a wider experimental range (±15 breaths/min) | 89.9% | Yes |
-| Wrist signals in daily life (PPG-DaLiA), a separate wrist range | 59.9% | No |
+| 15 people wearing a wrist sensor in a lab study (WESAD), same rebuilt range, about ±9.9 breaths/min | 91.8% | Yes |
+| 15 people wearing a wrist sensor in daily life (PPG-DaLiA), a separate wrist range | 59.9% | No |
 
 - A fixed-width range, 1.5 to 1.8 times as wide, held the reference rate more often in the first three tests: 90.6%, 91.5% and 81.2%.
 - The range is not reliable for spontaneous breathing yet. The package ships the first version of the range, not the rebuilt or experimental ones.
-- The rebuilt range also failed with an irregular heart rhythm: in 14 ICU patients in atrial fibrillation it held 73.1% of the time (95% interval 56.8 to 88.2), against 91.5% for 12 without it.
+- In the irregular heart rhythm test, the same range held 91.5% of the time for 12 patients without the condition.
 - The neural network under-reports fast breathing: its median error is 8 to 12 breaths/min too low at 21 or more, on development data.
 - Only readings with a consistent reference were scored, 25% to 99% of windows depending on the dataset, so these figures describe the clearer readings.
 - Against published networks trained on BIDMC, the hybrid method ranks last of six and BreathLens's own network ranks first, with limits.
 
-Every result, including the other wrist test: [docs/results.md](docs/results.md). Methods and paired comparisons: [docs/benchmark.md](docs/benchmark.md) and [docs/learned.md](docs/learned.md). This is a research benchmark, not a clinical validation.
+Every result: [docs/results.md](docs/results.md). Methods and paired comparisons: [docs/benchmark.md](docs/benchmark.md) and [docs/learned.md](docs/learned.md). This is a research benchmark, not a clinical validation.
 
 ## How it works
 
