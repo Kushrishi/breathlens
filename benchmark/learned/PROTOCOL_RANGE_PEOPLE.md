@@ -41,3 +41,33 @@ the multiplier changes:
   the gate asks for, and the estimate or the scale is the limit.
 
 Row 2 is reported and decides nothing. No other variant is tried.
+
+## Result (27 December 2026, Actions run 52078214034)
+
+**Not mainly the people.** The ceiling reaches 40% in both directions for neither D1 nor
+D2. The six-person rule was a real fault, but fixing it would not have passed the gate.
+
+Share of windows answered at ±4.5, with coverage over all windows:
+
+| Design | Direction | Six people (as run) | All 15 people | Ceiling, uses the answers |
+| --- | --- | --- | --- | --- |
+| D0, pulse only | WESAD to PPG-DaLiA | 0.1%, 95% | 6.6%, 80% | 9.0% |
+| D0, pulse only | PPG-DaLiA to WESAD | 0.3%, 100% | 2.9%, 98% | 18.1% |
+| D1, chest | WESAD to PPG-DaLiA | 0.0%, 98% | 13.6%, 90% | 24.0% |
+| D1, chest | PPG-DaLiA to WESAD | 0.1%, 100% | 35.4%, 96% | 51.0% |
+| D2, pulse and chest | WESAD to PPG-DaLiA | 0.0%, 100% | 17.3%, 90% | 30.1% |
+| D2, pulse and chest | PPG-DaLiA to WESAD | 0.6%, 99% | 45.0%, 92% | 40.6% |
+
+* **What more people buy:** with all 15, the chest designs' median half-width falls from
+  about ±16 to ±18 down to ±5 to ±8, and overall coverage stays between 90% and 96%.
+* **What stays:** PPG-DaLiA. Its people move a lot, and with one width per movement
+  level the moving third needs about ±11 however the range is set.
+* **From the pulse alone** even the ceiling answers 9% and 18%. No calibration makes
+  the pulse-only range useful on the wrist with this estimate.
+
+D2 was trained again for this check, so its as-run numbers differ slightly from the
+recorded ones. The ceiling is set per level on the target's own answers, person-weighted,
+so it is a guide and not an exact limit; one D2 row with all 15 people sits above it.
+
+The recorded failure stands. Numbers:
+`benchmark/results/learned/range_people_dev.json`.
