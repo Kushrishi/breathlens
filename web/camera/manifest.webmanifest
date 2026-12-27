@@ -1,14 +1,23 @@
 {
- "name": "BreathLens: breathing rate from your fingertip",
+ "name": "BreathLens",
  "short_name": "BreathLens",
- "description": "Breathing rate from your phone camera, with a 90% range. Runs on the phone.",
+ "description": "Breathing rate from your fingertip and phone camera. A research test, not for medical use.",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
- "background_color": "#f7f6f2",
- "theme_color": "#16201d",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
  "icons": [
-  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
  ]
 }
