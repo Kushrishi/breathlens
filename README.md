@@ -3,6 +3,7 @@
 [![CI](https://github.com/Kushrishi/breathlens/actions/workflows/ci.yml/badge.svg)](https://github.com/Kushrishi/breathlens/actions/workflows/ci.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25675639.svg)](https://doi.org/10.5281/zenodo.25675639)
 
 **Can a fingertip sensor measure breathing rate?**
 
@@ -111,6 +112,6 @@ I set the question for each project, for most results fix the test plan and the 
 
 Run `python -m unittest discover -s tests -v` after installing. The benchmark is reproducible with the scripts in [benchmark/](benchmark/README.md). Browser and release checks are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Cite with [CITATION.cff](CITATION.cff) and acknowledge Charlton and colleagues' RRest method. Source origins are in [PROVENANCE.md](PROVENANCE.md). Released under [GPL-3.0-or-later](LICENSE) because its breath counter adapts code from RRest, which is GPL. This is release candidate 0.2.0rc1.
+Cite the archived release, DOI [10.5281/zenodo.25675639](https://doi.org/10.5281/zenodo.25675639) (all versions; the page lists the DOI of each), or use [CITATION.cff](CITATION.cff), and acknowledge Charlton and colleagues' RRest method. Source origins are in [PROVENANCE.md](PROVENANCE.md). Released under [GPL-3.0-or-later](LICENSE) because its breath counter adapts code from RRest, which is GPL. This is release candidate 0.2.0rc1.
 
 Questions, a bug, or used it in your own work? [Open an issue](https://github.com/Kushrishi/breathlens/issues/new/choose).
