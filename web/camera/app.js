@@ -157,6 +157,7 @@ function showError(error) {
     box.append(p);
   }
   box.hidden = false;
+  window.scrollTo(0, 0);
 }
 function clearError() { $("intro-error").hidden = true; $("intro-error").replaceChildren(); }
 
@@ -566,7 +567,7 @@ function drawTrace() {
 function drawRates(r) {
   const [ctx, w, h] = canvasCtx("rates");
   const lo = 0, hi = 60, X = (v) => 16 + (w - 32) * (Math.min(Math.max(v, lo), hi) - lo) / (hi - lo);
-  ctx.font = "12px Manrope, system-ui, sans-serif"; ctx.fillStyle = css("--muted"); ctx.textAlign = "center";
+  ctx.font = "12px T, system-ui, sans-serif"; ctx.fillStyle = css("--muted"); ctx.textAlign = "center";
   for (let v = 0; v <= 60; v += 10) { ctx.fillText(String(v), X(v), h - 4); ctx.fillRect(X(v), h - 22, 1, 5); }
   ctx.fillRect(16, h - 22, w - 32, 1);
   if (r.range) { ctx.fillStyle = css("--band"); ctx.fillRect(X(r.range[0]), 8, X(r.range[1]) - X(r.range[0]), h - 34); }
@@ -586,7 +587,7 @@ function drawChannels(r) {
   const [ctx, w, h] = canvasCtx("channels");
   if (!r.seg) return;
   const names = ["Baseline", "Pulse height", "Pulse timing"], rowH = h / 3;
-  ctx.font = "12px Manrope, system-ui, sans-serif"; ctx.textAlign = "left";
+  ctx.font = "12px T, system-ui, sans-serif"; ctx.textAlign = "left";
   r.seg.forEach((c, k) => {
     const a = Array.from(c), lo = Math.min(...a), hi = Math.max(...a), span = hi - lo || 1;
     ctx.fillStyle = css("--muted"); ctx.fillText(names[k], 0, k * rowH + 13);
@@ -605,7 +606,7 @@ function drawHistory() {
   const top = Math.min(60, Math.max(30, 10 * Math.ceil(Math.max(...rs.map((r) => (r.range ? r.range[1] : r.value))) / 10)));
   const L = 28, R = 40, T = 8, B = 20;
   const X = (t) => L + (w - L - R) * (t - t0) / span, Y = (v) => h - B - (h - B - T) * Math.min(v, top) / top;
-  ctx.font = "12px Manrope, system-ui, sans-serif"; ctx.fillStyle = css("--muted");
+  ctx.font = "12px T, system-ui, sans-serif"; ctx.fillStyle = css("--muted");
   ctx.textAlign = "right"; ctx.textBaseline = "middle";
   for (let v = 0; v <= top; v += 10) { ctx.fillText(String(v), L - 6, Y(v)); ctx.fillStyle = css("--line"); ctx.fillRect(L, Y(v), w - L - R, 1); ctx.fillStyle = css("--muted"); }
   ctx.textBaseline = "alphabetic";
@@ -618,7 +619,7 @@ function drawHistory() {
   ctx.stroke();
   const last = rs[rs.length - 1];
   ctx.fillStyle = css("--ink"); ctx.beginPath(); ctx.arc(X(last.t), Y(last.value), 3, 0, 2 * Math.PI); ctx.fill();
-  ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.font = "600 12px Manrope, system-ui, sans-serif";
+  ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.font = "600 12px T, system-ui, sans-serif";
   ctx.fillText(whole(last.value), X(last.t) + 6, Y(last.value));
   const vals = rs.map((r) => r.value);
   $("history").setAttribute("aria-label", `${rs.length} readings over ${Math.round(span)} seconds, from ${whole(Math.min(...vals))} to ` +
