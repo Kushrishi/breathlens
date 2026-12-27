@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BreathLens: breathing rate from your fingertip</title>
 <meta name="description" content="Hold a fingertip over your phone's camera for about a minute to estimate your breathing rate. A research test, not for medical use. Runs on your phone; no video leaves it.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -26,7 +27,7 @@ h2{font:600 32px/1.12 D;letter-spacing:-.024em;margin:0;text-wrap:balance}h3{fon
 p{margin:0;text-wrap:pretty}a{color:var(--or);text-underline-offset:3px}
 .lede{font:400 24px/1.36 D;letter-spacing:-.012em;color:var(--mut);max-width:620px;margin:16px auto 0;text-align:center;text-wrap:balance}
 .note{color:var(--mut);font-size:15px;line-height:1.5}.limit{max-width:640px;margin:24px auto 0;text-align:center;font-size:15px;line-height:1.5;color:var(--mut);text-wrap:balance}.limit strong{color:var(--ink);font-weight:500}
-.obj{display:block;width:min(640px,100%);margin:8px auto 0}
+.obj{display:block;width:min(640px,100%);height:auto;margin:8px auto 0}
 button,a.button,.btn{font:500 17px/1.2 T;border:0;border-radius:999px;background:var(--btn);color:var(--btnt);min-height:50px;padding:14px 28px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:opacity .32s cubic-bezier(.4,0,.6,1)}
 button:hover,a.button:hover{opacity:.85}button.secondary,a.button.secondary{background:var(--soft);color:var(--ink)}button.link{background:none;color:var(--or);padding:8px;min-height:44px}button:disabled{opacity:.38;cursor:default}
 :focus-visible{outline:3px solid var(--orf);outline-offset:3px}h2:focus{outline:0}
@@ -51,7 +52,7 @@ pre{white-space:pre-wrap;background:var(--tile);border-radius:16px;padding:18px;
 .guide-row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .steps{list-style:none;padding:0;margin:0;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:22px 0;border-top:1px solid var(--line)}.steps li:first-child{border:0}.steps li:before{content:counter(s);font:500 21px/1.35 D;color:var(--mut)}.steps b{display:block;font:500 21px/1.3 D;letter-spacing:-.01em;margin-bottom:4px}.steps p{color:var(--mut);font-size:16px}
 .lens-map{display:block;width:100%;max-width:420px;height:auto;margin:20px 0 4px}
-.handoff{max-width:560px;margin:28px auto 0;text-align:center}#qr{width:184px;height:184px;background:#fff;border-radius:20px;padding:14px;image-rendering:pixelated;margin:20px auto 16px;display:block}.handoff .url{font-weight:500;word-break:break-all}
+.handoff{max-width:560px;margin:28px auto 0;text-align:center}#qr{width:184px;height:184px;background:#fff;border-radius:20px;padding:14px;image-rendering:pixelated;margin:20px auto 16px;display:block}.handoff .url{font-weight:500}
 #live{max-width:560px;margin:0 auto}.band{text-align:center;padding:40px 0 0;display:flex;flex-direction:column;align-items:center}
 .live-top{display:contents}.live-top>div{order:5;margin-top:20px;font-size:15px;color:var(--mut)}.live-top>div>div{display:inline;margin-left:14px}.pulse{color:var(--ink);font-weight:500}.chip:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;border:2px solid var(--mut);margin-right:7px}.chip[data-level=good]:before{background:var(--ink);border-color:var(--ink)}.chip[data-level=weak]:before{background:var(--orf);border-color:var(--orf)}
 .ring{order:1;width:220px;height:220px}.ring circle{fill:none;stroke-width:4;stroke:var(--soft)}#ring-arc{stroke:var(--orf)}.ring text{font:600 17px D;letter-spacing:-.03em;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
@@ -80,7 +81,7 @@ pre{white-space:pre-wrap;background:var(--tile);border-radius:16px;padding:18px;
 <section id="handoff" class="handoff" aria-labelledby="handoff-title" hidden>
 <h2 id="handoff-title" class="sr-only">Open this on your phone</h2>
 <canvas id="qr" role="img" aria-label="QR code for this page's address" hidden></canvas>
-<p>Open this on your phone: <a id="handoff-url" class="url" href="./"></a><span id="handoff-qr-hint" hidden>, or point its camera at the code</span>.</p>
+<p>Open this on your phone<span id="handoff-qr-hint" hidden>, or point its camera at the code</span>:<br><a id="handoff-url" class="url" href="./"></a></p>
 <p class="note" style="margin-top:8px">It needs a phone’s back camera and light. Start also works with this computer’s webcam, but webcam readings are not reliable.</p>
 </section>
 <div class="cta"><button id="start" type="button" disabled>Start</button>
