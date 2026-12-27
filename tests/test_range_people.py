@@ -4,7 +4,12 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import pytest
+
+try:
+    import pytest
+except ImportError:          # the package CI runs unittest without pytest; run these with pytest
+    import unittest
+    raise unittest.SkipTest('needs pytest')
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'benchmark'/'learned'))
