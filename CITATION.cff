@@ -7,6 +7,12 @@ authors:
     given-names: Kush
     orcid: "https://orcid.org/0009-0005-5799-1268"
 version: 0.2.0rc1
+date-released: "2026-12-27"
+doi: "10.5281/zenodo.25675639"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25675640"
+    description: "Version 0.2.0rc1"
 license: GPL-3.0-or-later
 keywords:
   - physiological signals

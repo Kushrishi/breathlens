@@ -9,7 +9,7 @@ BreathLens 0.2.0rc1 is a research prerelease. It is self-contained.
 | src/breathlens_modulation/ppg.py | Raw-PPG pulse detection and floor, amplitude and interval extraction, newly authored under GPL-3.0-or-later. It reimplements published descriptions (Elgendi et al. 2013 detector style; Charlton et al. 2016 and Karlen et al. 2013 feature extraction). No upstream code is incorporated. |
 | src/breathlens_modulation/spectral.py | Burg autoregressive spectra, a Pimentel et al. (2017) style spectral rate and the opt-in hybrid estimator, newly authored under GPL-3.0-or-later from published descriptions. Not part of RRest. |
 | src/breathlens_modulation/assets/neural_rate.npz and confidence_model.json | Learned weights, newly authored under GPL-3.0-or-later: the breathing-rate network (three seeds, half precision) and the 90% range model. Both were fitted to 486 recordings from CapnoBase (Borealis Dataverse, [doi:10.5683/SP2/NLB8IT](https://doi.org/10.5683/SP2/NLB8IT), Borealis terms of use), BIDMC 1.0.0 (PhysioNet, ODC-BY 1.0) and 150 VitalDB 1.0.0 cases (PhysioNet, CC BY 4.0). No recordings are included. Training recipe: [docs/learned.md](docs/learned.md). |
-| benchmark/ and docs/benchmark.md | Benchmark scripts, protocol, per-window results and report, newly authored under GPL-3.0-or-later. The results are derived from the datasets listed under [Datasets behind the saved results](#datasets-behind-the-saved-results). Their recordings are not redistributed. |
+| benchmark/ and docs/benchmark.md | Benchmark scripts, protocol, per-window results and report, newly authored under GPL-3.0-or-later, except the per-recording files named [below](#datasets-behind-the-saved-results). The results are derived from the datasets listed under [Datasets behind the saved results](#datasets-behind-the-saved-results). Their recordings are not redistributed. |
 | web/camera/ and benchmark/camera/ | Phone-camera page, its JavaScript port of the package (count_advanced.py keeps its RRest-derived notice in core.js), quality check and range, newly authored under GPL-3.0-or-later. quality-model.json holds logistic-regression weights fitted to BUT PPG 2.0.0 (Nemcova et al., PhysioNet, CC BY 4.0, doi:10.13026/tn53-8153); no BUT PPG signals are included. example-signal.json is derived from BIDMC record 01 (ODC-BY 1.0). |
 | tests/fixtures/rrest_v3 | Test windows and the rates that RRest v3 `CtA.m` and `SFu.m` (commit f5022e7, run in GNU Octave 8.4.0) produced for them, plus the Octave driver. RRest's code is not included. |
 | src/breathlens_modulation/assets/*.woff2 | Latin subsets of Inter and Inter Display. Copyright The Inter Project Authors. SIL Open Font License 1.1, licenses/Inter-OFL.txt. Each written report embeds both so it works offline. |
@@ -29,11 +29,20 @@ BreathLens 0.2.0rc1 is a research prerelease. It is self-contained.
 | BIDMC 1.0.0 (PhysioNet) | ODC-BY 1.0 |
 | VitalDB 1.0.0 (PhysioNet) | CC BY 4.0 |
 | Auricle 1.0.1 (PhysioNet) | ODC-BY 1.0 |
-| MIMIC PERform ([doi:10.5281/zenodo.6807403](https://doi.org/10.5281/zenodo.6807403), [doi:10.5281/zenodo.6950488](https://doi.org/10.5281/zenodo.6950488)) | ODbL 1.0 |
-| MIMIC-III Waveform Database Matched Subset (PhysioNet, [doi:10.13026/c2294b](https://doi.org/10.13026/c2294b)) | ODbL 1.0 |
-| MIMIC-IV Waveform Database 0.1.0 (PhysioNet, [doi:10.13026/a2mw-f949](https://doi.org/10.13026/a2mw-f949)) | ODbL 1.0 |
+| MIMIC PERform ([doi:10.5281/zenodo.6807403](https://doi.org/10.5281/zenodo.6807403), [doi:10.5281/zenodo.6950488](https://doi.org/10.5281/zenodo.6950488)) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| MIMIC-III Waveform Database Matched Subset (PhysioNet, [doi:10.13026/c2294b](https://doi.org/10.13026/c2294b)) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
+| MIMIC-IV Waveform Database 0.1.0 (PhysioNet, [doi:10.13026/a2mw-f949](https://doi.org/10.13026/a2mw-f949)) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | WESAD (Schmidt et al. 2018, [doi:10.1145/3242969.3242985](https://doi.org/10.1145/3242969.3242985)) | Scientific, non-commercial use, with citation |
 | PPG-DaLiA (Reiss et al. 2019, [doi:10.3390/s19143079](https://doi.org/10.3390/s19143079)) | CC BY 4.0 |
+
+The MIMIC PERform sets are extracted from the MIMIC-III Waveform Database. The AF set's rhythm labels come from Bashar's annotations ([doi:10.6084/m9.figshare.12149091](https://doi.org/10.6084/m9.figshare.12149091.v1), CC BY 4.0).
+
+Some saved files list recordings or people one by one from datasets under ODbL. Those entries are offered under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), not the GPL. In `benchmark/results/learned/` they are:
+
+- all of `perform_records.json`, `perform_subjects.json`, `af_records.json`, `mimic4_records.json` and `mimic4_people.json`
+- the MIMIC PERform entries in `af_guard2_dev.json` and `people_posthoc.json`
+
+**Correction, 27 December 2026.** `benchmark/learned/PROTOCOL_PERFORM.md` and `perform_test.py` say that MIMIC PERform (Zenodo 6950488) is under CC BY 4.0. That is wrong: both Zenodo records, and the licence file inside the downloads checked, say ODbL 1.0. The protocol is a dated record, so it stays as it was. No result changes.
 
 `benchmark/results/learned/range_wrist_spontaneous.json` is a range model fitted to WESAD. It failed its test and the package doesn't use it. Because WESAD is for non-commercial use, that file is not offered under the GPL and is left out of release archives. It stays in the repository as the record of the test.
 
