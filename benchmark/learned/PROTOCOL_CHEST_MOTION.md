@@ -79,3 +79,39 @@ error and coverage by reference rate (NEWS2 bands), and seated windows.
   unit can reach both. That may flatter the result. EmoWear has separate units.
 * The agreement rule drops minutes where the belt itself is unclear.
 * 15 healthy people per dataset. Nothing here speaks for patients.
+
+## Development result (27 December 2026, Actions run 52052108012, commit `b78dbf8`)
+
+**Neither design passes, so this stops as written.** No third chest design on
+these data. EmoWear stays unseen.
+
+| Design | Direction | Answered at ±4.5 | Answered at ±6 | Error per person | Change against the pulse (95% interval) |
+| --- | --- | ---: | ---: | ---: | --- |
+| D0, pulse only | WESAD to PPG-DaLiA | 0.1% | 0.7% | 5.78 | |
+| D0, pulse only | PPG-DaLiA to WESAD | 0.3% | 0.6% | 2.88 | |
+| D1, chest, no training | WESAD to PPG-DaLiA | 0.0% | 0.2% | 3.89 | -1.89 (-2.23 to -1.58) |
+| D1, chest, no training | PPG-DaLiA to WESAD | 0.1% | 0.8% | 1.74 | -1.14 (-1.48 to -0.85) |
+| D2, pulse and chest | WESAD to PPG-DaLiA | 0.0% | 0.3% | 3.42 | -2.36 (-2.72 to -2.01) |
+| D2, pulse and chest | PPG-DaLiA to WESAD | 0.0% | 0.1% | 1.90 | -0.98 (-1.49 to -0.56) |
+
+The gate needs 40% answered. All 15 people of each dataset were scored.
+
+**What improved:** the estimate. Chest movement cut the error in both
+directions and with both designs. The error does not decide the gate.
+
+**What did not:** the range. It stays about as wide as before (median
+half-width 15.6 to 18.9 over all windows for D1 and D2) and is far too
+cautious, covering 98% to 99.9% of all windows where 90% was asked.
+
+**Likely reason, seen after the result:** the range is calibrated on 6 of the 15
+people in each source dataset, with every person weighted equally, so one or two
+hard people set it. The multipliers came out at 6.9 to 17.0 times the scale. The
+estimate itself is closer than the range says: in the stillest third, 90% of
+errors are within 2.1 (D1) and 1.6 (D2) on PPG-DaLiA, and 3.1 and 4.4 on WESAD.
+This is an observation, not a test. A range method that needs fewer people, or
+more people to calibrate on, would be a new question with its own plan.
+
+**Fast breathing is still read low:** at 25 breaths/min or more, by a median of
+4.8 to 8.9 with the chest signal, against 11.5 to 13.6 from the pulse alone.
+
+Numbers: `benchmark/results/learned/chest_motion_dev.json`.
