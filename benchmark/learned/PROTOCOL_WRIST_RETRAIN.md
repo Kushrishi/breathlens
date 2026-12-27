@@ -46,3 +46,22 @@ Also reported, deciding nothing: signed error by reference rate (NEWS2 bands).
 * All these datasets have been used before.
 * WESAD and PPG-DaLiA use the same wristband and healthy volunteers.
 * Hospital training data hold few fast-breathing windows from people breathing on their own.
+
+## Result (27 December 2026, Actions run 52100951977)
+
+**Fail, so this stops as written.** No second retraining on these data.
+
+| Scored on | People | Retrained | Compared with | Difference (95% interval) | Change | Needed |
+| --- | ---: | ---: | ---: | --- | ---: | --- |
+| PPG-DaLiA | 15 | 5.10 | 5.78 | -0.68 (-0.83 to -0.54) | -12% | -15% or better: missed |
+| WESAD | 15 | 3.28 | 2.88 | +0.39 (-0.17 to 0.96) | +14% | -15% or better: missed |
+| BIDMC | 53 | 1.24 | 1.14 | +0.10 (-0.04 to 0.24) | +9% | upper end at most +0.25: met |
+
+Adding WESAD to the training data helped somewhat on PPG-DaLiA. Adding PPG-DaLiA did not
+help on WESAD: slow and normal rates were read too high there (median +7.0 at 9 to 11
+breaths/min, against +2.2 for the shipped network).
+
+Fast breathing on PPG-DaLiA is still read about 13 breaths/min too low.
+
+Fifteen more people of wrist data are not enough for this network to read a wrist it has
+never seen. Numbers: `benchmark/results/learned/wrist_retrain_dev.json`.
