@@ -1,7 +1,7 @@
 {
-  "title": "BreathLens: breathing rate from a fingertip pulse signal, with a range for each reading",
+  "title": "BreathLens: breathing rate from a fingertip pulse signal",
   "version": "0.2.0rc1",
-  "description": "<p>BreathLens estimates breathing rate from a pulse oximeter (PPG) signal, shows which signal features each reading came from, and puts a range on it.</p><p>The range is not reliable enough to use yet: in patients breathing on their own it held the reference rate 73.3% of the time, against a target of 85% set beforehand. Research software, not for clinical use.</p><p>The breath counter adapts code from RRest, copyright 2016 King's College London. Data sources and their terms are in PROVENANCE.md.</p>",
+  "description": "<p>BreathLens estimates breathing rate from a pulse oximeter (PPG) signal, and shows which signal features each reading came from. An optional estimator also puts a range on each reading.</p><p>That range is not reliable enough to use yet: in patients breathing on their own it held the reference rate 73.3% of the time, against a target of 85% set beforehand. Research software, not for clinical use.</p><p>The breath counter adapts code from RRest, copyright 2016 King's College London. The software is under GPL-3.0-or-later. Saved results come from public datasets, whose sources and terms are listed in PROVENANCE.md.</p>",
   "upload_type": "software",
   "license": "GPL-3.0-or-later",
   "creators": [

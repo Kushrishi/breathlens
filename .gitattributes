@@ -2,3 +2,5 @@
 *.png binary
 *.whl binary
 *.woff2 binary
+# Fitted to WESAD (non-commercial use); see PROVENANCE.md. Left out of release archives.
+benchmark/results/learned/range_wrist_spontaneous.json export-ignore

@@ -221,7 +221,7 @@ no scoring. Full numbers:
 
 An interim fresh test, fixed before any data was downloaded
 ([PROTOCOL_PERFORM.md](../benchmark/learned/PROTOCOL_PERFORM.md)): the MIMIC
-PERform training and testing sets (Charlton et al., open, CC BY 4.0), 10 minutes
+PERform training and testing sets (Charlton et al., open, ODbL 1.0), 10 minutes
 of bedside-monitor PPG and impedance breathing for 100 critically ill adults
 each, never used here before. Four recordings gave no usable window and one
 duplicated another; none matched the AF set. That left 194 people (19,570
@@ -252,6 +252,15 @@ comparator rank. The first run asked the wrong Zenodo record and downloaded
 nothing; only the address changed
 ([PROTOCOL_PERFORM.md](../benchmark/learned/PROTOCOL_PERFORM.md)). Full numbers:
 [perform_summary.json](../benchmark/results/learned/perform_summary.json).
+
+## ICU adults (MIMIC-IV): a wider experimental range holds
+
+Range v6 is v3 with wider ranges, fixed before the test
+([PROTOCOL_RANGE_V6.md](../benchmark/learned/PROTOCOL_RANGE_V6.md)). On 171 ICU
+adults (14,690 one-minute windows) it contained the reference 89.9% of the time
+(86.8 to 92.5), meeting the 85% target. It did so by being wide: ±15.0
+breaths/min on average, too wide to use. Range v3 held 83.4% (79.8 to 86.8) on
+the same windows at ±11.6. The package still ships range v1.
 
 ## Wrist PPG (WESAD): ranked against published networks
 
@@ -362,8 +371,8 @@ coverage appears, it is added here and ranked on the same data.
 - The range does not hold in atrial fibrillation: 73.1% coverage in AF against
   91.5% without (section above). Do not use it for people with an irregular
   heart rhythm.
-- Training and test data are adults in hospital, mostly anaesthetised. Children
-  are untested.
+- Training data are mostly anaesthetised hospital patients, and CapnoBase
+  includes children. The held-out tests are adults, so children are untested.
 - On wrist PPG the range is too wide to act on: range v3 held on WESAD (±9.9
   breaths/min) and PPG-DaLiA (±12.7), and a narrower wrist range built on WESAD
   failed its fresh test (59.9% against 85%). Both open wrist sets with a breathing
