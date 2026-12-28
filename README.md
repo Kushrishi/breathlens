@@ -7,7 +7,7 @@
 
 **Can a fingertip sensor measure breathing rate?**
 
-BreathLens reads breathing rate from a fingertip sensor. It is not reliable enough to use yet. It takes a rate from each of three signals in the pulse (PPG), shows why each reading was given or held back, and puts a range on it. Research software, not for clinical use.
+Breathing rate can show a patient is getting worse. BreathLens reads it from a fingertip sensor, but not reliably enough to use yet. It works from the pulse signal (PPG), gives each reading a range and shows why it was given or held back. Research software, not for clinical use.
 
 [Try it](https://kushrishi.com/examples/breathlens/) · [Write-up](https://kushrishi.com/research/breathlens) · [Benchmark](docs/benchmark.md) · [How far to trust this](trust/README.md)
 
