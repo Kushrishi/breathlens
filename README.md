@@ -7,7 +7,7 @@
 
 **Can a fingertip pulse sensor (PPG) measure breathing rate?**
 
-Breathing rate can show a patient is getting worse. BreathLens estimates it from a fingertip sensor, but not reliably enough to use yet. It works from the pulse signal (photoplethysmography, PPG), gives each reading a range and shows why it was given or held back. Research software, not for clinical use.
+Breathing rate can show a patient is getting worse. BreathLens is research software that estimates it from a fingertip pulse sensor. It works from the pulse signal (photoplethysmography, PPG), gives each reading a range and shows why it was given or held back. In development. Not for clinical use.
 
 [Try it](https://kushrishi.com/examples/breathlens/) · [Write-up](https://kushrishi.com/research/breathlens) · [Benchmark](docs/benchmark.md) · [How far to trust this](trust/README.md)
 
@@ -49,7 +49,7 @@ Open the [example](https://kushrishi.com/examples/breathlens/modulation-lab.html
 
 ## Results
 
-![Dot chart of nine held-out tests against a dashed 85% target. Five met it: 87.2% and 88.7% under anaesthesia, 87.6% at rest with a rebuilt range, 89.9% in intensive care with a wider range of ±15 breaths a minute, and 91.8% on the wrist in a lab study with the rebuilt range. Four missed it, in orange: 73.3% breathing on their own, 79.8% in intensive care and 73.1% with an irregular heart rhythm, both with the rebuilt range, and 59.9% on the wrist in daily life. Lines show 95% intervals.](docs/assets/result-chart.png)
+![Dot chart of nine held-out tests against a dashed 85% target. Five met it: 87.2% and 88.7% under anaesthesia, 87.6% at rest with a second version of the range, 89.9% in intensive care with a wider range of ±15 breaths a minute, and 91.8% on the wrist in a lab study with the second version. Four missed it, in orange: 73.3% breathing on their own, 79.8% in intensive care and 73.1% with an irregular heart rhythm, both with the second version, and 59.9% on the wrist in daily life. Lines show 95% intervals.](docs/assets/result-chart.png)
 
 *How often the 90% range held the reference rate, in unseen patients. Lines: 95% intervals. Orange: missed the target.*
 
@@ -76,7 +76,7 @@ How often the 90% range held the reference rate, against a target of 85% set bef
 | 15 people wearing a wrist sensor in daily life (PPG-DaLiA), a separate wrist range | 59.9% | No |
 
 - A fixed-width range, 1.5 to 1.8 times as wide, held the reference rate more often in the first three tests: 90.6%, 91.5% and 81.2%.
-- The range is not reliable for spontaneous breathing yet. The package ships the first version of the range, not the rebuilt or experimental ones.
+- The range is not reliable for spontaneous breathing yet. The package ships the first version of the range, not the second or experimental ones.
 - In the irregular heart rhythm test, the same range held 91.5% of the time for 12 patients without the condition.
 - The neural network under-reports fast breathing: its median error is 8 to 12 breaths/min too low at 21 or more, on development data.
 - Only readings with a consistent reference were scored, 25% to 99% of windows depending on the dataset, so these figures describe the clearer readings.
