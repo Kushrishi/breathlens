@@ -64,3 +64,38 @@ because most resting people breathe 12 to 20 times a minute and a constant guess
 
 15 healthy people per dataset. The belt and the chest accelerometer share one unit. The
 90% is a target set on 15 people, not a guarantee.
+
+## Result (28 December 2026, Actions run 52242130329)
+
+**Neither design passes, so this stops as written.** No second selector, threshold or width
+on these data. EmoWear and WEEE stay unopened.
+
+| Design | Direction | Answered | Right within ±4.5 | Right in the most active third | Wrong, of windows at 11 or less, or 21 or more | Right with a constant guess, same windows |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| D0, pulse only | WESAD to PPG-DaLiA | 0% | | | 0% | |
+| D0, pulse only | PPG-DaLiA to WESAD | 12% | 88% | 94% | 5% | 67% |
+| D1, chest, no training | WESAD to PPG-DaLiA | 100% | **71%** | **56%** | **58%** | 58% |
+| D1, chest, no training | PPG-DaLiA to WESAD | 88% | 92% | 87% | **22%** | 52% |
+| D2, pulse and chest | WESAD to PPG-DaLiA | 100% | **76%** | **62%** | **55%** | 58% |
+| D2, pulse and chest | PPG-DaLiA to WESAD | 80% | 91% | 91% | **22%** | 51% |
+
+Bold misses a mark. "Most active third" uses cut points pooled over both datasets.
+
+**What improved.** Built on the active dataset and used on the calmer one, both designs answered 80% to 88%
+of windows and were right 91% to 92% of the time. The fitted range answered under 1%
+of the same windows. Both designs beat a constant guess in both directions.
+
+**What failed.**
+
+* **It has to have seen movement.** On WESAD the estimate is right about 90% of the time
+  without any selection, so the selector learned to answer always. On PPG-DaLiA it then kept
+  answering while people moved.
+* **Slow and fast breathing.** Even in the better direction, 22% of the windows outside 12 to 20 breaths
+  got a wrong answer, against the 10% allowed. Earlier results show the estimate reads fast
+  breathing too low. A selector can hide some of that, not repair it.
+
+**Seen afterwards, not a test:** in the stillest third, with no useful selection, D1 was right in
+98% (PPG-DaLiA) and 95% (WESAD) of answered windows. Whether that holds for slow and fast
+breathing was not checked.
+
+Numbers: `benchmark/results/learned/answer_or_not_dev.json`.
