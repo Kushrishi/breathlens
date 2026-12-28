@@ -1,0 +1,291 @@
+{
+ "protocol": "benchmark/learned/PROTOCOL_ANSWER_OR_NOT.md",
+ "note": "Development data only.",
+ "width": 4.5,
+ "designs": {
+  "D0": {
+   "wesad_to_dalia": {
+    "windows": 25748,
+    "people": 15,
+    "answered_share": 0.0,
+    "right_if_always_answering": 0.5208559888146652,
+    "right_answered": null,
+    "levels": [
+     {
+      "level": 0,
+      "answered_share": 0.0,
+      "right_answered": null
+     },
+     {
+      "level": 1,
+      "answered_share": 0.0,
+      "right_answered": null
+     },
+     {
+      "level": 2,
+      "answered_share": 0.0,
+      "right_answered": null
+     }
+    ],
+    "outside_12_20": {
+     "windows": 9349,
+     "answered_share": 0.0,
+     "wrong_share": 0.0
+    },
+    "constant_right_answered": null,
+    "gain_over_constant": null,
+    "gain_over_constant_ci": null,
+    "people_answered": 0,
+    "marks": {
+     "answered_40": false,
+     "right_85": false,
+     "every_level_80": false,
+     "wrong_outside_10": true,
+     "beats_constant": false
+    },
+    "threshold": null,
+    "source_answered_share": 0.0,
+    "constant_rate": 15.202148736479035
+   },
+   "dalia_to_wesad": {
+    "windows": 23222,
+    "people": 15,
+    "answered_share": 0.12346051158384291,
+    "right_if_always_answering": 0.7709068986306089,
+    "right_answered": 0.88454830833624,
+    "levels": [
+     {
+      "level": 0,
+      "answered_share": 0.15918514512349016,
+      "right_answered": 0.8850509626274066
+     },
+     {
+      "level": 1,
+      "answered_share": 0.1014913422079872,
+      "right_answered": 0.878698224852071
+     },
+     {
+      "level": 2,
+      "answered_share": 0.04071127749181095,
+      "right_answered": 0.9425287356321839
+     }
+    ],
+    "outside_12_20": {
+     "windows": 4738,
+     "answered_share": 0.10911777121148164,
+     "wrong_share": 0.054031236808780074
+    },
+    "constant_right_answered": 0.6665504011161493,
+    "gain_over_constant": 0.2573397080180656,
+    "gain_over_constant_ci": [
+     0.15211466588600686,
+     0.37759053377757096
+    ],
+    "people_answered": 15,
+    "marks": {
+     "answered_40": false,
+     "right_85": true,
+     "every_level_80": true,
+     "wrong_outside_10": true,
+     "beats_constant": true
+    },
+    "threshold": 0.875950634197501,
+    "source_answered_share": 0.1502252602143856,
+    "constant_rate": 19.8365372341375
+   }
+  },
+  "D1": {
+   "wesad_to_dalia": {
+    "windows": 25748,
+    "people": 15,
+    "answered_share": 1.0,
+    "right_if_always_answering": 0.7146574491222619,
+    "right_answered": 0.7146574491222619,
+    "levels": [
+     {
+      "level": 0,
+      "answered_share": 1.0,
+      "right_answered": 0.9778160260087971
+     },
+     {
+      "level": 1,
+      "answered_share": 1.0,
+      "right_answered": 0.8543903979785218
+     },
+     {
+      "level": 2,
+      "answered_share": 1.0,
+      "right_answered": 0.5552971029816028
+     }
+    ],
+    "outside_12_20": {
+     "windows": 9349,
+     "answered_share": 1.0,
+     "wrong_share": 0.5779227724890362
+    },
+    "constant_right_answered": 0.5791517787789343,
+    "gain_over_constant": 0.13612024304842527,
+    "gain_over_constant_ci": [
+     0.10944104769778705,
+     0.1629003943493873
+    ],
+    "people_answered": 15,
+    "marks": {
+     "answered_40": true,
+     "right_85": false,
+     "every_level_80": false,
+     "wrong_outside_10": false,
+     "beats_constant": true
+    },
+    "threshold": 0.05035105335874274,
+    "source_answered_share": 1.0,
+    "constant_rate": 15.202148736479035
+   },
+   "dalia_to_wesad": {
+    "windows": 23222,
+    "people": 15,
+    "answered_share": 0.8764964258031177,
+    "right_if_always_answering": 0.9061665661872362,
+    "right_answered": 0.9206544168222462,
+    "levels": [
+     {
+      "level": 0,
+      "answered_share": 0.9904452857400396,
+      "right_answered": 0.9510374954495814
+     },
+     {
+      "level": 1,
+      "answered_share": 0.8364528075267741,
+      "right_answered": 0.8872801244465718
+     },
+     {
+      "level": 2,
+      "answered_share": 0.47215722976134766,
+      "right_answered": 0.8662041625371655
+     }
+    ],
+    "outside_12_20": {
+     "windows": 4738,
+     "answered_share": 0.8674546222034614,
+     "wrong_share": 0.2157028281975517
+    },
+    "constant_right_answered": 0.5244178048540827,
+    "gain_over_constant": 0.4115356947251601,
+    "gain_over_constant_ci": [
+     0.30067940218110717,
+     0.5295733227160854
+    ],
+    "people_answered": 15,
+    "marks": {
+     "answered_40": true,
+     "right_85": true,
+     "every_level_80": true,
+     "wrong_outside_10": false,
+     "beats_constant": true
+    },
+    "threshold": 0.7919735888378986,
+    "source_answered_share": 0.4815131272331832,
+    "constant_rate": 19.8365372341375
+   }
+  },
+  "D2": {
+   "wesad_to_dalia": {
+    "windows": 25748,
+    "people": 15,
+    "answered_share": 0.9993009165760447,
+    "right_if_always_answering": 0.7604085754233338,
+    "right_answered": 0.760279828993393,
+    "levels": [
+     {
+      "level": 0,
+      "answered_share": 1.0,
+      "right_answered": 0.9906291834002677
+     },
+     {
+      "level": 1,
+      "answered_share": 0.998104864181933,
+      "right_answered": 0.8816455696202532
+     },
+     {
+      "level": 2,
+      "answered_share": 0.9995770776062592,
+      "right_answered": 0.6212537902827727
+     }
+    ],
+    "outside_12_20": {
+     "windows": 9349,
+     "answered_share": 0.9994651834420794,
+     "wrong_share": 0.551502834527757
+    },
+    "constant_right_answered": 0.5789350952195881,
+    "gain_over_constant": 0.1753454188906467,
+    "gain_over_constant_ci": [
+     0.14405419164255648,
+     0.20707726553622724
+    ],
+    "people_answered": 15,
+    "marks": {
+     "answered_40": true,
+     "right_85": false,
+     "every_level_80": false,
+     "wrong_outside_10": false,
+     "beats_constant": true
+    },
+    "threshold": 0.15359785727661637,
+    "source_answered_share": 1.0,
+    "constant_rate": 15.202148736479035
+   },
+   "dalia_to_wesad": {
+    "windows": 23222,
+    "people": 15,
+    "answered_share": 0.7960124020325553,
+    "right_if_always_answering": 0.8933339075015072,
+    "right_answered": 0.9079794427914525,
+    "levels": [
+     {
+      "level": 0,
+      "answered_share": 0.9846764016585542,
+      "right_answered": 0.9053460270963017
+     },
+     {
+      "level": 1,
+      "answered_share": 0.6826143529176258,
+      "right_answered": 0.9124633431085044
+     },
+     {
+      "level": 2,
+      "answered_share": 0.34674777725783806,
+      "right_answered": 0.9055330634278003
+     }
+    ],
+    "outside_12_20": {
+     "windows": 4738,
+     "answered_share": 0.8220768256648375,
+     "wrong_share": 0.2161249472351203
+    },
+    "constant_right_answered": 0.5123613740870977,
+    "gain_over_constant": 0.40496434591927655,
+    "gain_over_constant_ci": [
+     0.3094872110577823,
+     0.5085415318945957
+    ],
+    "people_answered": 15,
+    "marks": {
+     "answered_40": true,
+     "right_85": true,
+     "every_level_80": true,
+     "wrong_outside_10": false,
+     "beats_constant": true
+    },
+    "threshold": 0.8874160621225416,
+    "source_answered_share": 0.48469784060897936,
+    "constant_rate": 19.8365372341375
+   }
+  }
+ },
+ "passes": {
+  "D1": false,
+  "D2": false
+ },
+ "candidate": null
+}

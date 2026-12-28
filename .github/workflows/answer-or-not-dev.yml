@@ -1,0 +1,69 @@
+name: Answer or not development
+
+# Plan: benchmark/learned/PROTOCOL_ANSWER_OR_NOT.md. Development data only (WESAD, PPG-DaLiA).
+# No signal or window file leaves the runner; only the summary is kept, as an artifact.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-o8mtu1]
+    paths: [benchmark/learned/answer_or_not.py, .github/workflows/answer-or-not-dev.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  dev:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install . pytest scikit-learn==1.10.0
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Checks
+        run: python -m pytest -q tests/test_answer_or_not.py tests/test_chest_motion.py tests/test_wrist_net.py tests/test_wesad.py
+      - name: Extract WESAD
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, "benchmark/learned")
+          import wesad_test
+          wesad_test._download(Path("wesad.zip"))
+          PY
+          python benchmark/learned/chest_motion.py extract wesad wesad.zip out
+          rm wesad.zip
+      - name: Extract PPG-DaLiA
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          python - <<'PY'
+          import sys, zipfile
+          from pathlib import Path
+          sys.path.insert(0, "benchmark/learned")
+          import dalia_test
+          dalia_test._download(Path("dalia.zip"))
+          with zipfile.ZipFile("dalia.zip") as z:
+              print(z.namelist()[:5])
+              inner = [n for n in z.namelist() if n.endswith(".zip")]
+              if inner:
+                  z.extract(inner[0], "inner")
+                  Path("dalia.zip").unlink()
+                  (Path("inner") / inner[0]).rename("dalia.zip")
+          PY
+          python benchmark/learned/chest_motion.py extract dalia dalia.zip out
+          rm dalia.zip
+      - name: Development gate
+        run: python benchmark/learned/answer_or_not.py out/w60c_wesad.npz out/w60c_dalia.npz --out out/answer_or_not_dev.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: answer-or-not-dev
+          path: out/answer_or_not_dev.json
+          retention-days: 90
