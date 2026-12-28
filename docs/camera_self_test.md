@@ -19,7 +19,12 @@ The result is stated that way.
 * The phone you will use every time (the first tests were on a Galaxy S26 Ultra).
   Do not switch phones partway through.
 * A quiet place to sit, with your hand resting on a table.
-* About 45 minutes in total, spread over at least 4 days.
+* About 3 hours in total, spread over at least 4 days: 80 minutes of recording,
+  plus the one-minute settling and two-minute rests.
+
+*Corrected on 2026-12-28, before any session was recorded: the time needed was
+given as about 45 minutes in total. The sessions, rates and pass marks are
+unchanged.*
 
 ## Steps for each session
 
