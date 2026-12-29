@@ -390,7 +390,7 @@ function renderReading(r) {
     $("range").textContent = `Withheld: ${r.withheld}. Keep still; a new reading comes every 3 s.`;
   } else {
     $("value").textContent = `${whole(r.value)} breaths/min`;
-    $("range").textContent = r.range ? `90% range ${whole(r.range[0])} to ${whole(r.range[1])}` : "no range";
+    $("range").textContent = r.range ? `90% range ${whole(r.range[0])} to ${whole(r.range[1])}, not yet tested on real phones` : "no range";
   }
   if (state.example) $("range").textContent += `. Reference for this recording: about ${whole(Math.min(...state.example.reference_per_minute))} to ${whole(Math.max(...state.example.reference_per_minute))} breaths/min.`;
   $("checked").textContent = evidence.checked;
@@ -405,7 +405,7 @@ function renderReading(r) {
   // Pin the latest reading in the dark panel, where the eyes already are.
   $("band-reading").hidden = false;
   setText($("band-value"), r.withheld ? "No reading" : `${whole(r.value)} breaths/min`);
-  setText($("band-range"), r.withheld ? `Withheld: ${r.withheld}.` : r.range ? `90% range ${whole(r.range[0])} to ${whole(r.range[1])}` : "no range");
+  setText($("band-range"), r.withheld ? `Withheld: ${r.withheld}.` : r.range ? `90% range ${whole(r.range[0])} to ${whole(r.range[1])}, not yet tested on real phones` : "no range");
   if (!r.withheld) {
     const said = whole(r.value);
     if (state.firstGiven === null) {
@@ -477,8 +477,8 @@ function backToStart() {
 async function share() {
   const r = state && state.latest;
   if (!r || r.withheld) return;
-  const text = `My breathing rate: ${whole(r.value)} breaths/min` + (r.range ? ` (90% range ${whole(r.range[0])} to ${whole(r.range[1])})` : "") +
-    ", measured from my fingertip with BreathLens. Research software, not a medical device.";
+  const text = `My breathing rate: ${whole(r.value)} breaths/min` + (r.range ? ` (90% range ${whole(r.range[0])} to ${whole(r.range[1])}, not yet tested on real phones)` : "") +
+    ", measured from my fingertip with BreathLens. In development. Not for clinical use.";
   const url = location.origin + location.pathname;
   if (navigator.share) {
     try { await navigator.share({ title: "BreathLens reading", text, url }); return; }
