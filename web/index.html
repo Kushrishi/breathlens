@@ -67,10 +67,10 @@ iframe{display:block;width:100%;height:860px;border:0;background:var(--bg);margi
 <div class="actions"><button id="example" type="button" disabled>Try a public recording</button></div>
 <div class="loading">
 <progress id="progress" max="4" value="0" aria-label="Loading Python"></progress>
-<span id="status" role="status" aria-live="polite">Loading Python in the browser (about 30 MB the first time)...</span>
+<span id="status" role="status" aria-live="polite">Loading Python in your browser (about 30 MB the first time)...</span>
 </div>
 </section>
-<p class="limit"><strong>Research software, not a medical device.</strong> It runs in this browser; your file is not uploaded.</p>
+<p class="limit"><strong>In development.</strong> Readings can be wrong, so don’t use them for health decisions. It runs in your browser; your file is not uploaded.</p>
 
 <section class="own" aria-labelledby="inputs-title">
 <details>
@@ -131,7 +131,7 @@ self.onmessage = async (e) => {
   const m = e.data;
   if (m.type === "boot") {
     try {
-      step(1, "Loading Python in the browser (about 30 MB the first time)...");
+      step(1, "Loading Python in your browser (about 30 MB the first time)...");
       const {loadPyodide} = await import(PYODIDE + "pyodide.mjs");
       pyodide = await loadPyodide({indexURL: PYODIDE});
       step(2, "Loading NumPy and SciPy...");

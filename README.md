@@ -7,9 +7,9 @@
 
 **Can a fingertip pulse sensor (PPG) measure breathing rate?**
 
-Breathing rate can show a patient is getting worse. BreathLens is research software that estimates it from a fingertip pulse sensor. It works from the pulse signal (photoplethysmography, PPG), gives each reading a range and shows why it was given or held back. In development. Not for clinical use.
+Breathing rate can show a patient is getting worse. BreathLens is research software that estimates it from a fingertip pulse sensor. It works from the pulse signal (photoplethysmography, PPG) and gives each reading a range. In development. Not for clinical use.
 
-[Try it](https://kushrishi.com/examples/breathlens/) · [Write-up](https://kushrishi.com/research/breathlens) · [Benchmark](docs/benchmark.md) · [How far to trust this](trust/README.md)
+[Try it](https://kushrishi.com/breathe) · [Write-up](https://kushrishi.com/research/breathlens) · [How far to trust this](trust/README.md) · [Run it on a recording](https://kushrishi.com/examples/breathlens/) · [Benchmark](docs/benchmark.md)
 
 ![A drawing of a fingertip pulse sensor: a white clip with a cable.](docs/assets/overview.png)
 
@@ -39,9 +39,9 @@ Open `index.html` in the output folder. With `--estimator hybrid` each minute al
 
 [Open kushrishi.com/breathe](https://kushrishi.com/breathe) on a phone, rest a fingertip on the back camera and light for about a minute, and get a breathing rate with a 90% range. It runs on the phone and nothing is uploaded. A breathing guide lets you check it against a known rate. How it was built and tested, including where the range falls short: [docs/camera.md](docs/camera.md). A real-phone test is planned: [docs/camera_self_test.md](docs/camera_self_test.md).
 
-### On your own recording, in the browser
+### On your own recording, in your browser
 
-[Open BreathLens](https://kushrishi.com/examples/breathlens/), choose a CSV of fingertip pulse (PPG) samples and get the breathing rate for each minute, with the lab below for every minute. Or press **Try a public recording** to run it on a BIDMC hospital recording next to its reference. The file is read in the browser and not uploaded ([source](web/)).
+[Open BreathLens](https://kushrishi.com/examples/breathlens/), choose a CSV of fingertip pulse (PPG) samples and get the breathing rate for each minute, with the lab below for every minute. Or press **Try a public recording** to run it on a BIDMC hospital recording next to its reference. The file is read in your browser and not uploaded ([source](web/)).
 
 ### The lab on a worked example
 
