@@ -1,6 +1,6 @@
-# BreathLens in the browser
+# BreathLens in your browser
 
-`index.html` runs BreathLens on a PPG file inside the browser with
+`index.html` runs BreathLens on a PPG file inside your browser with
 [Pyodide](https://pyodide.org). The file is read locally and never uploaded. Python runs in a Web Worker, so the page
 stays responsive while it estimates.
 Build the servable folder with `python web/build.py web/dist`.
