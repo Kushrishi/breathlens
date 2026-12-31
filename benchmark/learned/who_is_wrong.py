@@ -111,6 +111,18 @@ def witness(ppg, x):
     return auricle.record_from_arrays('x', ppg, x, np.zeros(len(ppg)), FS)
 
 
+def without_heartbeat(x):
+    """A pressure signal low-passed at 45 per minute (8th order, zero phase), so the heartbeat does not
+    look like breaths. Missing samples stay missing."""
+    from scipy.signal import butter, sosfiltfilt
+    if x is None or np.isfinite(x).sum() < len(x)/2:
+        return None
+    ok, i = np.isfinite(x), np.arange(len(x))
+    y = np.interp(i, i[ok], x[ok])
+    y = sosfiltfilt(butter(8, 0.75, fs=FS, output='sos'), y-y.mean())
+    return np.where(ok, y, np.nan)
+
+
 def peak(x, fs=4.0, lo=6.0, hi=60.0):
     """Strongest spectral peak (breaths/min) of one 60 s trace."""
     p = np.abs(np.fft.rfft((x-x.mean())*np.hanning(len(x)), 4096))**2
@@ -127,8 +139,9 @@ def windows(sig):
     ppg = sig['pulse']
     if np.isfinite(ppg).sum() < len(ppg)/2:
         return []
-    if not -5 <= np.nanmedian(sig['cvp']) <= 40:
-        sig = dict(sig, cvp=None)
+    cvp = sig['cvp']
+    cvp = cvp if np.isfinite(cvp).any() and -5 <= np.nanmedian(cvp) <= 40 else None
+    sig = dict(sig, cvp=without_heartbeat(cvp), third=without_heartbeat(sig.get('third')))
     recs = {k: witness(ppg, sig.get(k)) for k in ('chest', 'cvp', 'third')}
     if recs['chest'] is None:
         return []

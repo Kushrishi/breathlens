@@ -31,7 +31,9 @@ no locked patient is opened. List: `benchmark/results/learned/who_is_wrong_selec
 * **Chest rate:** the rule of Tests 3 to 6, unchanged (two breath counters agree within 2).
 * **CVP rate and third rate:** the same two counters and the same rule on CVP, and on
   arterial pressure (pulmonary artery pressure if there is none). A CVP block whose
-  median is outside -5 to 40 mmHg is dropped.
+  median is outside -5 to 40 mmHg is dropped. Both pressures are first low-passed at 45 per
+  minute, so heartbeats are not counted as breaths. (Added on 31 December after a check on made-up
+  signals failed, still before any patient signal was read. The chest rule is untouched.)
 * **Pulse:** the shipped network; the untrained hybrid; and three guesses, the strongest
   spectral peak from 6 to 60 breaths/min in each of the three pulse traces.
 * "Agree" always means within 3 breaths/min.
