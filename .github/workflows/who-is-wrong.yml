@@ -35,7 +35,7 @@ jobs:
       - name: Read
         env:
           OMP_NUM_THREADS: "1"
-        run: python benchmark/learned/who_is_wrong.py run out/who_${{ matrix.shard }}.json --workers 1 --shard ${{ matrix.shard }} --shards 73
+        run: python benchmark/learned/who_is_wrong.py run out/who_${{ matrix.shard }}.json --shard ${{ matrix.shard }} --shards 73
       - uses: actions/upload-artifact@v4
         with:
           name: who-part-${{ matrix.shard }}

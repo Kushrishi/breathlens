@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """When breathing is fast, who is wrong? (PROTOCOL_WHO_IS_WRONG.md)
 
-    python benchmark/learned/who_is_wrong.py run out/who.json --workers 4
+    python benchmark/learned/who_is_wrong.py run out/who.json
     python benchmark/learned/who_is_wrong.py score out/who.json --out out/who_summary.json
 """
 import argparse
@@ -10,7 +10,6 @@ import json
 import random
 import sys
 from collections import Counter
-from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
@@ -171,8 +170,6 @@ def windows(sig):
 
 
 def person(entry):
-    import faulthandler
-    faulthandler.dump_traceback_later(600, repeat=True)      # shows where a slow part is
     base, rows, log = BASE[entry['db']], [], Counter()
     todo = [(r['record'].rsplit('/', 1)[0]+'/', s, k) for r in entry['records'] for s, secs in r['segments']
             for k in range(int(secs//BLOCK))]
@@ -203,13 +200,13 @@ def person(entry):
     return dict(person=entry['person'], db=entry['db'], blocks=used, windows=len(rows), log=dict(log)), rows
 
 
-def run(out, workers, shard=0, shards=1):
+def run(out, shard=0, shards=1):
     people = json.loads(SELECTION.read_text())['people'][shard::shards]
     done = []
-    with Pool(workers) as pool:
-        for d in pool.imap_unordered(person, people, chunksize=1):
-            done.append(d)
-            print(d[0]['person'], d[0]['blocks'], 'blocks', d[0]['windows'], 'windows', flush=True)
+    for entry in people:
+        d = person(entry)
+        done.append(d)
+        print(d[0]['person'], d[0]['blocks'], 'blocks', d[0]['windows'], 'windows', flush=True)
     done.sort(key=lambda d: d[0]['person'])
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(dict(people=[d[0] for d in done], rows=[r for d in done for r in d[1]])))
@@ -283,13 +280,12 @@ def main(argv=None):
     p.add_argument('file', type=Path, nargs='+', help='run: one output; score: one file per shard')
     p.add_argument('--shard', type=int, default=0)
     p.add_argument('--shards', type=int, default=1)
-    p.add_argument('--workers', type=int, default=4)
     p.add_argument('--out', type=Path)
     a = p.parse_args(argv)
     if a.step == 'run':
         import faulthandler
-        faulthandler.dump_traceback_later(600, repeat=True)
-        return run(a.file[0], a.workers, a.shard, a.shards)
+        faulthandler.dump_traceback_later(300, repeat=True)      # one process only: shows where a slow part is
+        return run(a.file[0], a.shard, a.shards)
     parts = [json.loads(f.read_text()) for f in a.file]
     d = {k: [x for part in parts for x in part[k]] for k in ('people', 'rows')}
     if len({x['person'] for x in d['people']}) != len(d['people']) or len(d['people']) != len(json.loads(SELECTION.read_text())['people']):
