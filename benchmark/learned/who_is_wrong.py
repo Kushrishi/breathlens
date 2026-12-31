@@ -40,10 +40,18 @@ def fetch(url, span=None):
     for k in range(5):
         try:
             req = urllib.request.Request(url, headers={} if span is None else {'Range': f'bytes={span[0]}-{span[1]-1}'})
-            with urllib.request.urlopen(req, timeout=120) as r:
+            start, parts = time.time(), []
+            with urllib.request.urlopen(req, timeout=60) as r:
                 if span is not None and r.status != 206:
                     raise OSError('range not honoured')
-                return r.read()
+                while part := r.read(1 << 16):       # a stalled download is dropped and retried
+                    parts.append(part)
+                    if time.time()-start > 240:
+                        raise OSError('download too slow')
+                data = b''.join(parts)
+                if span is not None and len(data) != span[1]-span[0]:
+                    raise OSError('short read')
+                return data
         except Exception:
             if k == 4:
                 raise
@@ -163,6 +171,8 @@ def windows(sig):
 
 
 def person(entry):
+    import faulthandler
+    faulthandler.dump_traceback_later(600, repeat=True)      # shows where a slow part is
     base, rows, log = BASE[entry['db']], [], Counter()
     todo = [(r['record'].rsplit('/', 1)[0]+'/', s, k) for r in entry['records'] for s, secs in r['segments']
             for k in range(int(secs//BLOCK))]
@@ -187,6 +197,8 @@ def person(entry):
             log[f'error {type(exc).__name__}: {exc}'[:120]] += 1
             continue
         used += 1
+        if used % 10 == 0:
+            print(entry['person'], used, 'blocks so far', flush=True)
         rows += [dict(r, db=entry['db'], person=entry['person'], segment=seg, block=k) for r in got]
     return dict(person=entry['person'], db=entry['db'], blocks=used, windows=len(rows), log=dict(log)), rows
 
@@ -275,6 +287,8 @@ def main(argv=None):
     p.add_argument('--out', type=Path)
     a = p.parse_args(argv)
     if a.step == 'run':
+        import faulthandler
+        faulthandler.dump_traceback_later(600, repeat=True)
         return run(a.file[0], a.workers, a.shard, a.shards)
     parts = [json.loads(f.read_text()) for f in a.file]
     d = {k: [x for part in parts for x in part[k]] for k in ('people', 'rows')}
