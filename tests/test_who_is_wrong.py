@@ -4,12 +4,10 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'benchmark'/'learned'))
 sys.path.insert(0, str(ROOT/'benchmark'))
-pytest.importorskip('scipy')
 import who_is_wrong as w  # noqa: E402
 
 
@@ -74,7 +72,7 @@ def test_decode_and_channels():
     assert np.isnan(w.decode(bytes([0, 200]), '80')[0]) and w.decode(bytes([0, 200]), '80')[1] == 72
 
 
-def test_known_rates_come_back_from_signals(monkeypatch):
+def test_known_rates_come_back_from_signals():
     """Chest breathes at 30, CVP at 30, pressure at 20; the pulse is amplitude-modulated at 30."""
     t = np.arange(int(w.BLOCK*w.FS))/w.FS
     beat = np.exp(-((t*1.6) % 1-.3)**2/.01)
