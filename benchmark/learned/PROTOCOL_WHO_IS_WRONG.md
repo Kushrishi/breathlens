@@ -79,3 +79,33 @@ These people shaped earlier versions of the range (not the network). CVP patient
 sicker and often ventilated. A shared disturbance, such as movement, can fool two witnesses
 at once. Two breath-related pressure waves per breath would make CVP read high. Windows where
 CVP gives no clear rate are missing, not wrong. Three guesses make question 3 a best case.
+
+## Result, 31 December 2026: stopped at the witness check
+
+**CVP was not a fit witness, so by the rule above none of the three questions is answered.**
+At normal chest rates CVP agreed in 64% of windows (95% interval 58 to 71; 51 people); 85% was needed.
+CVP rates borrowed from *other* people agree about 53% of the time (looked at afterwards), so CVP read
+this way says little about normal breathing. It mostly read high, and gave a clear rate in only 30% of those windows.
+
+73 people were listed; 63 gave windows (13,470), and 10 never had the three signals at once. File:
+`benchmark/results/learned/who_is_wrong_summary.json`.
+
+What the three questions would have shown, **for the record only**:
+
+| Question | Seen | Mark |
+| --- | --- | --- |
+| Chest outvoted when it reads 25 or more | 2.6% (0.9 to 4.6; 28 people) | 10% |
+| Network error where chest and CVP agree on a fast rate | -11.4 (-12.4 to -6.1; 35 people) | -5 |
+| Fast rate found in the pulse, best of three guesses | 50% (40 to 63), against 36% by chance | 70%, and 20 points above chance |
+
+These lean towards the chest reading being right and the known pulse traces not holding the rate.
+They are not findings: the witness failed its own check, and these people were used before.
+
+**Next:** no second witness rule on these people, because it would be tuned after seeing them. The
+locked test (`PROTOCOL_EXT_PPG_RATE.md`), with its blinded hand count of the chest signal, is still
+the proper way to separate a wrong reference from a wrong method.
+
+**How it ran.** The rates came from Actions runs 53039932276 (61 people), 53052901768 (11) and
+53056433873 (1). Parallel workers stalled and one machine could not connect, so people were read in
+parts; the reading and scoring rules did not change after the first signal was read. Scoring ran
+once, after all 73 were in.
