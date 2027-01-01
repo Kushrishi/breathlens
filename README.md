@@ -5,9 +5,9 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25675639.svg)](https://doi.org/10.5281/zenodo.25675639)
 
-**Can a fingertip pulse sensor (PPG) measure breathing rate?**
+**When do breathing rates from a fingertip pulse sensor fail?**
 
-Breathing rate can show a patient is getting worse. BreathLens is research software that estimates it from a fingertip pulse sensor. It works from the pulse signal (photoplethysmography, PPG) and gives each reading a range. In development. Not for clinical use.
+BreathLens is a research study, with open code, of when breathing-rate estimates from a pulse sensor (photoplethysmography, PPG) fail. On new patients its 90% range missed its target in four of nine tests. At rest and in the two large intensive-care sets it was not shown to beat always answering 16 breaths/min. With the breathing pattern removed, it still gave a reading every time. It is not a measurement tool and not for clinical use.
 
 [Try it](https://kushrishi.com/breathe) · [Write-up](https://kushrishi.com/research/breathlens) · [How far to trust this](trust/README.md) · [Run it on a recording](https://kushrishi.com/examples/breathlens/) · [Benchmark](docs/benchmark.md)
 
@@ -15,39 +15,7 @@ Breathing rate can show a patient is getting worse. BreathLens is research softw
 
 *A drawing of a typical fingertip sensor, not one I made.*
 
-## Try it
-
-### From the command line
-
-Python 3.11 or newer, and Git:
-
-```sh
-git clone https://github.com/Kushrishi/breathlens
-cd breathlens
-python3 -m venv .venv         # Windows: py -m venv .venv
-. .venv/bin/activate          # Windows: .venv\Scripts\Activate.ps1
-python -m pip install .
-breathlens-modulation demo --minutes 8 --out example-run
-breathlens-modulation ppg web/example-bidmc_01.csv --fs 125 --column PLETH --estimator hybrid --out ppg-review
-```
-
-Open `index.html` in the output folder. With `--estimator hybrid` each minute also gets its learned 90% range and the neural network's estimate. The second command runs on the BIDMC hospital recording included in the repository. `ppg` takes any CSV with a header row, the sampling rate and the PPG column name, and warns about minutes without a clear pulse. To start from signals you already extracted, use `breathlens-modulation inspect channels.csv --out review` ([format](docs/input-format.md)).
-
-![The report at the fourth minute: three breathing signals, the rate from each, and the strict estimate withheld](docs/modulation-lab.png)
-
-### With your phone's camera
-
-[Open kushrishi.com/breathe](https://kushrishi.com/breathe) on a phone, rest a fingertip on the back camera and light for about a minute, and get a breathing rate with a 90% range. It runs on the phone and nothing is uploaded. A breathing guide lets you check it against a known rate. How it was built and tested, including where the range falls short: [docs/camera.md](docs/camera.md). A real-phone test is planned: [docs/camera_self_test.md](docs/camera_self_test.md).
-
-### On your own recording, in your browser
-
-[Open BreathLens](https://kushrishi.com/examples/breathlens/), choose a CSV of fingertip pulse (PPG) samples and get the breathing rate for each minute, with the lab below for every minute. Or press **Try a public recording** to run it on a BIDMC hospital recording next to its reference. The file is read in your browser and not uploaded ([source](web/)).
-
-### The lab on a worked example
-
-Open the [example](https://kushrishi.com/examples/breathlens/modulation-lab.html) (or [examples/Modulation_Lab.html](examples/Modulation_Lab.html) from a download, which works offline). Select **Next minute to check** to jump to the minute ending at 04:00: two signals say 20 breaths/min and one says 40, so the strict estimate (the agreement estimate in the code and docs) is withheld. Click a trace to compare all three at one instant, add a note and select **Save this minute**.
-
-## Results
+## What it found
 
 ![Dot chart of nine held-out tests against a dashed 85% target. Five met it: 87.2% and 88.7% under anaesthesia, 87.6% at rest with a second version of the range, 89.9% in intensive care with a wider range of ±15 breaths a minute, and 91.8% on the wrist in a lab study with the second version. Four missed it, in orange: 73.3% breathing on their own, 79.8% in intensive care and 73.1% with an irregular heart rhythm, both with the second version, and 59.9% on the wrist in daily life. Lines show 95% intervals.](docs/assets/result-chart.png)
 
@@ -97,6 +65,38 @@ How often the 90% range held the reference rate, against a target of 85% set bef
 - Against published networks trained on BIDMC, the hybrid method ranks last of six and BreathLens's own network ranks first, with limits.
 
 Every result: [docs/results.md](docs/results.md). Methods and paired comparisons: [docs/benchmark.md](docs/benchmark.md) and [docs/learned.md](docs/learned.md). This is a research benchmark, not a clinical validation.
+
+## Try it
+
+### From the command line
+
+Python 3.11 or newer, and Git:
+
+```sh
+git clone https://github.com/Kushrishi/breathlens
+cd breathlens
+python3 -m venv .venv         # Windows: py -m venv .venv
+. .venv/bin/activate          # Windows: .venv\Scripts\Activate.ps1
+python -m pip install .
+breathlens-modulation demo --minutes 8 --out example-run
+breathlens-modulation ppg web/example-bidmc_01.csv --fs 125 --column PLETH --estimator hybrid --out ppg-review
+```
+
+Open `index.html` in the output folder. With `--estimator hybrid` each minute also gets its learned 90% range and the neural network's estimate. The second command runs on the BIDMC hospital recording included in the repository. `ppg` takes any CSV with a header row, the sampling rate and the PPG column name, and warns about minutes without a clear pulse. To start from signals you already extracted, use `breathlens-modulation inspect channels.csv --out review` ([format](docs/input-format.md)).
+
+![The report at the fourth minute: three breathing signals, the rate from each, and the strict estimate withheld](docs/modulation-lab.png)
+
+### With your phone's camera
+
+[Open kushrishi.com/breathe](https://kushrishi.com/breathe) on a phone, rest a fingertip on the back camera and light for about a minute, and get a breathing rate with a 90% range. It runs on the phone and nothing is uploaded. A breathing guide lets you check it against a known rate. How it was built and tested, including where the range falls short: [docs/camera.md](docs/camera.md). A real-phone test is planned: [docs/camera_self_test.md](docs/camera_self_test.md).
+
+### On your own recording, in your browser
+
+[Open BreathLens](https://kushrishi.com/examples/breathlens/), choose a CSV of fingertip pulse (PPG) samples and get the breathing rate for each minute, with the lab below for every minute. Or press **Try a public recording** to run it on a BIDMC hospital recording next to its reference. The file is read in your browser and not uploaded ([source](web/)).
+
+### The lab on a worked example
+
+Open the [example](https://kushrishi.com/examples/breathlens/modulation-lab.html) (or [examples/Modulation_Lab.html](examples/Modulation_Lab.html) from a download, which works offline). Select **Next minute to check** to jump to the minute ending at 04:00: two signals say 20 breaths/min and one says 40, so the strict estimate (the agreement estimate in the code and docs) is withheld. Click a trace to compare all three at one instant, add a note and select **Save this minute**.
 
 ## How it works
 
