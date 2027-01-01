@@ -21,6 +21,8 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | [Does an experimental wider range (v6) hold in ICU adults breathing on their own?](#range-v6-icu) | Criterion met | Level 3, held-out or reused data |
 | [Is the network more accurate than the simpler hybrid in ICU adults?](#network-icu) | Criterion met | Level 4, independent data |
 | [How does the network rank on wrist PPG against published networks?](#network-wesad-rank) | Reported, no pass mark | Level 4, independent data |
+| [Is the network better than using no sensor in ICU adults?](#no-sensor-icu) | Criterion not met (criterion set afterwards) | Level 3, held-out or reused data |
+| [Does it notice when there is no breathing signal?](#no-breathing-signal) | Criterion not met (criterion set afterwards) | Level 2, development data |
 | [Does the range hold on wrist PPG from a wearable?](#range-wrist) | Criterion met | Level 4, independent data |
 | [Does a narrower wrist range, built on WESAD, hold on new wrist data?](#range-wrist-dalia) | Criterion not met | Level 4, independent data |
 | [How does the network rank on daily-life wrist PPG against published networks?](#network-dalia-rank) | Reported, no pass mark | Level 4, independent data |
@@ -66,7 +68,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 1.83 breaths/min: median, across recordings, of each recording's mean absolute error on 64-second windows (hybrid estimator) |
 | Uncertainty | Middle half of recordings: 1.05 to 3.80 breaths/min (interquartile range of per-recording errors) |
 | Checked on | Level 2 of 5, development data (real data used while building or tuning the method): BIDMC, 53 intensive-care recordings with breaths marked by two annotators. Plan fixed before the result was seen. |
-| Does not show | Other estimators were scored on these recordings before the hybrid was defined, so this is not a clean test. The hybrid ranks last of six on BIDMC against published trained networks and BreathLens's own network (RRWaveNet 1.66, network 1.23, hybrid 2.63, mean per patient). |
+| Does not show | Always answering 16 breaths/min does about as well on these recordings (mean error 2.60 against 2.63). Other estimators were scored on these recordings before the hybrid was defined, so this is not a clean test. The hybrid ranks last of six on BIDMC against published trained networks and BreathLens's own network (RRWaveNet 1.66, network 1.23, hybrid 2.63, mean per patient). |
 | Details | [docs/benchmark.md](../docs/benchmark.md) |
 
 <a id="hybrid-vs-default"></a>
@@ -136,7 +138,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 87.6 %: share of one-minute rest windows whose range v3 90% range contained the respiratory-belt reference |
 | Uncertainty | 95% interval: 83.6 to 90.9 % (percentile bootstrap over people, 2,000 draws) |
 | Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): Auricle 1.0.1 (PhysioNet, open access): 67 adults, healthy or with heart failure, rest periods, finger PPG. Plan fixed before the result was seen. |
-| Does not show | Reference counted automatically from a breathing belt, not annotated by people. Adults sitting at rest in a lab; not moving, children or phone cameras. Interim test; the planned main test is MIMIC-III-Ext-PPG. Does not hold in atrial fibrillation (see range-af). Range v3 is a research range, not in the package (which ships v1). Only 25% of one-minute windows had a consistent reference and were scored, against 93% to 99% in surgical patients under general anaesthesia. |
+| Does not show | The network itself was not shown to be more accurate here than always answering 16 breaths/min (checked afterwards). Reference counted automatically from a breathing belt, not annotated by people. Adults sitting at rest in a lab; not moving, children or phone cameras. Interim test; the planned main test is MIMIC-III-Ext-PPG. Does not hold in atrial fibrillation (see range-af). Range v3 is a research range, not in the package (which ships v1). Only 25% of one-minute windows had a consistent reference and were scored, against 93% to 99% in surgical patients under general anaesthesia. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
 <a id="neural-spontaneous"></a>
@@ -206,7 +208,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | 89.9 %: share of one-minute windows whose range v6 90% range (spontaneous-breathing model) contained the impedance-counted rate |
 | Uncertainty | 95% interval: 86.8 to 92.5 % (percentile bootstrap over people, 4,000 draws) |
 | Checked on | Level 3 of 5, held-out or reused data (real data kept aside until the method was fixed, or data an earlier test had already examined): MIMIC-IV Waveform Database v0.1.0 (open): 171 ICU adults scored of 198 selected by the frozen rule, bedside-monitor PPG and impedance breathing. The first run lost 51 patients to a file-reader bug; the same frozen selection was rescored with the reader fixed, under a dated note, with nothing else changed. Plan fixed before the result was seen. |
-| Does not show | Experimental: range v6 is not in the package, which ships range v1. At about ±15 breaths/min (mean half-width) it is wider than any NEWS2 band, so it shows coverage, not a range narrow enough to act on. Calibrated partly on MIMIC PERform recordings from the same hospital; patient overlap with this set cannot be excluded. Breathing mode is not recorded; the ventilated-mode range applied to all windows covered only 50.3%, which is not a test on ventilated patients. The 123-patient first run (89.0%) is a partial result, not this test. Only 47% of one-minute windows had a consistent reference and were scored, against 93% to 99% in surgical patients under general anaesthesia. |
+| Does not show | A range that uses no sensor, 18.7 ± 8.2 breaths/min for everyone, held 90.6% on the same windows at about half the width (checked afterwards). Experimental: range v6 is not in the package, which ships range v1. At about ±15 breaths/min (mean half-width) it is wider than any NEWS2 band, so it shows coverage, not a range narrow enough to act on. Calibrated partly on MIMIC PERform recordings from the same hospital; patient overlap with this set cannot be excluded. Breathing mode is not recorded; the ventilated-mode range applied to all windows covered only 50.3%, which is not a test on ventilated patients. The 123-patient first run (89.0%) is a partial result, not this test. Only 47% of one-minute windows had a consistent reference and were scored, against 93% to 99% in surgical patients under general anaesthesia. |
 | Details | [benchmark/learned/PROTOCOL_RANGE_V6.md](../benchmark/learned/PROTOCOL_RANGE_V6.md) |
 
 <a id="network-icu"></a>
@@ -220,7 +222,7 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Number | −0.94 breaths/min: mean over people of per-person mean absolute error, network minus hybrid |
 | Uncertainty | 95% interval: −1.19 to −0.68 breaths/min (percentile bootstrap over people, 4,000 draws) |
 | Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): MIMIC PERform training and testing sets (open): 194 ICU adults. Plan fixed before the result was seen. |
-| Does not show | Network error is still large here (median per person 3.1 breaths/min). Reference counted automatically from impedance breathing. No published result on these sets to rank against. |
+| Does not show | Better than the hybrid, but not shown to be better than always answering 16 breaths/min (see no-sensor-icu). Network error is still large here (median per person 3.1 breaths/min). Reference counted automatically from impedance breathing. No published result on these sets to rank against. |
 | Details | [docs/learned.md](../docs/learned.md) |
 
 <a id="network-wesad-rank"></a>
@@ -236,6 +238,34 @@ Each result below says what was measured, the number, how uncertain it is, what 
 | Checked on | Level 4 of 5, independent data (real data from a different source that no earlier test had examined, kept aside until the method was fixed): WESAD (open for non-commercial research): 15 adults, wrist PPG (Empatica E4), chest respiration belt. Plan fixed before the result was seen. |
 | Does not show | Every comparator was trained on WESAD; BreathLens never saw wrist PPG. Same data and metric, not the same windows or reference. 15 young adults in one lab, mostly seated. |
 | Details | [docs/learned.md](../docs/learned.md) |
+
+<a id="no-sensor-icu"></a>
+
+## Is the network better than using no sensor in ICU adults?
+
+**Criterion not met (criterion set afterwards).** Not shown. For 171 ICU adults, always answering 16 breaths/min did about as well: mean error 4.45 against 4.65 for the network and 5.76 for the hybrid, which was worse. The same held for 194 other ICU adults and 67 adults at rest. In surgery the network was better than the guess.
+
+| | |
+| --- | --- |
+| Number | 0.20 breaths/min: mean over people of per-person mean absolute error, network minus always answering 16 |
+| Uncertainty | 95% interval: −0.15 to 0.55 breaths/min (percentile bootstrap over people, 4,000 draws) |
+| Checked on | Level 3 of 5, held-out or reused data (real data kept aside until the method was fixed, or data an earlier test had already examined): MIMIC-IV Waveform Database v0.1.0 (open): 171 ICU adults, already scored in an earlier test. Plan not fixed in advance. |
+| Does not show | Checked on 1 January 2027, after the earlier tests; until then no comparison here included an answer that ignores the sensor. A fixed guess cannot show who breathes fast, so equal average error is not equal use. A limit of these estimates, not proof that the pulse holds no breathing information in the ICU. |
+| Details | [docs/learned.md#against-using-no-sensor](../docs/learned.md#against-using-no-sensor) |
+
+<a id="no-breathing-signal"></a>
+
+## Does it notice when there is no breathing signal?
+
+**Criterion not met (criterion set afterwards).** No. With the beats of real pulses put in random order, it still gave a reading every time, typically 17 breaths/min. It cannot tell that breathing has stopped.
+
+| | |
+| --- | --- |
+| Number | 100 %: share of minutes given a reading after the breathing pattern was removed |
+| Uncertainty | None given: every one of the 1,272 shuffled minutes was given a reading |
+| Checked on | Level 2 of 5, development data (real data used while building or tuning the method): BIDMC, 53 intensive-care recordings, 424 minutes shuffled three times each. Plan not fixed in advance. |
+| Does not show | Shuffled beats stand in for a missing breathing signal; they are not recordings of someone who stopped breathing. A repair was tried and dropped because it failed the rules set for it. |
+| Details | [docs/learned.md#when-there-is-no-breathing-signal](../docs/learned.md#when-there-is-no-breathing-signal) |
 
 <a id="range-wrist"></a>
 

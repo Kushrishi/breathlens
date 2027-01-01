@@ -24,15 +24,16 @@ def main():
         level=1, level_label="Simulated known answer",
         data=f"VitalDB, {n} surgical recordings, pulse oximeter signals made to look like a phone camera",
         checked=(f"level 1, simulated. On {n} hospital pulse recordings (VitalDB) made to look like a phone "
-                 f"camera, the range held the true rate in {pct(typ['coverage'])} of readings, not the 90% it "
+                 f"camera, the range held the reference rate in {pct(typ['coverage'])} of readings, not the 90% it "
                  f"aims for ({pct(hard['coverage'])} in a harder version with drift and more noise). On the same "
                  f"recordings without the camera imitation it held {pct(clean['coverage'])}."),
-        not_checked=("real phone cameras against a breathing sensor; movement; children; irregular breathing. "
+        not_checked=("real phone cameras against a breathing sensor; movement; children; irregular breathing. It cannot tell if breathing has stopped. "
                      "Use the breathing guide to check it on yourself."),
         limits=["no phone-camera recordings with a breathing reference were available",
                 "range calibrated on pulse-oximeter data (CapnoBase, BIDMC)",
                 "simulated camera coverage below 90%",
-                "adults at rest only"],
+                "adults at rest only",
+                "gives a rate even when the pulse holds no breathing pattern"],
         numbers=dict(coverage_clean=clean["coverage"], coverage_typical=typ["coverage"],
                      coverage_hard=hard["coverage"], width_median_typical=typ["width_median"],
                      mae_median_typical=typ["mae_median"], quality_auc=q["cv"]["auc"]),

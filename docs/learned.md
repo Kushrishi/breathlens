@@ -262,6 +262,85 @@ adults (14,690 one-minute windows) it contained the reference 89.9% of the time
 breaths/min on average, too wide to use. Range v3 held 83.4% (79.8 to 86.8) on
 the same windows at ±11.6. The package still ships range v1.
 
+Checked afterwards (1 January 2027): a range that uses no sensor does better here.
+One range for everyone, 18.7 ± 8.2 breaths/min, set on the MIMIC PERform adults,
+held 90.6% of the same windows at about half the width. Both sets come from the
+same hospital. So v6's coverage here is not evidence that the pulse helps.
+
+## Against using no sensor
+
+Post hoc, 1 January 2027. Every comparison above is between two estimates that both
+use the pulse. None asked whether either beats an answer that ignores it. This does,
+with "always 16 breaths/min", the middle of the normal adult range (12 to 20). The
+data had all been scored before, so this describes them and changes no verdict above.
+
+Mean over people of each person's mean absolute error, and the difference from
+always 16 with its 95% interval over people (negative is better):
+
+| People | n | Always 16 | Network | Hybrid |
+| --- | ---: | ---: | --- | --- |
+| General anaesthesia, mid-operation | 149 | 2.11 | 0.64; −1.47 (−1.77 to −1.16), better | 1.96; −0.15 (−0.52 to +0.23), not separated |
+| General anaesthesia, end of operation | 136 | 2.89 | 1.91; −0.98 (−1.34 to −0.63), better | 3.32; +0.43 (−0.03 to +0.86), not separated |
+| Surgery, breathing on their own, middle | 272 | 4.24 | 2.96; −1.27 (−1.56 to −0.97), better | 3.71; −0.53 (−0.87 to −0.19), better |
+| Surgery, breathing on their own, end | 252 | 3.85 | 3.27; −0.59 (−0.91 to −0.26), better | 4.30; +0.45 (+0.04 to +0.84), worse |
+| Adults at rest (Auricle) | 67 | 3.10 | 2.74; −0.36 (−0.83 to +0.10), not separated | 4.78; +1.68 (+0.96 to +2.36), worse |
+| ICU adults (MIMIC PERform) | 194 | 4.61 | 4.23; −0.37 (−0.76 to +0.00), not separated | 5.17; +0.56 (+0.13 to +0.98), worse |
+| ICU adults (MIMIC-IV) | 171 | 4.45 | 4.65; +0.20 (−0.15 to +0.55), not separated | 5.76; +1.31 (+0.97 to +1.66), worse |
+| ICU, atrial fibrillation | 14 | 6.04 | 6.92; +0.89 (+0.41 to +1.30), worse | 5.78; −0.26 (−1.04 to +0.45), not separated |
+| ICU, no atrial fibrillation | 12 | 3.24 | 2.02; −1.23 (−2.35 to −0.36), better | 3.02; −0.23 (−1.23 to +0.60), not separated |
+| CapnoBase, 64 s (chose the method) | 42 | 6.05 | not saved | 1.65; −4.40 (−5.76 to −3.19), better |
+| BIDMC, 64 s | 53 | 2.60 | not saved | 2.63; +0.03 (−0.67 to +0.75), not separated |
+| VitalDB, 64 s | 35 | 3.26 | not saved | 2.20; −1.06 (−1.99 to −0.13), better |
+
+In plain terms: the network is better than a fixed guess in surgery, where most
+of its training data came from, and in the 12 ICU patients without atrial
+fibrillation. For adults at rest and in the two large ICU sets it is not shown to
+be better, and in atrial fibrillation it is worse. The hybrid, which is the reading
+the package and the phone page give, is worse than the guess at rest and in both
+large ICU sets.
+
+- Against the usual rate of the other people in the same set, which a new site would
+  not know in advance, the network is also worse on MIMIC-IV.
+- A constant says nothing about who breathes fast, so a tie in average error does not
+  make the two equally useful. But the network also misses most fast breathing (see
+  [Limits](#limits)).
+- This is a limit of these estimates, not proof that the pulse holds no breathing
+  information in the ICU. On a different ICU collection, a 2026 benchmark
+  ([arXiv 2603.21832](https://arxiv.org/abs/2603.21832)) reports 2.97 breaths/min for
+  its best network against 5.34 for always answering the median.
+- Not included: the first 93-patient test and the wrist sets, whose per-window files
+  were not available for this check.
+
+Script: [posthoc_no_sensor.py](../benchmark/learned/posthoc_no_sensor.py). Full numbers:
+[posthoc_no_sensor.json](../benchmark/results/learned/posthoc_no_sensor.json).
+
+## When there is no breathing signal
+
+Development data, 1 January 2027. Real pulses from BIDMC (53 people, 424 minutes) had
+their beats put in a random order, three times each. The beats stay real but their
+breathing pattern is gone. This stands in for a missing breathing signal; it is not a
+recording of someone who stopped breathing.
+
+| | Beats in order | Beats shuffled |
+| --- | ---: | ---: |
+| Reading given | 100% | 100% |
+| Typical 90% range | ±3.0 | ±4.8 |
+| Six rates marked as agreeing | 40% | 17% |
+| Range held the reference | 92.3% (87.4 to 96.0) | 77.0% (70.0 to 83.4) |
+
+The shuffled readings look ordinary: the median is 17.2 breaths/min and 73% fall
+between 12 and 20. The range widens, but not enough to warn anyone. So BreathLens
+cannot tell that breathing has stopped, and must not be used for that.
+
+A repair was tried and dropped: say "no breathing rhythm found" when a minute's rhythm
+is no stronger than that of its own shuffled beats. It failed all three rules set before
+it was run. Only 66% of real minutes passed (70% needed), failed minutes were 1.6 times
+as often wrong (2 needed), and it made the range width worse at spotting large errors
+(AUROC 0.83 against 0.93).
+
+Script: [posthoc_no_breathing.py](../benchmark/learned/posthoc_no_breathing.py). Full
+numbers: [posthoc_no_breathing.json](../benchmark/results/learned/posthoc_no_breathing.json).
+
 ## Wrist PPG (WESAD): ranked against published networks
 
 A fresh test, fixed before WESAD was downloaded
@@ -384,6 +463,11 @@ coverage appears, it is added here and ranked on the same data.
   under-reported; whether the pulse signal or the reference is at fault was not
   separated ([range_width_ceiling.json](../benchmark/results/learned/range_width_ceiling.json),
   VitalDB Test 2 calibration cases breathing on their own).
+- It cannot tell that breathing has stopped: it gives an ordinary-looking reading when
+  the breathing pattern is removed ([above](#when-there-is-no-breathing-signal)).
+- Each heartbeat gives one sample of breathing, so breathing faster than half the pulse
+  rate cannot be seen and reads falsely low. In made-up signals at a pulse of 60 a
+  minute, breathing at 36 a minute read as 24, with a range of 23 to 25.
 - A research output, not a clinical alarm limit.
 - Against an established quality index (withhold a reading when the modulation
   estimates disagree by an SD above 4 breaths/min, after Karlen et al. 2013),

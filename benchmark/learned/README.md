@@ -31,4 +31,4 @@ Percentages are how often the 90% range contained the reference rate. The target
 | [Wrist motion](PROTOCOL_WRIST_MOTION.md), [wrist network](PROTOCOL_WRIST_NET.md) | Use movement on the wrist | Neither met its development gate |
 | [BIDMC rank](PROTOCOL_BIDMC_NETWORK.md) | Retrain without BIDMC for a fair rank | See the [benchmark](../../docs/benchmark.md) |
 
-Files starting with `posthoc_` describe data already seen and test nothing. `power/` holds sample-size calculations. Results are in [`../results/learned/`](../results/learned/), and most studies have a workflow of the same name in [`.github/workflows/`](../../.github/workflows/).
+Files starting with `posthoc_` describe data already seen and test nothing new. Two matter most: `posthoc_no_sensor.py` compares every estimate with using no sensor, and `posthoc_no_breathing.py` shows what happens when the breathing pattern is missing. `power/` holds sample-size calculations. Results are in [`../results/learned/`](../results/learned/), and most studies have a workflow of the same name in [`.github/workflows/`](../../.github/workflows/).

@@ -1,0 +1,654 @@
+{
+ "note": "Post hoc, 1 January 2027: pulse estimates against answers that use no sensor. Data scored before.",
+ "sets": {
+  "auricle_rest": {
+   "people": 67,
+   "windows": 8081,
+   "usual_rate": 16.144995968280515,
+   "mean_error": {
+    "always_16": 3.1018409162755027,
+    "usual_rate": 3.130573082677842,
+    "network": 2.742449922418506,
+    "hybrid": 4.781156200253217
+   },
+   "median_error": {
+    "always_16": 2.5518082788645304,
+    "usual_rate": 2.6513643421727475,
+    "network": 1.9284454652512013,
+    "hybrid": 4.51743704047595
+   },
+   "against": {
+    "network": {
+     "always_16": {
+      "difference": -0.35939099385699724,
+      "ci": [
+       -0.8280218670933247,
+       0.10440789315275431
+      ],
+      "people_better": 41,
+      "verdict": "not separated"
+     },
+     "usual_rate": {
+      "difference": -0.3881231602593359,
+      "ci": [
+       -0.8698352990078139,
+       0.09451468446856429
+      ],
+      "people_better": 43,
+      "verdict": "not separated"
+     }
+    },
+    "hybrid": {
+     "always_16": {
+      "difference": 1.6793152839777141,
+      "ci": [
+       0.9593464146968262,
+       2.362282478361075
+      ],
+      "people_better": 17,
+      "verdict": "worse"
+     },
+     "usual_rate": {
+      "difference": 1.6505831175753753,
+      "ci": [
+       0.911497614467315,
+       2.3471759312917215
+      ],
+      "people_better": 16,
+      "verdict": "worse"
+     }
+    }
+   }
+  },
+  "icu_perform": {
+   "people": 194,
+   "windows": 19570,
+   "usual_rate": 18.60894275998112,
+   "mean_error": {
+    "always_16": 4.606522999216902,
+    "usual_rate": 4.117628192339819,
+    "network": 4.233713127369713,
+    "hybrid": 5.169320591306881
+   },
+   "median_error": {
+    "always_16": 3.4332519766557272,
+    "usual_rate": 3.407573770751223,
+    "network": 3.100395169212059,
+    "hybrid": 4.473589841236385
+   },
+   "against": {
+    "network": {
+     "always_16": {
+      "difference": -0.3728098718471891,
+      "ci": [
+       -0.7567402103361088,
+       0.0016913932369929147
+      ],
+      "people_better": 94,
+      "verdict": "not separated"
+     },
+     "usual_rate": {
+      "difference": 0.11608493502989481,
+      "ci": [
+       -0.32111775686226574,
+       0.5621824322330988
+      ],
+      "people_better": 93,
+      "verdict": "not separated"
+     }
+    },
+    "hybrid": {
+     "always_16": {
+      "difference": 0.562797592089978,
+      "ci": [
+       0.1257717916314827,
+       0.975518308342707
+      ],
+      "people_better": 69,
+      "verdict": "worse"
+     },
+     "usual_rate": {
+      "difference": 1.051692398967062,
+      "ci": [
+       0.5582516192401522,
+       1.5402156703488432
+      ],
+      "people_better": 73,
+      "verdict": "worse"
+     }
+    }
+   }
+  },
+  "icu_mimic4": {
+   "people": 171,
+   "windows": 14690,
+   "usual_rate": 18.691644772723134,
+   "mean_error": {
+    "always_16": 4.449166701287917,
+    "usual_rate": 3.778383723701498,
+    "network": 4.651900615263785,
+    "hybrid": 5.761234200643088
+   },
+   "median_error": {
+    "always_16": 3.2042583811505514,
+    "usual_rate": 3.0052226895653273,
+    "network": 3.624345649578446,
+    "hybrid": 4.754138889104101
+   },
+   "against": {
+    "network": {
+     "always_16": {
+      "difference": 0.2027339139758682,
+      "ci": [
+       -0.15116329432274972,
+       0.5475906081681415
+      ],
+      "people_better": 62,
+      "verdict": "not separated"
+     },
+     "usual_rate": {
+      "difference": 0.8735168915622864,
+      "ci": [
+       0.4476961628719627,
+       1.3083968070079135
+      ],
+      "people_better": 63,
+      "verdict": "worse"
+     }
+    },
+    "hybrid": {
+     "always_16": {
+      "difference": 1.3120674993551706,
+      "ci": [
+       0.9677833464073787,
+       1.6597863997662263
+      ],
+      "people_better": 40,
+      "verdict": "worse"
+     },
+     "usual_rate": {
+      "difference": 1.9828504769415891,
+      "ci": [
+       1.5447934097934368,
+       2.418339741775507
+      ],
+      "people_better": 42,
+      "verdict": "worse"
+     }
+    }
+   }
+  },
+  "icu_af": {
+   "people": 14,
+   "windows": 3461,
+   "usual_rate": 20.760388214053453,
+   "mean_error": {
+    "always_16": 6.035596148746525,
+    "usual_rate": 4.6580231588589385,
+    "network": 6.924109535488907,
+    "hybrid": 5.778082363477549
+   },
+   "median_error": {
+    "always_16": 5.050168158530367,
+    "usual_rate": 4.341812193283051,
+    "network": 5.938642095457502,
+    "hybrid": 5.314916258851371
+   },
+   "against": {
+    "network": {
+     "always_16": {
+      "difference": 0.8885133867423817,
+      "ci": [
+       0.4107428330381042,
+       1.2961187747028393
+      ],
+      "people_better": 1,
+      "verdict": "worse"
+     },
+     "usual_rate": {
+      "difference": 2.2660863766299673,
+      "ci": [
+       0.09829086626539893,
+       4.1127773614878675
+      ],
+      "people_better": 4,
+      "verdict": "worse"
+     }
+    },
+    "hybrid": {
+     "always_16": {
+      "difference": -0.2575137852689769,
+      "ci": [
+       -1.035037778241684,
+       0.45256972198548023
+      ],
+      "people_better": 7,
+      "verdict": "not separated"
+     },
+     "usual_rate": {
+      "difference": 1.120059204618609,
+      "ci": [
+       -0.3785076601826054,
+       2.4189716569210176
+      ],
+      "people_better": 5,
+      "verdict": "not separated"
+     }
+    }
+   }
+  },
+  "icu_non_af": {
+   "people": 12,
+   "windows": 2287,
+   "usual_rate": 15.843618796274095,
+   "mean_error": {
+    "always_16": 3.244766133411435,
+    "usual_rate": 3.429156268138495,
+    "network": 2.018879275815134,
+    "hybrid": 3.0171862771546363
+   },
+   "median_error": {
+    "always_16": 2.270625965051292,
+    "usual_rate": 2.333456781036194,
+    "network": 1.2862796915117412,
+    "hybrid": 2.6628597276833097
+   },
+   "against": {
+    "network": {
+     "always_16": {
+      "difference": -1.2258868575963013,
+      "ci": [
+       -2.3476038018081073,
+       -0.36063622189677524
+      ],
+      "people_better": 8,
+      "verdict": "better"
+     },
+     "usual_rate": {
+      "difference": -1.41027699232336,
+      "ci": [
+       -2.5913798507543477,
+       -0.5180489529532719
+      ],
+      "people_better": 9,
+      "verdict": "better"
+     }
+    },
+    "hybrid": {
+     "always_16": {
+      "difference": -0.22757985625679888,
+      "ci": [
+       -1.2289965663247897,
+       0.6039883995725784
+      ],
+      "people_better": 6,
+      "verdict": "not separated"
+     },
+     "usual_rate": {
+      "difference": -0.41196999098385806,
+      "ci": [
+       -1.4489543383297891,
+       0.4692948884354934
+      ],
+      "people_better": 6,
+      "verdict": "not separated"
+     }
+    }
+   }
+  },
+  "surgery_general_middle": {
+   "people": 149,
+   "windows": 20715,
+   "usual_rate": 15.0,
+   "mean_error": {
+    "always_16": 2.1070200513942248,
+    "usual_rate": 2.1114121856271546,
+    "network": 0.6393875865396709,
+    "hybrid": 1.9573686458127297
+   },
+   "median_error": {
+    "always_16": 2.0,
+    "usual_rate": 1.7163120567375887,
+    "network": 0.17989263102271175,
+    "hybrid": 1.2808179368200734
+   },
+   "against": {
+    "network": {
+     "always_16": {
+      "difference": -1.467632464854554,
+      "ci": [
+       -1.7708704310104135,
+       -1.1567941409214837
+      ],
+      "people_better": 113,
+      "verdict": "better"
+     },
+     "usual_rate": {
+      "difference": -1.4720245990874838,
+      "ci": [
+       -1.7023613778841016,
+       -1.2393690786688285
+      ],
+      "people_better": 130,
+      "verdict": "better"
+     }
+    },
+    "hybrid": {
+     "always_16": {
+      "difference": -0.14965140558149492,
+      "ci": [
+       -0.5228880221664862,
+       0.22919730690737888
+      ],
+      "people_better": 90,
+      "verdict": "not separated"
+     },
+     "usual_rate": {
+      "difference": -0.1540435398144245,
+      "ci": [
+       -0.47774819764943355,
+       0.17632298777458832
+      ],
+      "people_better": 82,
+      "verdict": "not separated"
+     }
+    }
+   }
+  },
+  "surgery_general_end": {
+   "people": 136,
+   "windows": 9546,
+   "usual_rate": 14.0,
+   "mean_error": {
+    "always_16": 2.8906666262792204,
+    "usual_rate": 2.404255306049372,
+    "network": 1.9149814713141993,
+    "hybrid": 3.322528966122958
+   },
+   "median_error": {
+    "always_16": 2.0,
+    "usual_rate": 2.0,
+    "network": 1.0671820406628338,
+    "hybrid": 2.715084450641684
+   },
+   "against": {
+    "network": {
+     "always_16": {
+      "difference": -0.9756851549650212,
+      "ci": [
+       -1.3377835336889763,
+       -0.6289812256438262
+      ],
+      "people_better": 95,
+      "verdict": "better"
+     },
+     "usual_rate": {
+      "difference": -0.489273834735173,
+      "ci": [
+       -0.7632864695645506,
+       -0.23298425867379788
+      ],
+      "people_better": 81,
+      "verdict": "better"
+     }
+    },
+    "hybrid": {
+     "always_16": {
+      "difference": 0.4318623398437373,
+      "ci": [
+       -0.027245932059231193,
+       0.86349500802216
+      ],
+      "people_better": 60,
+      "verdict": "not separated"
+     },
+     "usual_rate": {
+      "difference": 0.9182736600735852,
+      "ci": [
+       0.5445504409806412,
+       1.27112412194055
+      ],
+      "people_better": 40,
+      "verdict": "worse"
+     }
+    }
+   }
+  },
+  "surgery_spontaneous_middle": {
+   "people": 272,
+   "windows": 20927,
+   "usual_rate": 15.0,
+   "mean_error": {
+    "always_16": 4.2352633400081245,
+    "usual_rate": 4.12814498113944,
+    "network": 2.9625938730495016,
+    "hybrid": 3.7059368005363456
+   },
+   "median_error": {
+    "always_16": 3.174416548797737,
+    "usual_rate": 3.0,
+    "network": 1.654786712383331,
+    "hybrid": 2.7024879081777984
+   },
+   "against": {
+    "network": {
+     "always_16": {
+      "difference": -1.2726694669586227,
+      "ci": [
+       -1.556112741788825,
+       -0.9727974965241859
+      ],
+      "people_better": 185,
+      "verdict": "better"
+     },
+     "usual_rate": {
+      "difference": -1.1655511080899381,
+      "ci": [
+       -1.4083888485087568,
+       -0.9168613839799717
+      ],
+      "people_better": 188,
+      "verdict": "better"
+     }
+    },
+    "hybrid": {
+     "always_16": {
+      "difference": -0.5293265394717791,
+      "ci": [
+       -0.8669983828969338,
+       -0.191485592407953
+      ],
+      "people_better": 151,
+      "verdict": "better"
+     },
+     "usual_rate": {
+      "difference": -0.42220818060309473,
+      "ci": [
+       -0.7204042874352976,
+       -0.12589933307445297
+      ],
+      "people_better": 141,
+      "verdict": "better"
+     }
+    }
+   }
+  },
+  "surgery_spontaneous_end": {
+   "people": 252,
+   "windows": 17287,
+   "usual_rate": 15.0,
+   "mean_error": {
+    "always_16": 3.85281668066596,
+    "usual_rate": 3.826370956484553,
+    "network": 3.2670195952606824,
+    "hybrid": 4.301008631444884
+   },
+   "median_error": {
+    "always_16": 2.890567458988952,
+    "usual_rate": 2.6783721795189686,
+    "network": 1.917414194308607,
+    "hybrid": 3.1372220495420002
+   },
+   "against": {
+    "network": {
+     "always_16": {
+      "difference": -0.5857970854052773,
+      "ci": [
+       -0.9085024917962397,
+       -0.26211633364631753
+      ],
+      "people_better": 147,
+      "verdict": "better"
+     },
+     "usual_rate": {
+      "difference": -0.5593513612238705,
+      "ci": [
+       -0.8352134068760652,
+       -0.28049005835569635
+      ],
+      "people_better": 145,
+      "verdict": "better"
+     }
+    },
+    "hybrid": {
+     "always_16": {
+      "difference": 0.4481919507789238,
+      "ci": [
+       0.044731949939832066,
+       0.8393530128291348
+      ],
+      "people_better": 104,
+      "verdict": "worse"
+     },
+     "usual_rate": {
+      "difference": 0.47463767496033055,
+      "ci": [
+       0.12056147388082535,
+       0.8296856107310491
+      ],
+      "people_better": 101,
+      "verdict": "worse"
+     }
+    }
+   }
+  },
+  "capnobase_64s": {
+   "people": 42,
+   "windows": 5279,
+   "usual_rate": 11.48275788599005,
+   "mean_error": {
+    "always_16": 6.049922919112051,
+    "usual_rate": 5.141449446929401,
+    "hybrid": 1.6477549751767042
+   },
+   "median_error": {
+    "always_16": 5.7421288337965155,
+    "usual_rate": 2.636108652211058,
+    "hybrid": 0.5141171227455399
+   },
+   "against": {
+    "hybrid": {
+     "always_16": {
+      "difference": -4.402167943935346,
+      "ci": [
+       -5.757593805030288,
+       -3.191700095469891
+      ],
+      "people_better": 39,
+      "verdict": "better"
+     },
+     "usual_rate": {
+      "difference": -3.4936944717526974,
+      "ci": [
+       -5.516145194227785,
+       -1.643003080428067
+      ],
+      "people_better": 35,
+      "verdict": "better"
+     }
+    }
+   }
+  },
+  "bidmc_64s": {
+   "people": 53,
+   "windows": 7099,
+   "usual_rate": 17.774859579779488,
+   "mean_error": {
+    "always_16": 2.5975768794798246,
+    "usual_rate": 2.22934489211539,
+    "hybrid": 2.6290091559770743
+   },
+   "median_error": {
+    "always_16": 2.005907623055934,
+    "usual_rate": 1.5102016094578496,
+    "hybrid": 1.8277142879691108
+   },
+   "against": {
+    "hybrid": {
+     "always_16": {
+      "difference": 0.03143227649724963,
+      "ci": [
+       -0.6697046211335855,
+       0.7464045744711079
+      ],
+      "people_better": 26,
+      "verdict": "not separated"
+     },
+     "usual_rate": {
+      "difference": 0.3996642638616842,
+      "ci": [
+       -0.30469267354581836,
+       1.1156766903999482
+      ],
+      "people_better": 23,
+      "verdict": "not separated"
+     }
+    }
+   }
+  },
+  "vitaldb_64s": {
+   "people": 35,
+   "windows": 4478,
+   "usual_rate": 14.0,
+   "mean_error": {
+    "always_16": 3.2617010638593373,
+    "usual_rate": 2.4617010638593375,
+    "hybrid": 2.2038748980843983
+   },
+   "median_error": {
+    "always_16": 2.0611510791366907,
+    "usual_rate": 2.0,
+    "hybrid": 1.8762367642084388
+   },
+   "against": {
+    "hybrid": {
+     "always_16": {
+      "difference": -1.057826165774939,
+      "ci": [
+       -1.9887667433644998,
+       -0.13327506629350577
+      ],
+      "people_better": 22,
+      "verdict": "better"
+     },
+     "usual_rate": {
+      "difference": -0.2578261657749391,
+      "ci": [
+       -0.9629132110272973,
+       0.45853869480828585
+      ],
+      "people_better": 18,
+      "verdict": "not separated"
+     }
+    }
+   }
+  }
+ },
+ "sensor_free_range": {
+  "note": "one range for everyone, set on MIMIC PERform and applied to MIMIC-IV (same hospital)",
+  "centre": 18.714442523161924,
+  "half_width": 8.21927198003667,
+  "coverage": 0.9063989108236896,
+  "windows": 14690
+ }
+}
