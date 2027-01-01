@@ -18,6 +18,9 @@ const whole = (v) => String(Math.round(v));
 
 let model = null, ranges = null, evidence = null;
 let source = null, state = null, pacer = null, wakeLock = null;
+// 1 Jan 2027: the live camera reading is suspended; only the stored example runs.
+// Set to false (and remove .live-only{display:none} in index.html) to restore it.
+const LIVE_PAUSED = true;
 let run = 0; // goes up on every start and stop, so a start that was overtaken can tell
 
 const ua = navigator.userAgent;
@@ -56,6 +59,7 @@ function freshState(paced) {
 
 // ---------- start / stop ----------
 async function start(kind) {
+  if (LIVE_PAUSED && kind !== "example") return;
   stop();
   const mine = run;
   const paced = kind !== "example" && $("pace").value !== "off" ? Number($("pace").value) : null;
@@ -471,7 +475,7 @@ function backToStart() {
   resetLive();
   announce("");
   window.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" });
-  $("start").focus({ preventScroll: true });
+  $(LIVE_PAUSED ? "example" : "start").focus({ preventScroll: true });
 }
 
 async function share() {
@@ -635,8 +639,8 @@ async function main() {
   $("loading").hidden = true;
   $("example").disabled = false;
   const canCamera = Camera.supported() && window.isSecureContext;
-  $("start").disabled = !canCamera;
-  if (!canCamera) $("no-camera").hidden = false;
+  $("start").disabled = LIVE_PAUSED || !canCamera;
+  if (!canCamera && !LIVE_PAUSED) $("no-camera").hidden = false;
   $("start").addEventListener("click", () => start("camera"));
   $("example").addEventListener("click", () => start("example"));
   $("switch").addEventListener("click", switchCamera);
@@ -658,7 +662,7 @@ async function main() {
     if (document.hidden && source instanceof Camera) finish("Stopped because the page went to the background. " +
       (state.latest ? "This is the last reading before that." : "There was no reading yet. Press Start over to try again."));
   });
-  if (DESKTOP) showHandoff();
+  if (DESKTOP && !LIVE_PAUSED) showHandoff();
   renderChecks();
   if ("serviceWorker" in navigator && window.isSecureContext) {
     navigator.serviceWorker.register(new URL("sw.js", import.meta.url)).catch(() => {});

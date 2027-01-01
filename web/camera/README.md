@@ -1,6 +1,7 @@
 # Breathing rate from a phone camera
 
 `index.html` is a static page: no build step, no server code, no third-party scripts.
+Since 1 January 2027 the live camera reading is paused (`LIVE_PAUSED` in `app.js`, and `.live-only` in `index.html`): the page runs only the stored example. Set it to `false` and remove the `.live-only{display:none}` rule to restore it.
 Serve this folder over HTTPS (phones only allow the camera on secure pages).
 
 | File | Contents |

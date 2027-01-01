@@ -103,6 +103,25 @@ navigator.mediaDevices.getUserMedia = async (wanted) => {
 """
 
 
+COUNT_CAMERA = """
+window.__cameraAsks = 0;
+if (navigator.mediaDevices) {
+  const ask = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+  navigator.mediaDevices.getUserMedia = (wanted) => { window.__cameraAsks += 1; return ask(wanted); };
+}
+"""
+
+
+def check_paused(page, failures):
+    """While the live reading is suspended: no live controls on screen, and the camera is never asked for."""
+    for sel in ("#start", "#handoff", "#no-camera", "#pace"):
+        if page.is_visible(sel):
+            failures.append(f"paused: {sel} is visible")
+    asks = page.evaluate("window.__cameraAsks")
+    if asks:
+        failures.append(f"paused: the page asked for the camera {asks} time(s)")
+
+
 def check_stopping(pw, exe, base):
     """Stop must leave no camera on, whenever it is pressed; a refused camera must say how to fix it."""
     failures = []
@@ -158,7 +177,10 @@ def main(argv=None):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(**exe)
         page = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+        page.add_init_script(COUNT_CAMERA)
         f, posts = run(page, base, "index.html?speed=8", 30000)
+        # 1 Jan 2027: the live camera reading is suspended (LIVE_PAUSED in app.js).
+        paused = not page.is_visible("#start")
         page.click("#example")
         page.wait_for_function("document.getElementById('value').textContent.includes('breaths/min')", timeout=90000)
         page.wait_for_timeout(4000)
@@ -166,11 +188,16 @@ def main(argv=None):
         if page.is_visible("#video"):
             f.append("example: camera preview shown for the stored example")
         page.screenshot(path=str(args.folder.parent/"camera-check-example.png"), full_page=True)
+        if paused:
+            check_paused(page, f)
         failures += f + ([f"example: non-GET requests {posts}"] if posts else [])
         browser.close()
-        failures += check_stopping(pw, exe, base)
+        if paused:
+            print("live camera reading is paused: checked that it stays off; live checks not run")
+        else:
+            failures += check_stopping(pw, exe, base)
 
-        if args.camera:
+        if args.camera and not paused:
             example = json.loads((args.folder/"example-signal.json").read_text())["brightness"]
             with tempfile.TemporaryDirectory() as tmp:
                 video = Path(tmp)/"finger.y4m"
