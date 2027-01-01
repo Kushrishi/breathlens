@@ -1,6 +1,8 @@
 # Breathing rate from a phone camera
 
-[Open it on a phone](https://kushrishi.com/breathe) · [source](../web/camera/) · [protocol](../benchmark/camera/PROTOCOL.md)
+[Stored example](https://kushrishi.com/breathe) · [source](../web/camera/) · [protocol](../benchmark/camera/PROTOCOL.md)
+
+**1 January 2027: the live camera reading is paused.** BreathLens is now studied as research into when these estimates fail, and a reading of your own breathing from an untested phone page could be relied on when it shouldn't be. The page runs only the stored example below; the camera code stays here unchanged and is switched off by `LIVE_PAUSED` in `web/camera/app.js`. The rest of this page describes the page as it was built and tested.
 
 Hold a fingertip over the phone's back camera and light for about a minute. The page reads the pulse from the light that passes through the finger, runs BreathLens on it, and gives a breathing rate with a 90% range. Everything runs on the phone: frames are averaged to three numbers on a 40 by 30 canvas and thrown away. Nothing is recorded or uploaded. It is research software, not a medical device.
 
@@ -91,4 +93,4 @@ Data: BUT PPG 2.0.0 (Nemcova et al., PhysioNet, CC BY 4.0, doi:10.13026/tn53-815
 
 ## Installing it
 
-The page can be added to the home screen from the browser menu ("Install app" or "Add to Home Screen"). It then opens full screen and works offline. There is no app-store version: that should wait until the camera has been tested against a known breathing rate on real phones.
+While the live reading was on, the page could be added to the home screen from the browser menu ("Install app" or "Add to Home Screen"), opening full screen and working offline. There is no app-store version: that should wait until the camera has been tested against a known breathing rate on real phones.

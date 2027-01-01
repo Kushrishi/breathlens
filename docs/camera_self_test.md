@@ -95,3 +95,7 @@ the trust report, and the range is not refitted on these sessions.
 * Normal, unguided breathing.
 * Other people, other phones, children, or anyone moving.
 * Clinical accuracy. One person on one phone is a check, not a study.
+
+## Note, 1 January 2027
+
+The public page no longer offers the live camera reading. No session of this test has been recorded. If it is ever run, it needs the live code switched back on in a local copy (`LIVE_PAUSED = false` in `web/camera/app.js`); the protocol above is unchanged.
