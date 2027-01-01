@@ -29,3 +29,18 @@ Each mutation was applied to the code on its own, and the synthetic tests were r
 | zero_note | one zero match accepted without a note | test_one_zero_match_needs_a_written_note (added) |
 | extract_lock | extract runs without the audit lock | test_extract_stops_before_any_signal_without_a_finished_audit (added) |
 | score_hash | score ignores a changed sheet | test_score_stops_if_the_sheet_changed_after_extract (added) |
+
+## Amendment 1 (1 January 2027): comparison with a fixed guess
+
+Each mutation was applied alone to `ext_ppg_rate.py`, and the amendment's tests were run (`pytest -k "guess or amendment or hybrid"`). All 8 were caught.
+
+| Mutation | Caught |
+|---|---|
+| Guess 16 changed to 18 | yes |
+| "better" judged on the lower limit instead of the upper | yes |
+| "worse" judged on the upper limit instead of the lower | yes |
+| Network replaced by the hybrid in the judged outcome | yes |
+| Minimum lowered from 100 to 50 patients | yes |
+| Window-weighted difference instead of one value per patient | yes |
+| Guess error measured against the estimate instead of the reference | yes |
+| Level changed from 95% to the primaries' 98.33% | yes |
