@@ -35,7 +35,7 @@ BreathLens 0.2.0rc1 is a research prerelease. It is self-contained.
 | WESAD (Schmidt et al. 2018, [doi:10.1145/3242969.3242985](https://doi.org/10.1145/3242969.3242985)) | Scientific, non-commercial use, with citation |
 | PPG-DaLiA (Reiss et al. 2019, [doi:10.3390/s19143079](https://doi.org/10.3390/s19143079)) | CC BY 4.0 |
 
-The MIMIC PERform sets are extracted from the MIMIC-III Waveform Database. The AF set's rhythm labels come from Bashar's annotations ([doi:10.6084/m9.figshare.12149091](https://doi.org/10.6084/m9.figshare.12149091.v1), CC BY 4.0).
+The MIMIC PERform sets are extracted from the MIMIC-III Waveform Database. The AF set's rhythm labels come from Bashar's annotations ([doi:10.6084/m9.figshare.12149091](https://doi.org/10.6084/m9.figshare.12149091.v1)). Figshare lists no licence for them (read 1 January 2027); an earlier version of this page said CC BY 4.0, which was wrong. We read the labels from MIMIC PERform AF, which its authors released under ODbL 1.0.
 
 Some saved files list recordings or people one by one from datasets under ODbL. Those entries are offered under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/), not the GPL. In `benchmark/results/learned/` they are:
 
@@ -45,6 +45,13 @@ Some saved files list recordings or people one by one from datasets under ODbL. 
 **Correction, 27 December 2026.** `benchmark/learned/PROTOCOL_PERFORM.md` and `perform_test.py` say that MIMIC PERform (Zenodo 6950488) is under CC BY 4.0. That is wrong: both Zenodo records, and the licence file inside the downloads checked, say ODbL 1.0. The protocol is a dated record, so it stays as it was. No result changes.
 
 `benchmark/results/learned/range_wrist_spontaneous.json` is a range model fitted to WESAD. It failed its test and the package doesn't use it. Because WESAD is for non-commercial use, that file is not offered under the GPL and is left out of release archives. It stays in the repository as the record of the test.
+
+These other saved results also come from WESAD, in whole or in part. What comes from WESAD in them is for scientific, non-commercial use with credit to its authors, and is not offered under the GPL. They hold summaries, not recordings, and the package doesn't use them. In `benchmark/results/learned/` they are:
+
+- all of `wesad_summary.json`, `wesad_records.json` and `range_wrist_dev_wesad.json`
+- the WESAD entries, and the entries fitted to WESAD, in `wrist_motion_dev.json`, `wrist_net_dev.json`, `wrist_retrain_dev.json`, `range_people_dev.json`, `chest_motion_dev.json` and `answer_or_not_dev.json`
+
+The 0.2.0rc1 release archive includes some of these files. The same terms apply to them there.
 
 The core respiratory-rate design, from modulation extraction through estimation and fusion, is described by [Charlton and colleagues](https://doi.org/10.1088/0967-3334/37/4/610). This tool starts at the modulation-trace input. Cite the software version in CITATION.cff and retain the upstream notices in derivatives. This prerelease has not been clinically validated or peer reviewed.
 
