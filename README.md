@@ -9,7 +9,7 @@
 
 BreathLens is a research study, with open code, of when breathing-rate estimates from a pulse sensor (photoplethysmography, PPG) fail. On new patients its 90% range missed its target in four of nine tests. At rest and in the two large intensive-care sets it was not shown to beat always answering 16 breaths/min. With the breathing pattern removed, it still gave a reading every time. It is not a measurement tool and not for clinical use.
 
-[Try it](https://kushrishi.com/breathe) · [Write-up](https://kushrishi.com/research/breathlens) · [How far to trust this](trust/README.md) · [Run it on a recording](https://kushrishi.com/examples/breathlens/) · [Benchmark](docs/benchmark.md)
+[Try it](https://kushrishi.com/examples/breathlens/) · [Write-up](https://kushrishi.com/research/breathlens) · [How far to trust this](trust/README.md) · [Benchmark](docs/benchmark.md)
 
 ![A drawing of a fingertip pulse sensor: a white clip with a cable.](docs/assets/overview.png)
 
@@ -86,9 +86,9 @@ Open `index.html` in the output folder. With `--estimator hybrid` each minute al
 
 ![The report at the fourth minute: three breathing signals, the rate from each, and the strict estimate withheld](docs/modulation-lab.png)
 
-### With your phone's camera
+### The phone-camera page (paused)
 
-[Open kushrishi.com/breathe](https://kushrishi.com/breathe) on a phone, rest a fingertip on the back camera and light for about a minute, and get a breathing rate with a 90% range. It runs on the phone and nothing is uploaded. A breathing guide lets you check it against a known rate. How it was built and tested, including where the range falls short: [docs/camera.md](docs/camera.md). A real-phone test is planned: [docs/camera_self_test.md](docs/camera_self_test.md).
+Since 1 January 2027 the live camera reading is paused: nobody can take a reading of their own breathing from it. BreathLens is now studied as research into when these estimates fail, and the phone range was never tested on real phones against a known rate. [The page](https://kushrishi.com/breathe) runs only a stored hospital recording made to look like a camera. The camera code is kept in [web/camera](web/camera/) and switched off by `LIVE_PAUSED`. How it was built and tested, including where the range falls short: [docs/camera.md](docs/camera.md).
 
 ### On your own recording, in your browser
 
