@@ -51,6 +51,11 @@ MIN_WINDOWS = 10               # per patient overall, as in Tests 4 to 6
 AUDIT_N, AUDIT_REPEAT, AUDIT_DECOY = 200, 20, 40
 AUDIT_WRONG = 3.0              # breaths/min
 SEED = 20261224
+# Amendment of 1 January 2027 (before any MIMIC-III-Ext-PPG file was opened): comparison with a
+# fixed guess. The guess, level and rule below are fixed in PROTOCOL_EXT_PPG_RATE.md, section
+# "Amendment 1". Nothing above this line changes.
+GUESS = 16.0                   # breaths/min, the middle of 12 to 20; not fitted on any data
+GUESS_ALPHA = 0.05             # outside the three-primary Bonferroni family
 DRAWS = 4000
 SHARD = 5000                   # pairs per extraction shard
 REQUIRED = ('subject_id', 'record_id', 'event_id', 'segment_id', 'signal_file_name', 'folder_path',
@@ -563,6 +568,22 @@ def fixed_width(err, w, constant, person, alpha, equal_weight=False):
                 margin_note='the 2-point margin was chosen after Tests 4 to 6 were seen')
 
 
+def against_guess(err_est, err_guess, person, label, alpha=GUESS_ALPHA):
+    """Amendment 1. Each patient's mean absolute error of the estimate minus that of always
+    answering GUESS; the mean over patients (each patient once), with a percentile bootstrap
+    over patients resampled with multiplicity. 'better' needs the whole interval below 0,
+    'worse' the whole interval above 0; otherwise 'not_shown'. Needs MIN_PEOPLE patients."""
+    d = np.array([np.mean(a) - np.mean(b) for a, b in zip(_per_person(person, err_est), _per_person(person, err_guess))])
+    res = dict(test=label, guess=GUESS, people=int(len(d)), estimate_mean_error=float(np.mean([np.mean(a) for a in _per_person(person, err_est)])),
+               guess_mean_error=float(np.mean([np.mean(b) for b in _per_person(person, err_guess)])),
+               difference=float(d.mean()), people_better=int((d < 0).sum()), level=1-alpha,
+               protocol_note='Amendment 1 of 1 January 2027, added before any Ext-PPG file was opened')
+    if len(d) < MIN_PEOPLE:
+        return dict(res, verdict='not_established', reason=f'fewer than {MIN_PEOPLE} patients')
+    ci = _boot_people(len(d), lambda k: float(np.mean(d[k])), alpha)
+    return dict(res, interval=ci, verdict='better' if ci[1] < 0 else 'worse' if ci[0] > 0 else 'not_shown')
+
+
 def combined(p1, p2, audit_ok):
     """The six exclusive, complete readings of the protocol."""
     v1, v2 = p1['verdict'], p2['verdict']
@@ -634,6 +655,10 @@ def analyse(d, widths, constants, audit=None):
     per = {k: np.array([np.mean(err[person == p] <= w[person == p]) for p in np.unique(person)]) for k, w in widths.items()}
     sec['share_people_at_least_80'] = {k: float(np.mean(v >= 0.8)) for k, v in per.items()}
     out['secondary'] = sec
+    guess_err = np.abs(GUESS - ref)
+    out['amendment_1_against_always_16'] = dict(
+        network=against_guess(err, guess_err, person, 'network vs always 16'),
+        hybrid_descriptive=against_guess(np.abs(hyb - ref), guess_err, person, 'hybrid vs always 16 (descriptive)'))
     return out
 
 

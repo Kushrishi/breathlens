@@ -195,3 +195,22 @@ The mutations tried, and which tests catch them, are listed in `EXT_PPG_RATE_MUT
 **`PROTOCOL_RANGE_V2.md` (MIMIC-III-Ext-PPG item) and the Ext-PPG tests in `PROTOCOL_RANGE_V3.md`, `PROTOCOL_RANGE_V4.md` and `PROTOCOL_RANGE_V6.md`, amendment of 24 December 2026:**
 
 > Ext-PPG is distributed as 30 s segments, not continuous records. Its windows are 60 s pairs of contiguous segments without overlap, not windows every 3 s. The test set is the patients of `strat_fold` 8 and 9 after whole-subject removal (`PROTOCOL_EXT_PPG_RATE.md`). Each outcome's rule is otherwise unchanged.
+
+## Amendment 1 (1 January 2027): comparison with a fixed guess
+
+**Added before any MIMIC-III-Ext-PPG file was downloaded or opened.** Kush's PhysioNet credentialing is still pending, so no one on this project has had access to the data. Kush approved this amendment on 1 January 2027. Everything above this section is unchanged: it is byte for byte the text frozen in 3f387b2 (SHA-256 2433d1b951c97d2c64d975c9800f2fd5ac6dbb3bf1db9acddd317b4dbec8ba98), with the erratum of 25 December 2026 (`ERRATUM_EXT_PPG_RATE_2026-12-25.md`). No primary or secondary outcome, rule, threshold, audit step, minimum or combined reading above changes.
+
+**Why it is added now.** After the freeze, a post hoc comparison on data already used (`posthoc_no_sensor.py`, 1 January 2027) found that the network was not shown to beat always answering 16 breaths/min at rest or in either intensive-care set. So a coverage pass, or a confirmed fast-breathing result, would not show on its own that the PPG estimate is more accurate than a guess. This amendment tests that question on patients never examined. It was prompted by seen data, and that is stated with the result.
+
+**Fixed now.**
+
+* **Guess:** always 16 breaths/min, the middle of the 12 to 20 normal band. It is not fitted on any data.
+* **Estimate judged:** the network estimate. The hybrid estimate is reported the same way as a descriptive result with no verdict.
+* **Windows and patients:** the same windows and patients as P1 to P3 (every scored window of patients with 10 or more), with the primary reference.
+* **Statistic:** for each patient, the mean absolute error of the network minus the mean absolute error of always answering 16. The outcome is the mean of these differences over patients, with each patient counted once. The number of patients with a negative difference is reported.
+* **Interval:** 95% percentile bootstrap over patients, resampled with multiplicity, 4,000 draws, seed 20261224. It sits outside the three-primary Bonferroni family, whose 98.33% level is unchanged.
+* **Verdict:** *better than the guess* if the whole interval is below 0; *worse than the guess* if the whole interval is above 0; otherwise *not shown*.
+* **Minimum:** 100 patients, as for P3. With fewer, *not established*. The minimum is never lowered after any count is seen.
+* **Wording:** the result is reported beside P1 to P3 and the combined reading, never in place of them. A pass of P3 or of any coverage outcome is not described as clinical value unless this outcome is *better than the guess*.
+
+**Code and checks.** `ext_ppg_rate.py` adds `GUESS`, `GUESS_ALPHA` and `against_guess()`, and `analyse()` adds `amendment_1_against_always_16` to the result without changing any earlier field. Nine tests were added to `tests/test_ext_ppg_rate.py` (51 pass, all synthetic). Eight mutations of the new code were tried and all eight were caught (`EXT_PPG_RATE_MUTATIONS.md`, Amendment 1).

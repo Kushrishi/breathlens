@@ -422,3 +422,80 @@ def test_window_from_pair_on_synthetic_wfdb(tmp_path):
     x, cause = e.window_from_pair(tmp_path, *pairs[0])
     assert cause is None and abs(x['ref'] - ref) < 1e-9
     assert x['label_a'] == 30.0 and np.isfinite(x['neural'])
+
+
+# ------------------------------------------------------------ amendment 1 (1 Jan 2027): against a fixed guess
+
+def test_guess_is_fixed_at_16_and_outside_the_primary_family():
+    assert e.GUESS == 16.0 and e.GUESS_ALPHA == 0.05 and e.ALPHA == 0.05/3
+
+
+def test_accurate_network_beats_the_guess():
+    rng = np.random.default_rng(11)
+    person, true = _series(rng)
+    ref = true + rng.normal(0, 0.5, len(true))
+    net = true + rng.normal(0, 1, len(true))
+    g = _run(person, net, net, ref)['amendment_1_against_always_16']['network']
+    assert g['verdict'] == 'better' and g['interval'][1] < 0
+
+
+def test_network_that_ignores_the_signal_is_worse_than_the_guess():
+    rng = np.random.default_rng(12)
+    person, true = _series(rng, lo=12, hi=20)
+    ref = true + rng.normal(0, 0.5, len(true))
+    net = rng.uniform(8, 30, len(true))                 # no information about the rate
+    g = _run(person, net, net, ref)['amendment_1_against_always_16']['network']
+    assert g['verdict'] == 'worse' and g['interval'][0] > 0
+
+
+def test_network_equal_to_the_guess_is_not_shown():
+    rng = np.random.default_rng(13)
+    person, true = _series(rng)
+    ref = true + rng.normal(0, 0.5, len(true))
+    net = np.full(len(true), 16.0)
+    g = _run(person, net, net, ref)['amendment_1_against_always_16']['network']
+    assert g['verdict'] == 'not_shown' and g['difference'] == 0
+
+
+def test_guess_comparison_needs_100_patients():
+    rng = np.random.default_rng(14)
+    person, true = _series(rng, n_people=99)
+    ref = true + rng.normal(0, 0.5, len(true))
+    g = _run(person, true, true, ref)['amendment_1_against_always_16']['network']
+    assert g['verdict'] == 'not_established' and g['people'] == 99
+
+
+def test_guess_comparison_weights_each_patient_once():
+    person = np.array(['a']*10 + ['b']*40)
+    ref = np.full(50, 16.0)
+    err_est = np.r_[np.full(10, 4.0), np.zeros(40)]
+    g = e.against_guess(err_est, np.abs(16.0 - ref), person, 'x')
+    assert g['difference'] == 2.0                        # mean of 4 and 0, not the window mean of 0.8
+
+
+def test_amendment_leaves_every_earlier_output_unchanged():
+    rng = np.random.default_rng(15)
+    person, true = _series(rng)
+    ref = true + rng.normal(0, 0.5, len(true))
+    net = true + rng.normal(0, 1, len(true))
+    r = _run(person, net, net, ref)
+    g = r.pop('amendment_1_against_always_16')
+    assert set(r) == {'protocol', 'windows', 'people', 'P1_reference_band', 'P2_preceding_window_band',
+                      'P3_fixed_width_v3', 'fast_breathing_verdict', 'secondary'} and 'network' in g
+
+
+def test_guess_interval_that_crosses_zero_is_not_shown_either_way():
+    for sign in (1, -1):
+        person = np.repeat([str(p) for p in range(200)], 10)
+        d = np.repeat(np.where(np.arange(200) % 2, 1.0, -1.0) + sign*0.02, 10)
+        g = e.against_guess(np.abs(d) + np.where(d > 0, d, 0), np.abs(d) - np.where(d < 0, d, 0), person, 'x')
+        assert abs(g['difference'] - sign*0.02) < 1e-9
+        assert g['interval'][0] < 0 < g['interval'][1] and g['verdict'] == 'not_shown'
+
+
+def test_network_and_hybrid_are_judged_separately():
+    rng = np.random.default_rng(16)
+    person, true = _series(rng)
+    ref = true + rng.normal(0, 0.5, len(true))
+    r = _run(person, true + rng.normal(0, 1, len(true)), np.full(len(true), 16.0), ref)['amendment_1_against_always_16']
+    assert r['network']['verdict'] == 'better' and r['hybrid_descriptive']['verdict'] == 'not_shown'
