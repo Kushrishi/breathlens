@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the software and acknowledge RRest."
-title: "BreathLens: breathing rate from a fingertip pulse signal"
+title: "BreathLens: when breathing-rate estimates from a fingertip pulse sensor fail"
 type: software
 authors:
   - family-names: Rishi
@@ -18,6 +18,8 @@ keywords:
   - physiological signals
   - respiratory modulation
   - reproducible software
-abstract: "Open software that estimates breathing rate from a pulse oximeter (PPG) signal, and shows which signal features each reading came from. An optional estimator also puts a range on each reading. It is in development and not for clinical use: in patients breathing on their own it held the reference rate 73.3% of the time, against a target of 85% set beforehand."
+  - failure analysis
+  - conformal prediction
+abstract: "Research code for a study of when breathing-rate estimates from a pulse sensor (PPG) fail. It estimates breathing rate with a range and shows which signal features each reading came from. On new patients the 90% range missed its pre-set target in four of nine tests (for example 73.3% against 85% in patients breathing on their own). At rest and in the two large intensive-care sets the estimates were not shown to beat always answering 16 breaths/min, and with the breathing pattern removed the software still gave a reading every time. It is not a measurement tool and not for clinical use."
 repository-code: "https://github.com/Kushrishi/breathlens"
 url: "https://kushrishi.com/research/breathlens"

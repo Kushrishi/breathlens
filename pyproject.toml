@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "breathlens-modulation"
 version = "0.2.0rc1"
-description = "Offline investigation of respiratory-rate estimates from raw PPG or precomputed modulation traces"
+description = "Research code for studying when breathing-rate estimates from a pulse sensor (PPG) fail; not a measurement tool"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "GPL-3.0-or-later"

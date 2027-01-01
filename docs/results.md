@@ -2,6 +2,8 @@
 
 The results in full, as listed in the README until 26 December 2026. The README keeps the short version. Every result with its limits is also in the [trust report](../trust/README.md).
 
+BreathLens is a study of when pulse-sensor breathing estimates fail, not a measurement tool. Read these results with three findings in mind. The 90% range missed its target in four of nine tests on new patients. At rest and in the two large intensive-care sets the estimates were not shown to beat always answering 16 breaths/min ([details](learned.md#against-using-no-sensor)). And with the breathing pattern removed, a reading was still given every time ([details](learned.md#when-there-is-no-breathing-signal)).
+
 ## Benchmark
 
 On three public datasets with an independent breathing reference, the hybrid estimator's median error per recording on 64-second windows was:
