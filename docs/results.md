@@ -16,6 +16,8 @@ It gave an estimate in every window. For context, Pimentel et al. (IEEE TBME 201
 
 In the form cleared pulse oximeters state accuracy, the held-out root-mean-square error was 2.74 breaths/min (95% interval 2.22 to 3.31), with a mean error of −0.25. A cleared hospital device states 3 and 1, so meeting that figure is not yet shown ([details](benchmark.md#against-a-cleared-devices-accuracy-figures)).
 
+These medians sound better than they are. Always answering 16 breaths/min, with no sensor, does about as well as the hybrid on BIDMC (mean error 2.60 against 2.63) and worse on CapnoBase (6.05 against 1.65) and VitalDB (3.26 against 2.20). On adults at rest and in intensive care the hybrid is worse than that guess, and the network is not shown to beat it ([details](learned.md#against-using-no-sensor)).
+
 Paired comparisons, all methods, and limits: [docs/benchmark.md](benchmark.md). This is a research benchmark, not a clinical validation.
 
 ## Learned components, tested on 93 new patients

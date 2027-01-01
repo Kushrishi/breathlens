@@ -1,0 +1,43 @@
+{
+ "note": "Development data (BIDMC). Beats in random order stand in for no breathing signal; not recorded apnoea.",
+ "people": 53,
+ "minutes": 424,
+ "shuffled_minutes": 1272,
+ "reading_given": 1.0,
+ "shuffled": {
+  "median_rate": 17.21058434033184,
+  "share_12_to_20": 0.7287735849056604,
+  "median_half_width": 4.797916242261329,
+  "marked_agreement": 0.1650943396226415,
+  "coverage": 0.7699685534591195,
+  "ci": [
+   0.7004308924827795,
+   0.8336509808325844
+  ]
+ },
+ "intact": {
+  "median_half_width": 3.009078349280335,
+  "marked_agreement": 0.4033018867924528,
+  "coverage": 0.9226190476190476,
+  "ci": [
+   0.8735371743036836,
+   0.9599056603773585
+  ]
+ },
+ "shuffled_range_wider": 0.6892230576441103,
+ "repair": {
+  "scored_minutes": 399,
+  "real_minutes_passing": 0.6641604010025063,
+  "wrong_if_fail": 0.26119402985074625,
+  "wrong_if_pass": 0.15849056603773584,
+  "ratio": 1.6480099502487562,
+  "auroc_width": 0.932685327095265,
+  "auroc_width_and_test": 0.8321569734613213,
+  "gain": -0.10052835363394363,
+  "gain_ci": [
+   -0.15715885000570654,
+   -0.04411681723380592
+  ],
+  "kept": false
+ }
+}

@@ -30,6 +30,11 @@ before each dataset was opened, is in [benchmark/PROTOCOL.md](../benchmark/PROTO
   record, and method C (screened, not selected) was better than D at 64 s
   (D minus C +0.24, CI +0.03 to +0.38). D's advantage on BIDMC is over B
   (−1.01, CI −1.50 to −0.64 at 64 s).
+- On BIDMC, D does no better than using no sensor. Always answering 16
+  breaths/min has a mean per-record error of 2.60 against D's 2.63 at 64 s
+  (difference +0.03, 95% CI −0.67 to +0.75). D is better than that guess on
+  CapnoBase and VitalDB. Checked post hoc on 1 January 2027
+  ([details](learned.md#against-using-no-sensor)).
 - On CapnoBase, D ties the AR spectrum (B). Both have a per-record median of
   0.51 at 64 s (paired difference +0.01, 95% CI −0.12 to +0.09). The hybrid does
   not beat this reimplementation of Pimentel et al.'s method there.

@@ -67,6 +67,8 @@ No phone model is claimed to work until a record like the ones above, with a cou
 
 - No public dataset pairs a minute or more of phone-camera fingertip video with a breathing reference, so the camera itself has not been tested against measured breathing. The simulation copies the camera's timing, noise and drift, not how a finger pressed on a lens carries breathing.
 - The range was calibrated on hospital pulse oximeter data and is too narrow on camera-like signals.
+- It cannot tell that breathing has stopped. The estimator gives an ordinary-looking rate even when the breathing pattern is removed from a hospital pulse recording ([details](learned.md#when-there-is-no-breathing-signal)).
+- On adults at rest with a hospital-type finger sensor, this page's estimator had a larger average error than always answering 16 breaths/min ([details](learned.md#against-using-no-sensor)).
 - Not tested on: movement, children, irregular breathing, dark or very cold fingers, every phone model. iPhone torch control needs iOS 17.4 or later; some Android phones do not let the browser hold exposure.
 
 The next step is a small paced-breathing study on real phones: a few people, three guided rates each, run on this page. That would move the camera evidence from "simulated" to "measured".

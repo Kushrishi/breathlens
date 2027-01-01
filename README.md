@@ -75,6 +75,20 @@ How often the 90% range held the reference rate, against a target of 85% set bef
 | 15 people wearing a wrist sensor in a lab study (WESAD), same rebuilt range, about ±9.9 breaths/min | 91.8% | Yes |
 | 15 people wearing a wrist sensor in daily life (PPG-DaLiA), a separate wrist range | 59.9% | No |
 
+**Against using no sensor.** Always answering 16 breaths/min, the middle of the normal adult range, is a fair minimum to beat. Checked afterwards on the same data (1 January 2027), BreathLens often does not beat it:
+
+| People | Always 16 | Neural network | Hybrid (the package's reading) |
+| --- | ---: | ---: | ---: |
+| 149 cases under general anaesthesia | 2.11 | **0.64, better** | 1.96, no clear difference |
+| 272 cases breathing on their own in surgery | 4.24 | **2.96, better** | **3.71, better** |
+| 67 adults at rest | 3.10 | 2.74, no clear difference | 4.78, worse |
+| 194 ICU adults (MIMIC PERform) | 4.61 | 4.23, no clear difference | 5.17, worse |
+| 171 ICU adults (MIMIC-IV) | 4.45 | 4.65, no clear difference | 5.76, worse |
+
+*Mean over people of each person's mean error, in breaths/min. "Better" and "worse" mean the whole 95% interval is on one side. [All sets and intervals](docs/learned.md#against-using-no-sensor).*
+
+- **It cannot tell that breathing has stopped.** With the breathing pattern removed from real pulses, it still gave a reading every time, typically 17 breaths/min. [Details](docs/learned.md#when-there-is-no-breathing-signal).
+- Breathing faster than half the pulse rate reads falsely low, because each heartbeat gives one sample.
 - A fixed-width range, 1.5 to 1.8 times as wide, held the reference rate more often in the first three tests: 90.6%, 91.5% and 81.2%.
 - The range is not reliable for spontaneous breathing yet. The package ships the first version of the range, not the second or experimental ones.
 - In the irregular heart rhythm test, the same range held 91.5% of the time for 12 patients without the condition.
